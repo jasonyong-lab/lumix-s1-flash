@@ -55,6 +55,7 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 7. 静态预算：`g_v2` 读取增加构建哈希校验，防止旧 resident 用新偏移静默误读。
 8. 纯策略属性测试：`flash_sim.simulate` 与 `capture_budget.burst` 的不变量在 480 组闪光组合和多种队列参数上通过；只证明合成决策模型自洽，不证明实机行为。
 9. 帧身份贯穿：`frame_identity.trace_frames` 对每张帧只认一次全按，回调数量不等于曝光数；行为用 12 项测试固定（缺回调未测、回调不造帧、duplicate 只记重试、尾随回调不迁移、press 前回调无归属、多帧不虚增）。仍属软件标记语义，不代表真实曝光。
+10. 时基冻结/漂移注入：`timebase` 提供可替换 tick 源（`FixedRate`/`Frozen`/`Drift`/`sampler`），以确定性 host 时钟注入固定频率、冻结、漂移、回绕和高频混叠；标定不稳定时分析器只报 ticks（`timebase_unverified`），稳定时才用 ms。属合成端口自洽，不代表实机 tick 频率或 DVFS。8 项测试通过。
 
 这些结果只证明主机算法、ARM 回调和仿真链路正确，不证明真实快门延迟、闪光同步或连拍限速。
 
@@ -65,7 +66,7 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 1. 在已有 MC892 QEMU 中注入半按、全按和 CDU 回调，走完整 S1FT→分析器链路，验证 trace 会话、停止和导出状态机，而不是只调用 Unicorn 函数。
 2. 纯策略属性测试（2026-12-23 完成）：把 `flash_sim` 的闪光决策与 `capture_budget` 的整帧队列抽象为纯函数，验证 ready 必触发、阻断必不触发、电子快门/超同步/回电不足永不触发、`reduced` GN 缺标定只返回 None、数值全有或全无、功率/ISO 单调、光圈/距离反向单调、队列不超容量且不越过请求时长、不虚构帧。18 项通过。
 3. 帧身份贯穿（2026-12-23 完成）：`frame_identity.trace_frames` 把每个实际帧绑定到一次全按，链路为 capture→JPEG 回调→release；缺回调保持未测，回调不造帧、duplicate 只记重试、尾随回调不迁移到下一次按下；`flash_trace.analyze` 以加法字段 `frames`/`frame_identity` 暴露，不改变既有指标。12 项测试通过。
-4. 对 S1 的 tick 源做可替换端口，支持冻结、漂移、回绕和不同频率的确定性注入；标定失败只报 ticks。
+4. 时基冻结/漂移注入（2026-12-23 完成）：`timebase.FixedRate`/`Frozen`/`Drift` 构成可替换 tick 源端口，`sampler(source, clock)` 把端口适配给 `flash_trace.calibrate`；以确定性注入检验固定频率（1000 与 32768 Hz 估计成比例）、冻结（`tick_not_advancing`）、漂移（超容差即不稳定）、回绕（半周期内回绕仍稳定）、高频混叠（判 `tick_ambiguous_or_non_monotonic`）；标定不稳定时 `analyze` 回落 raw ticks 并置 `timebase_unverified`，绝不虚构频率。8 项测试通过。
 5. 用 `capture_budget.py` 和 `flash_sim.py` 做写入背压与 GN/回电预算反例，区分存储、物理闪光与机身等待。
 6. 在获得机主明确授权后，才进行服务模式只读 RAM 取证、S1 热靴结构定位或 resident A/B 部署。
 
