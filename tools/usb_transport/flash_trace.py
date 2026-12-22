@@ -17,27 +17,46 @@ try:
 except ImportError:  # direct script / tests add tools/ to sys.path
     import flash_manifest as fm
 
-HEADER = struct.Struct("<13I")
+HEADER_V1 = struct.Struct("<13I")
+HEADER_V2 = struct.Struct("<15I")
+HEADER = HEADER_V1
 RECORD = struct.Struct("<6I")
 CAP = 256
 RPC = 0x19
 MASK = 0xffffffff
+MAGIC = 0x54463153
 PROFILES = ("none", "single-m", "multi-m", "all-m", "ttl", "hss")
 FIELDS = ("magic version stride capacity session active writers count overflow "
           "profile sources start_tick stop_tick").split()
+FIELDS_V2 = FIELDS + ["dropped_capacity", "dropped_stop"]
+HEADER_BY_VERSION = {1: HEADER_V1, 2: HEADER_V2}
 STATUS = ("baked", "off", "packed", "geometry", "address", "duplicate", "prepass")
 HALF, FULL = 0x200, 0x800
+MIN_MEASURABLE_AREA = 4_000_000
+
+
+def header_size(data):
+    if len(data) < 8:
+        raise ValueError("truncated trace header")
+    magic, version = struct.unpack_from("<2I", data)
+    if magic != MAGIC or version not in HEADER_BY_VERSION:
+        raise ValueError("missing S1FT v1/v2 or incompatible firmware")
+    return HEADER_BY_VERSION[version].size
 
 
 def header(data):
-    if len(data) < HEADER.size:
+    size = header_size(data)
+    fmt = HEADER_BY_VERSION[struct.unpack_from("<I", data, 4)[0]]
+    if len(data) < size:
         raise ValueError("truncated trace header")
-    words = HEADER.unpack_from(data)
-    if words[:4] != (0x54463153, 1, RECORD.size, CAP):
-        raise ValueError("missing S1FT v1 or incompatible firmware")
-    h = dict(zip(FIELDS, words))
+    words = fmt.unpack_from(data)
+    if words[0] != MAGIC or words[2] != RECORD.size or words[3] != CAP:
+        raise ValueError("missing S1FT v1/v2 or incompatible firmware")
+    h = dict(zip(FIELDS_V2 if words[1] == 2 else FIELDS, words))
     if h["session"] and not 1 <= h["profile"] <= len(PROFILES):
         raise ValueError("invalid profile")
+    if h["version"] == 2 and h["dropped_capacity"] != max(h["count"] - CAP, 0):
+        raise ValueError("inconsistent capacity drop count")
     return h
 
 
@@ -53,13 +72,14 @@ def decode(data):
     if not h["session"] or h["active"] or h["writers"]:
         raise ValueError("need a stopped and drained session")
     count = min(h["count"], CAP)
-    if len(data) != HEADER.size + RECORD.size * count or bool(h["overflow"]) != (h["count"] > CAP):
+    hsize = header_size(data)
+    if len(data) != hsize + RECORD.size * count or bool(h["overflow"]) != (h["count"] > CAP):
         raise ValueError("inconsistent trace length or overflow")
     if h["sources"] & 3 != 3:
         raise ValueError("missing hooks")
     events = []
     elapsed = delta(h["start_tick"], h["stop_tick"])
-    for i, (seq, tick, kind, a, b, c) in enumerate(RECORD.iter_unpack(data[HEADER.size:]), 1):
+    for i, (seq, tick, kind, a, b, c) in enumerate(RECORD.iter_unpack(data[hsize:]), 1):
         t = delta(h["start_tick"], tick)
         if seq != i or t > elapsed:
             raise ValueError("missing event or timestamp outside trace")
@@ -72,8 +92,10 @@ def decode(data):
                      status=STATUS[a >> 16], width=b & 65535, height=b >> 16, work=c)
             if c >= 1 << 31:
                 raise ValueError("bad CDU duration")
+        elif kind == 3:
+            e.update(kind="mode", mode=c & 255, drive=c >> 8)
         else:
-            raise ValueError("invalid event tag")
+            e.update(kind="unknown", tag=kind, a=a, b=b, c=c)
         events.append(e)
     # Multiple tasks can reserve a ticket and then be pre-empted before reading time.
     return h, sorted(events, key=lambda e: e["t"])
@@ -91,13 +113,16 @@ def _safe_delta(a, b):
     return None if d >= 1 << 31 else d
 
 
-def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None):
+def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
+            min_area=MIN_MEASURABLE_AREA, allow_unknown=False):
     """Analyze one stopped trace.
 
     A float `hz` is an already-calibrated conversion. Passing a `calibration`
     dict additionally refuses a build-identity mismatch and falls back to raw
     ticks when the calibration is unstable.
     """
+    if isinstance(min_area, bool) or not isinstance(min_area, int) or min_area < 1:
+        raise ValueError("min_area must be a positive integer")
     clock_issue = None
     if calibration is not None:
         if hz is not None:
@@ -118,23 +143,47 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None):
         issues.append("overflow")
     if clock_issue:
         issues.append(clock_issue)
+    unknown = [e for e in events if e["kind"] == "unknown"]
+    if unknown:
+        issues.append("unknown_event_tags")
+    mode_changes = []
+    for event in (e for e in events if e["kind"] == "mode"):
+        state = (event["mode"], event["drive"])
+        if mode_changes and (mode_changes[-1]["mode"], mode_changes[-1]["drive"]) == state:
+            continue
+        mode_changes.append(event)
+    if len(mode_changes) > 1:
+        issues.append("mode_or_drive_changed")
+    dropped_capacity = h.get("dropped_capacity", 0)
+    dropped_stop = h.get("dropped_stop", 0)
+    if dropped_stop:
+        issues.append("events_dropped_during_stop")
+    if h["start_tick"] == h["stop_tick"]:
+        issues.append("flat_clock")
     keys = [e for e in events if e["kind"] == "key"]
     cdu = [e for e in events if e["kind"] == "cdu"]
     candidates = [e for e in cdu if e["status"] in ("off", "baked", "duplicate")
                   and 160 <= e["width"] <= 8192 and 120 <= e["height"] <= 6144]
     observed_sizes = sorted({(e["width"], e["height"]) for e in candidates})
-    size_source = "arg" if size is not None else "inferred_max_callback"
+    small_callbacks = sum(e["width"] * e["height"] < min_area for e in candidates)
+    size_source = "arg" if size is not None else None
     if size is None and candidates:
         big = max(candidates, key=lambda e: e["width"]*e["height"])
-        size = (big["width"], big["height"])
-        caveats += ["size_inferred_from_largest_callback",
-                    "callback_may_be_preview_or_thumbnail"]
+        if big["width"] * big["height"] >= min_area:
+            size = (big["width"], big["height"])
+            size_source = "inferred_max_callback"
+            caveats += ["size_inferred_from_largest_callback"]
+        else:
+            size_source = "none_below_measurement_area"
+            issues.append("callbacks_below_measurement_area")
+    elif size is None:
+        size_source = "none_no_callbacks"
     if len(observed_sizes) > 1:
         caveats.append("multiple_callback_sizes")
     hits = [e for e in candidates if (e["width"], e["height"]) == size]
     # A duplicate callback is a retry/reuse of the same buffer, never a new frame.
     timed = [e for e in hits if e["status"] != "duplicate"]
-    if not hits:
+    if not hits and not (candidates and size is None):
         issues.append("no_matching_cdu")
     elif not timed:
         issues.append("no_usable_cdu_callbacks")
@@ -168,16 +217,22 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None):
     if len(presses) > 1:
         issues.append("multiple_presses_tail_ambiguous")
     # One press per capture avoids assigning a queued frame to the next press.
-    good = not set(issues).difference({"prepass_unknown_when_baking_off",
-                                      "possible_retries_or_buffer_reuse",
-                                      "timebase_unverified"})
+    allowed_issues = {"prepass_unknown_when_baking_off",
+                      "possible_retries_or_buffer_reuse",
+                      "timebase_unverified"}
+    if allow_unknown:
+        allowed_issues.add("unknown_event_tags")
+    good = not set(issues).difference(allowed_issues)
     raw = [e["t"] for e in timed]
-    return dict(profile=PROFILES[h["profile"]-1], session=h["session"],
+    return dict(version=h["version"], profile=PROFILES[h["profile"]-1], session=h["session"],
                 sources=h["sources"], issues=sorted(set(issues)),
                 caveats=sorted(set(caveats)), size=size, size_source=size_source,
-                observed_sizes=observed_sizes, unit="ms" if hz else "ticks",
+                min_area=min_area, observed_sizes=observed_sizes, unit="ms" if hz else "ticks",
                 hz=hz, timebase_build_id=calibration.get("build_id") if calibration else None,
                 full_presses=len(presses), matched_callbacks=len(hits),
+                small_callbacks=small_callbacks, unknown_events=len(unknown),
+                dropped_capacity=dropped_capacity, dropped_stop=dropped_stop,
+                mode_changes=mode_changes,
                 usable_callbacks=len(timed), events_unit="ticks", events=events,
                 full_to_first_cdu=(raw[0]-presses[0]["t"])*scale if good and raw else None,
                 cdu_gaps=[(b-a)*scale for a,b in zip(raw,raw[1:])] if good and len(raw) >= 2 else [],
@@ -269,10 +324,11 @@ def device(dep, args):
             raise ValueError("resident not initialized")
         return result["rc"]
     addr = cmd(0)
-    if addr % 4 or not 0xE10000 <= addr <= 0xE38000 - HEADER.size - CAP*RECORD.size:
+    if addr % 4 or not 0xE10000 <= addr <= 0xE38000 - HEADER_V2.size - CAP*RECORD.size:
         raise ValueError("no supported trace resident")
     def read_header():
-        return header(dep.read_bytes(addr, HEADER.size))
+        prefix = dep.read_bytes(addr, 8)
+        return header(dep.read_bytes(addr, header_size(prefix)))
     before = read_header()
     if args.action == "status":
         return before
@@ -308,7 +364,7 @@ def device(dep, args):
         raise ValueError("writers still active, retry stop")
     if h["session"] != before["session"]:
         raise ValueError("session changed during stop")
-    n = HEADER.size + min(h["count"], CAP)*RECORD.size
+    n = HEADER_BY_VERSION[h["version"]].size + min(h["count"], CAP)*RECORD.size
     data = dep.read_bytes(addr, n)
     try:
         data_header = header(data)
@@ -340,6 +396,10 @@ def main():
     p.add_argument("--calibration", type=Path, help="calibration JSON from flash-trace clock")
     p.add_argument("--expected-build-id", help="reject calibration from another build")
     p.add_argument("--size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
+    p.add_argument("--min-area", type=int, default=MIN_MEASURABLE_AREA,
+                   help="minimum inferred JPEG callback area in pixels")
+    p.add_argument("--allow-unknown", action="store_true",
+                   help="keep metrics when trace contains unknown event kinds")
     p.add_argument("--events", action="store_true")
     args = p.parse_args()
     calibration = json.loads(args.calibration.read_text(encoding="utf-8")) if args.calibration else None
@@ -349,7 +409,8 @@ def main():
     runs = []
     for f in args.files:
         r = analyze(f.read_bytes(), args.hz, tuple(args.size) if args.size else None,
-                    calibration=calibration, expected_build_id=args.expected_build_id)
+                    calibration=calibration, expected_build_id=args.expected_build_id,
+                    min_area=args.min_area, allow_unknown=args.allow_unknown)
         if not args.events:
             r.pop("events")
         runs.append(dict(file=str(f), **r))

@@ -1979,8 +1979,7 @@ static uint32_t cdu_process_still(uint8_t site, void *param)
         return 2u;
     }
     if (w < 160u || w > 8192u || (w & 1u) ||
-        h < 120u || h > 6144u || (h & 1u) ||
-        y_stride < w || y_stride > 16384u || c_stride < w || c_stride > 16384u) {
+        h < 120u || h > 6144u || (h & 1u)) {
         g_v2.prev_y_va = 0u;
         rec->status = 3u;
         g_v2.last_skip = 3u;
@@ -1988,8 +1987,22 @@ static uint32_t cdu_process_still(uint8_t site, void *param)
         return 3u;
     }
 
-    /* Only validated full JPEG parameters have the extended field. */
-    if (rd32(p + 0x74u) == 0xFFFFFFFFu || (rd32(p + 0x14u) & 0x0FFFFFFFu) == 0u) {
+    /* The real pre-pass uses a 6000x1120 frame with a 38400-byte stride and
+     * carries the extended sentinel. Only this strong marker bypasses stride. */
+    if (rd32(p + 0x74u) == 0xFFFFFFFFu) {
+        rec->status = 6u;
+        g_v2.last_skip = 6u;
+        g_v2.diag_wr++;
+        return 6u;
+    }
+    if (y_stride < w || y_stride > 16384u || c_stride < w || c_stride > 16384u) {
+        g_v2.prev_y_va = 0u;
+        rec->status = 3u;
+        g_v2.last_skip = 3u;
+        g_v2.diag_wr++;
+        return 3u;
+    }
+    if ((rd32(p + 0x14u) & 0x0FFFFFFFu) == 0u) {
         rec->status = 6u;
         g_v2.last_skip = 6u;
         g_v2.diag_wr++;
@@ -2129,7 +2142,7 @@ uint32_t cdu_hook_b_c(void *param)
 uint32_t cdu_hook_c_c(void *param)
 {
     (void)atomic_add_u32(&g_v2.cdu_busy, 1u);
-    g_v2.calls_a++;
+    g_v2.calls_c++;
     cdu_timed('C', param);
     (void)atomic_add_u32(&g_v2.cdu_busy, 0xFFFFFFFFu);
     return 0u;

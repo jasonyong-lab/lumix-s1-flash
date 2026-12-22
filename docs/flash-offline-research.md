@@ -1,0 +1,72 @@
+# Alpha 2 离线研究与证据边界
+
+日期：2026-12-23。适用 DC-S1（MC892，V2.40）。本文只记录未接相机可完成的研究、实验和结论，不把外部项目、合成样本或仿真结果当成 S1 实机证据。
+
+## 目标回顾
+
+P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限速条件；提高连续拍摄的实际出光完整性。P1 为降低拍摄间隔抖动、区分 AF/光圈/快门/同步/JPEG 的等待来源、改善多灯离机一致性。P2 为 TTL、HSS 和兼容性研究。每个候选原因必须同时保留支持证据、反例、测量误差和未排除解释。
+
+## 外部资料调研
+
+工作区外参考库按公开仓库浅克隆，不并入本仓库，也不复制原厂镜像、密钥、EEPROM 或个人日志。检索覆盖 LUMIX 固件定制、S1/S5 逆向、QEMU、插件运行时、PTP 与闪光时序。选中 51 个仓库，成功取得 44 个；7 个因 GitHub 连接中断或工作树恢复失败未完成。失败清单保留在工作区外 `clone_manifest.json`。
+
+| 项目 | 许可 | 对本项目的价值 | 不可直接复用 |
+|---|---|---|---|
+| [LumiMod/Luminol](https://github.com/LumiMod/Luminol) | MIT | 插件生命周期、hook_bl、QEMU 时序注入、SP804 时间基、连拍和闪光策略分离 | S5 地址、ABI v3 和硬件行为 |
+| [qh7574/lumix-s1-devkit](https://github.com/qh7574/lumix-s1-devkit) | GPL-2.0-or-later | DC-S1 QEMU、Stage-1/2、S1P 插件、卡启动与 Safe-Updater 结构 | 需自有固件/密钥，GPL 传染边界，未在本机完成 QEMU 冷启动复跑 |
+| [frxncyyy/nova](https://github.com/frxncyyy/nova) | MIT + Commons Clause | SD 卡 RAM 加载、PC 模拟器、真固件回归、故障自动跳过 | GX80 SoC/地址，Commons Clause 限制销售 |
+| [iampaulc/open-camera-firmware](https://github.com/iampaulc/open-camera-firmware) | MIT | UPD 容器解析、分区/加载地址、只读取证流程 | DC-S1 encMode=3 代码区仍需密钥，不能据容器结构定位闪光函数 |
+| [Siegfried82/lumix-s1m2-research](https://github.com/Siegfried82/lumix-s1m2-research) | 无许可证 | 证据分级、DEAD_ENDS、复现与未恢复范围记录 | S1M2 机型；无许可证，代码不可复用 |
+| [yikeshuuu/lumix-gen1-fw-key-guide](https://github.com/yikeshuuu/lumix-gen1-fw-key-guide) | MIT | 初代 S1 容器、服务模式只读通道、运行期明文定位与验证判据 | 不含密钥/镜像；访问服务模式需机主单独授权 |
+| [ocf-archive/lumix-dc-s1-firmware-tools](https://github.com/ocf-archive/lumix-dc-s1-firmware-tools) | 无许可证 | 确认 DC-S1 V2.40 为 53 分区、encMode=3、ECDSA P-256，代码分区只读 | 无程序明文反编译，不提供异物地址 |
+| [hesperus-project/hesperus-emulator](https://github.com/hesperus-project/hesperus-emulator) | GPL-3.0-or-later | 虚拟时钟、事件 Scheduler、快门引脚建模方法 | AArch64/S9，架构不同 |
+| [Lucas-Qh-Lai/lumix-s5-all-in-one](https://github.com/Lucas-Qh-Lai/lumix-s5-all-in-one) | MIT | 与 Luminol 同地址的独立实现，可交叉核对 S5 连拍状态 | S5 地址，项目自述存在混刷风险 |
+
+## 事实、推断与未知
+
+事实：
+
+- DC-S1 V2.40 的程序组件受 5 轮 AES-128-CBC 和 ECDSA P-256 保护；公开工具不能离线产出程序明文反编译。
+- Luminol 的连拍、闪光和 TTL 结论来自 S5，不能仅凭同族 SoC 迁移到 S1。
+- 本仓库现有记录器只读按键与 CDU 回调，不读取真实曝光、同步沿或灯亮脉冲。
+- 截至 2026-12-22，Issue #1 没有社区回复或可分析轮次。
+
+推断：
+
+- S1 可能同样存在可用的 27 MHz SP804 类时基，但地址、分频、DVFS 和回放状态均未确认。
+- Luminol 的 `wait_vd`、shot start/end 和热靴状态结构在 S1 上应有对应实现，但不能复用 S5 数值。
+- S1 的 CDU 预遍、预览和缩略图可通过尺寸、stride、bitstream 和扩展标记组合分类；需要真机状态分布验证。
+
+未知：
+
+- 首张延迟发生在全按受理、AF/光圈准备、快门、闪光发送还是 JPEG 前处理。
+- 连拍限速由曝光间隔、写入背压、JPEG 队列或热靴状态中的哪一项触发。
+- 记录器在多核、缓存和停止竞争下的真实开销与快照一致性。
+- 单触点是否被机身识别为独立模式，以及其固定等待的退出条件。
+
+## 已执行的离线实验
+
+1. 严格 A/B/C/D 配对：按测试者、设备、批次、条件和完整控制域隔离，输出 `gap_12`、`gap_23`、`actual_fps`；缺帧按指标独立判定。
+2. S1FT v2：保留 v1 解码；新增容量丢弃、停止竞争丢弃和驱动模式变化事件。
+3. CDU 分类：真机 6000×1120/38400 预遍不再误报 geometry；低于 4 MP 的回调不自动充当测量帧。
+4. 时间语义：零跨度标为 `flat_clock`；未知事件保留记录但默认阻断测量，可用显式开关复核。
+5. 面板与导出：`SMALL JPG`、`DRAIN`、`MODE CHANGE` 与主机状态分开；Site C 使用独立计数。
+6. 数据完整性：v2 replay、溢出截断、停止竞争、模式事件、缩略图、短 CDU 参数均有回归。
+7. 静态预算：`g_v2` 读取增加构建哈希校验，防止旧 resident 用新偏移静默误读。
+
+这些结果只证明主机算法、ARM 回调和仿真链路正确，不证明真实快门延迟、闪光同步或连拍限速。
+
+## 下一批可执行的离线实验
+
+优先级从高到低：
+
+1. 在已有 MC892 QEMU 中注入半按、全按和 CDU 回调，走完整 S1FT→分析器链路，验证 trace 会话、停止和导出状态机，而不是只调用 Unicorn 函数。
+2. 把“是否允许下一帧、等待多久、回电是否满足”抽成纯决策函数，做属性测试；先证明策略不会吞键、补帧或虚构闪光。
+3. 建立帧身份模型：每个实际帧携带 capture→JPEG→release 身份，允许硬件缺失时保持未测，不用回调数量代替曝光数。
+4. 对 S1 的 tick 源做可替换端口，支持冻结、漂移、回绕和不同频率的确定性注入；标定失败只报 ticks。
+5. 用 `capture_budget.py` 和 `flash_sim.py` 做写入背压与 GN/回电预算反例，区分存储、物理闪光与机身等待。
+6. 在获得机主明确授权后，才进行服务模式只读 RAM 取证、S1 热靴结构定位或 resident A/B 部署。
+
+## 安全与仓库边界
+
+不纳入原厂镜像、密钥、EEPROM、个人备份、未脱敏日志、设备序列号或现场照片。外部项目只作为工作区外参考，不复制其代码进入本仓库，除非许可证和隔离边界另行评审。任何真机连接、部署、刷写或 GitHub 发布均需相应授权。

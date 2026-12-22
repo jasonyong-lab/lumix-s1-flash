@@ -103,10 +103,12 @@ class Arm:
         self.call("key_filter_hook_c", DATA)
         assert self.read_bytes(DATA, 84) == pkt
 
-    def cdu(self, t, site="a", w=6000, h=4000, prepass=False, packed=0, bitstream=0x13456789):
+    def cdu(self, t, site="a", w=6000, h=4000, prepass=False, packed=0, bitstream=0x13456789,
+            y_stride=0, c_stride=0):
         self.tick(t)
         p = bytearray(128)
         struct.pack_into("<II", p, 32, w, h)
+        struct.pack_into("<II", p, 0x28, y_stride, c_stride)
         struct.pack_into("<II", p, 0x14, 0 if prepass else bitstream, 0)
         if prepass:
             struct.pack_into("<I", p, 0x74, 0xFFFFFFFF)
@@ -157,7 +159,7 @@ def test_actual_arm_burst_and_clock_wrap(tmp_path):
     a.command("stop", out=path)
     a.key(465, ft.FULL)
     a.cdu(500)
-    assert a.command("status")["count"] == 7
+    assert a.command("status")["count"] == 8
     r = ft.analyze(path.read_bytes(), 1000)
     assert r["full_to_first_cdu"] == 50
     assert r["cdu_gaps"] == [200, 200]
@@ -303,7 +305,7 @@ def test_arm_prepass_excluded_when_baking_off(tmp_path):
     assert r["usable_callbacks"] == 3
     assert r["full_to_first_cdu"] == 30
     assert r["cdu_gaps"] == [200, 200]
-    assert r["events"][1]["status"] == "prepass"
+    assert [e for e in r["events"] if e["kind"] == "cdu"][0]["status"] == "prepass"
 
 
 def test_arm_overflow_and_reset(tmp_path):
@@ -322,9 +324,15 @@ def test_arm_overflow_and_reset(tmp_path):
     assert h["session"] == 0 and h["active"] == 0 and h["writers"] == 0 and h["count"] == 0
 
 
-def capture(events, stop=500, session=4, active=0, writers=0, mode=2, sources=3, overflow=False):
-    hdr = ft.HEADER.pack(0x54463153, 1, 24, 256, session, active, writers,
-                         len(events), int(overflow), mode, sources, 0, stop)
+def capture(events, stop=500, session=4, active=0, writers=0, mode=2, sources=3, overflow=False,
+            start=0, version=1, dropped_capacity=0, dropped_stop=0):
+    fields = [0x54463153, version, 24, 256, session, active, writers,
+              len(events), int(overflow), mode, sources, start, stop]
+    if version == 2:
+        fields.extend((dropped_capacity, dropped_stop))
+        hdr = ft.HEADER_V2.pack(*fields)
+    else:
+        hdr = ft.HEADER.pack(*fields)
     return hdr + b"".join(ft.RECORD.pack(i, *e) for i,e in enumerate(events, 1))
 
 
@@ -370,14 +378,19 @@ def test_jpeg_duplicate_thumbnails_raw_and_tail():
     assert r["matched_callbacks"] == 3 and r["usable_callbacks"] == 3
     assert r["cdu_gaps"] == [200, 200]
     assert r["size"] == (6000, 4000)
+    assert r["small_callbacks"] == 3
     assert "multiple_callback_sizes" in r["caveats"]
-    assert "callback_may_be_preview_or_thumbnail" in r["caveats"]
-    # RAW / preview-only single callback: cannot claim it is an exposure frame.
+    # RAW / preview-only single callback is below the measurement-area gate.
     preview = (70, 2, 65 | 768, 1024 | 768<<16, 3)
     r = ft.analyze(capture([DOWN, UP, preview]))
-    assert r["matched_callbacks"] == 1 and r["size"] == (1024, 768)
-    assert "callback_may_be_preview_or_thumbnail" in r["caveats"]
+    assert r["matched_callbacks"] == 0 and r["size"] is None
+    assert "callbacks_below_measurement_area" in r["issues"]
+    assert "no_matching_cdu" not in r["issues"]
+    assert r["size_source"] == "none_below_measurement_area"
     assert r["actual_fps"] is None and r["exposure_lag"] is None
+    # Explicit user-confirmed size may still measure a non-default resolution.
+    r = ft.analyze(capture([DOWN, UP, preview]), size=(1024, 768))
+    assert r["matched_callbacks"] == 1 and r["full_to_first_cdu"] == 50
     # Tail callbacks after release stay visible and are not dropped as errors.
     r = ft.analyze(capture([DOWN, UP, MAIN, MAIN2]))
     assert r["matched_callbacks"] == 2 and r["cdu_gaps"] == [200]
@@ -459,7 +472,7 @@ def test_device_error_paths(tmp_path):
     a.cpu.mem_write(addr, struct.pack("<I", 0x12345678))
     with pytest.raises(ValueError, match="missing S1FT"):
         a.command("status")
-    a.cpu.mem_write(addr, saved[:4] + struct.pack("<I", 2) + saved[8:])
+    a.cpu.mem_write(addr, saved[:4] + struct.pack("<I", 99) + saved[8:])
     with pytest.raises(ValueError, match="missing S1FT"):
         a.command("status")
     a.cpu.mem_write(addr, saved)
@@ -475,7 +488,7 @@ def test_device_error_paths(tmp_path):
     counts = {"full": 0}
     def wobble(addr, size):
         data = original(addr, size)
-        if addr != 0xE040AC and size > ft.HEADER.size:
+        if addr != 0xE040AC and size > ft.HEADER_V2.size:
             counts["full"] += 1
             if counts["full"] == 1:
                 return data[:-1] + bytes([data[-1] ^ 1])
@@ -586,7 +599,7 @@ def test_rpc_dispatch_reply_roundtrip(tmp_path):
     a.key(0xF0000010, up=ft.FULL)
     assert dispatch(2)["rc"] == 0
     h = a.command("status")
-    assert not h["active"] and not h["writers"] and h["count"] == 2
+    assert not h["active"] and not h["writers"] and h["count"] == 3
     out = tmp_path/"dispatch.s1ft"
     report = ft.device(a, SimpleNamespace(action="stop", out=out))
     assert report["matched_callbacks"] == 0 and report["issues"]
@@ -645,7 +658,7 @@ def test_arm_stale_writer_cannot_join_next_session(tmp_path):
     a.key(220, ft.FULL)
     p = tmp_path / "next.s1ft"
     rep = a.command("stop", out=p)
-    ev = ft.decode(p.read_bytes())[1]
+    ev = [e for e in ft.decode(p.read_bytes())[1] if e["kind"] == "key"]
     assert rep["session"] == 2 and ev[0]["up"] == ft.FULL
     assert [e["t"] for e in ev] == [10, 20]
 
@@ -664,7 +677,9 @@ def test_short_cdu_parameter_with_baking_off_or_packed(packed):
     a.cpu.mem_write(addr, bytes(short))
     a.call("cdu_hook_a_c", addr)
     assert a.read_bytes(addr, len(short)) == bytes(short)
-    evt = a.read_bytes(a.sym["g_flash_trace"] + ft.HEADER.size, ft.RECORD.size)
+    base = a.sym["g_flash_trace"]
+    hsize = ft.header_size(a.read_bytes(base, 8))
+    evt = a.read_bytes(base + hsize, ft.RECORD.size)
     assert ft.RECORD.unpack(evt)[3] >> 16 == (2 if packed else 1)
 
 
@@ -728,3 +743,148 @@ def test_arm_review_while_writer_drains():
     a.call("ft_panel_press", 1, 3)
     assert panel_text(a, 1) == "CHECK KEY"
     assert panel_text(a, 2) == "-"
+
+def test_real_prepass_shape_stride_is_not_geometry(tmp_path):
+    a = Arm()
+    a.command("start", profile="single-m")
+    for off in (4, 84):
+        a.cpu.mem_write(a.v2 + off, struct.pack("<I", 1))
+    a.key(10, ft.FULL)
+    a.cdu(20, "c", 6000, 1120, prepass=True, y_stride=38400, c_stride=38400)
+    a.key(30, up=ft.FULL)
+    path = tmp_path / "real-prepass.s1ft"
+    a.command("stop", out=path)
+    events = ft.decode(path.read_bytes())[1]
+    cdu = [e for e in events if e["kind"] == "cdu"]
+    assert cdu[0]["status"] == "prepass"
+    assert (cdu[0]["width"], cdu[0]["height"]) == (6000, 1120)
+
+
+def test_bitstream_zero_with_invalid_stride_is_geometry(tmp_path):
+    a = Arm()
+    a.command("start", profile="single-m")
+    for off in (4, 84):
+        a.cpu.mem_write(a.v2 + off, struct.pack("<I", 1))
+    a.key(10, ft.FULL)
+    a.cdu(20, "c", 6000, 1120, bitstream=0, y_stride=38400, c_stride=38400)
+    a.key(30, up=ft.FULL)
+    path = tmp_path / "invalid-stride.s1ft"
+    a.command("stop", out=path)
+    events = ft.decode(path.read_bytes())[1]
+    cdu = [e for e in events if e["kind"] == "cdu"]
+    assert cdu[0]["status"] == "geometry"
+
+
+def test_flat_clock_is_not_a_measurement():
+    r = ft.analyze(capture([], start=70, stop=70))
+    assert "flat_clock" in r["issues"]
+    assert r["full_to_first_cdu"] is None
+    assert r["cdu_gaps"] == []
+
+
+def test_unknown_tag_is_preserved_but_blocks_metrics():
+    unknown = (50, 4, 7, 8, 9)
+    raw = capture([DOWN, UP, unknown, MAIN])
+    r = ft.analyze(raw)
+    assert r["unknown_events"] == 1
+    assert "unknown_event_tags" in r["issues"]
+    assert r["full_to_first_cdu"] is None
+    u = [e for e in r["events"] if e["kind"] == "unknown"][0]
+    assert (u["tag"], u["a"], u["b"], u["c"]) == (4, 7, 8, 9)
+    r = ft.analyze(raw, allow_unknown=True)
+    assert r["full_to_first_cdu"] == 50
+
+
+def test_panel_small_callback_is_not_named_jpg():
+    a = Arm()
+    a.call("ft_panel_press", 1, 3)
+    a.key(10, ft.FULL)
+    a.cdu(20, w=160, h=120)
+    a.key(30, up=ft.FULL)
+    a.call("ft_panel_press", 1, 3)
+    assert panel_text(a, 1) == "SMALL JPG"
+    assert panel_text(a, 2) == "-"
+
+def test_site_c_has_a_distinct_counter():
+    a = Arm()
+    a.cdu(20, "c")
+    counts = struct.unpack("<3I", a.read_bytes(a.v2 + 112, 12))
+    assert counts == (0, 0, 1)
+    a.cdu(30, "a")
+    a.cdu(40, "b")
+    counts = struct.unpack("<3I", a.read_bytes(a.v2 + 112, 12))
+    assert counts == (1, 1, 1)
+
+
+def test_panel_shows_drain_while_writer_is_pending():
+    a = Arm()
+    a.call("ft_panel_press", 1, 3)
+    a.key(10, ft.FULL)
+    pending = a.call("ft_cdu_begin", ord("A"), 6000 | 4000 << 16, 0)
+    a.call("ft_panel_press", 1, 3)
+    assert panel_text(a, 1) == "DRAIN"
+    a.call("ft_cdu_end", pending, 1)
+    assert panel_text(a, 1) == "REVIEW"
+
+
+def test_panel_mode_change_includes_mode_events():
+    a = Arm()
+    a.call("ft_panel_press", 1, 3)
+    a.key(10, mode=13, drive=2)
+    a.key(20, mode=13, drive=3, down=ft.FULL, held=ft.FULL)
+    a.key(30, mode=13, drive=3, up=ft.FULL)
+    a.call("ft_panel_press", 1, 3)
+    assert panel_text(a, 1) == "MODE CHANGE"
+
+def test_v2_header_is_additive_and_reports_dropped_stop():
+    clean = capture([DOWN, UP, MAIN], version=2)
+    r = ft.analyze(clean)
+    assert r["version"] == 2 and r["full_to_first_cdu"] == 50
+    assert r["dropped_capacity"] == r["dropped_stop"] == 0
+    dropped = capture([DOWN, UP, MAIN], version=2, dropped_stop=2)
+    r = ft.analyze(dropped)
+    assert r["dropped_stop"] == 2
+    assert "events_dropped_during_stop" in r["issues"]
+    assert r["full_to_first_cdu"] is None
+
+
+def test_mode_events_distinguish_drive_change_before_shutter():
+    mode1 = (20, 3, 0, 0, 13 | (2 << 8))
+    mode2 = (50, 3, 0, 0, 13 | (3 << 8))
+    r = ft.analyze(capture([mode1, DOWN, UP, mode2, MAIN], version=2))
+    assert [(e["t"], e["mode"], e["drive"]) for e in r["mode_changes"]] == [
+        (20, 13, 2), (50, 13, 3)]
+    assert "mode_or_drive_changed" in r["issues"]
+    assert r["full_to_first_cdu"] is None
+    duplicate = ft.analyze(capture([mode1, (21, 3, 0, 0, 13 | (2 << 8)),
+                                    DOWN, UP, MAIN], version=2))
+    assert [(e["t"], e["mode"], e["drive"]) for e in duplicate["mode_changes"]] == [(20, 13, 2)]
+    assert "mode_or_drive_changed" not in duplicate["issues"]
+    assert duplicate["full_to_first_cdu"] == 50
+
+
+def test_arm_overflow_reports_capacity_drop(tmp_path):
+    a = Arm()
+    a.command("start", profile="single-m")
+    for i in range(260):
+        a.key(i, ft.FULL if i % 2 == 0 else 0, ft.FULL if i % 2 else 0)
+    h = a.command("status")
+    assert h["overflow"] and h["dropped_capacity"] == 1
+    path = tmp_path / "drop-v2.s1ft"
+    r = a.command("stop", out=path)
+    assert r["version"] == 2 and r["dropped_capacity"] == 1
+
+
+def test_arm_records_mode_change_before_shutter(tmp_path):
+    a = Arm()
+    a.command("start", profile="single-m")
+    a.key(10, mode=13, drive=2)
+    a.key(20, mode=13, drive=3, down=ft.FULL, held=ft.FULL)
+    a.key(30, mode=13, drive=3, up=ft.FULL)
+    path = tmp_path / "mode.s1ft"
+    a.command("stop", out=path)
+    events = ft.decode(path.read_bytes())[1]
+    modes = [e for e in events if e["kind"] == "mode"]
+    assert [(e["t"], e["mode"], e["drive"]) for e in modes] == [(10, 13, 2), (20, 13, 3)]
+    r = ft.analyze(path.read_bytes())
+    assert "mode_or_drive_changed" in r["issues"]

@@ -4,6 +4,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -31,3 +33,15 @@ def test_matched_example():
     assert group["contrasts"]["C-B"]["delta_ms"]["exposure_gap"]["median"] == 60
     assert group["contrasts"]["D-C"]["delta_ms"]["sync_to_main"]["n"] == 0
     assert group["arms"]["D"]["lights"]["main"]["missed"] == 1
+
+def test_strict_matched_example():
+    result = json.loads(run(sys.executable, "tools/usb_transport/flash_timeline.py",
+                            "--paired", "--strict", "examples/flash/abcd.json"))
+    assert result["strict"] is True and len(result["groups"]) == 1
+    group = result["groups"][0]
+    ab = group["contrasts"]["B-A"]
+    assert ab["delta_ms"]["full_to_exposure"]["median"] == 10
+    assert ab["delta_ms"]["gap_12"]["median"] == 20
+    assert ab["delta_ms"]["gap_23"]["median"] == 20
+    assert ab["delta_fps"]["actual_fps"]["median"] == pytest.approx(5 - 2 / 0.36)
+    assert ab["complete_three_frame_subset"]["delta_ms"]["gap_12"]["n"] == 1

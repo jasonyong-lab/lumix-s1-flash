@@ -227,6 +227,7 @@ struct lut_v2_state {
     uint32_t layer_pct[LUT_V2_MAX_LAYERS];
     uint32_t calls_a;
     uint32_t calls_b;
+    uint32_t calls_c;
     uint32_t jpg_baked;
     uint32_t last_skip;
     uint32_t prev_y_va;

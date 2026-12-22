@@ -11,27 +11,31 @@
 1. 取景界面短按右键打开快调栏，按 SET 进面板。左键退到分类，选 SYS，再按 SET。前两行仍是累计烘焙和卸载，诊断从第三行开始。
 2. 在 NEXT MODE 按 SET 循环选组。默认 B。选 TRACE，确认显示 START 后按 SET。显示 STOP 表示正在录制。按半快门收起面板。
 3. 一轮只全按一次，按住拍三张后松开，等相机处理完再进 SYS。选 TRACE 按 SET 停止。看到 REVIEW 时再按 SET 读取已停止的记录。
-4. 记下组别、状态、KEY-JPG TK 和 GAPS TK。前者是全按事件到首个候选 JPEG 回调的 tick 数，后者为两段间隔。拍单张时没有间隔。只有标定稳定且匹配构建时才可换算毫秒。
+4. 记下组别、状态、KEY-JPG TK 和 GAPS TK。前者是全按事件到首个有效测量帧候选回调的 tick 数，后者为两段间隔。低于 4 MP 的回调默认不参与测量；拍单张时没有间隔。只有标定稳定且匹配构建时才可换算毫秒。
 5. 再按 TRACE 会复查原记录。要开始下一轮，在 NEXT MODE 切换组别，重复同组可循环一圈。TRACE 显示 REPLACE? 后按 SET 才覆盖旧记录。菜单只有一轮 RAM，关机、卸载或主机启动新会话前先抄录或导出。主机启动命令不经过菜单确认，录制期间不要并用两种控制方式。
 
 | 状态 | 处理 |
 |---|---|
-| JPG / RAW JPG | 都是软件回调。RAW JPG 表示未烘焙时无法排除全部预处理，和照片文件格式无关。最大尺寸也可能只是预览图 |
+| JPG / RAW JPG | 都是软件回调。RAW JPG 表示未烘焙时无法排除全部预处理，和照片文件格式无关 |
+| SMALL JPG | 回调存在但低于 4 MP 测量门槛，或只有预览/缩略图。不会生成 KEY-JPG 有效数值；需要时用主机显式 `--size` 指定已确认尺寸 |
 | NO HOOK / NO JPG | 缺少事件源或本轮没有合适回调。面板不会自动安装事件源 |
-| CHECK KEY / KEY ORDER / MODE CHANGE | 全按、释放不完整或模式变化。保持同一驱动模式，单次按住重测 |
+| CHECK KEY / KEY ORDER / MODE CHANGE | 全按、释放不完整或模式/驱动变化。保持同一驱动模式，单次按住重测 |
 | CHECK N / EXTRA JPG / RETRY / TIED JPG / CHECK JPG | 数量、顺序、重复缓冲区或时间分辨率存疑。详情保留在原始事件中 |
-| DRAIN / REVIEW / BUSY | 等待在途事件完成，再按 TRACE。不要在拍摄过程中反复切换 |
-| OVERFLOW / CLOCK / INVALID / LUT CHANGE | 本轮不用作时序结论。缩短录制，保持 LUT 状态固定 |
+| DRAIN / REVIEW / BUSY | DRAIN 表示停止后仍有在途 writer，等待其结束；之后再显示 REVIEW。不要在拍摄过程中反复切换 |
+| OVERFLOW / CLOCK / INVALID / LUT CHANGE | 本轮不用作时序结论。缩短录制，保持 LUT 状态固定。v2 文件另报容量丢弃次数 |
 
 ### 可选的主机导出
 
-已有传输连接且同一 RAM 会话仍然存活时，使用 `s1_hw_deploy.py` 的 `flash-trace` 子命令。非默认构建用 `flash-trace --build <目录> status`。空闲时的 `clock` 返回标定 JSON，停止后用 `stop --out <新文件.s1ft>` 导出。工具检查本地构建与运行中映像，拒绝不稳定快照和文件覆盖。能否在本机切换 USB 模式后保留记录仍待实测。第一次测试请先抄下机内结果。
+已有传输连接且同一 RAM 会话仍然存活时，使用 `s1_hw_deploy.py` 的 `flash-trace` 子命令。非默认构建用 `flash-trace --build <目录> status`。空闲时的 `clock` 返回标定 JSON，停止后用 `stop --out <新文件.s1ft>` 导出。工具先校验本地构建清单与运行中 resident，再使用匹配的 `g_v2` 布局；拒绝不稳定快照、旧布局和文件覆盖。能否在本机切换 USB 模式后保留记录仍待实测。第一次测试请先抄下机内结果。
 
 ```sh
 python tools/usb_transport/flash_trace.py --events captures/round1.s1ft
+python tools/usb_transport/flash_trace.py --allow-unknown captures/round1.s1ft
 ```
 
-若有同次构建的标定，另传 `--calibration captures/clock.json --expected-build-id <采集构建的bin文件SHA256>`。S1FT v1 不内嵌构建标识，应保留导出时的构建信息。缺乏标定时保留 ticks。不要把软件回调填入 `exposure`、`sync` 或灯亮时间。
+若有同次构建的标定，另传 `--calibration captures/clock.json --expected-build-id <采集构建的bin文件SHA256>`。S1FT v2 记录容量丢弃、停止竞争丢弃和驱动模式变化；v1 文件仍可解码。导出时会同时校验头部与整包的双读一致性。缺乏标定时保留 ticks。不要把软件回调填入 `exposure`、`sync` 或灯亮时间。
+
+默认只有尺寸不小于 4 MP 的最大回调候选可用于 KEY-JPG/GAPS。若已确认相机的非默认输出尺寸，使用 `--size WIDTH HEIGHT`；`--min-area` 只改变自动推断门槛。未知事件标签默认保留记录但不产出测量值；仅在误报已排除时使用 `--allow-unknown` 复核。
 
 ## 对照拍摄
 
@@ -50,7 +54,7 @@ python tools/usb_transport/flash_trace.py --events captures/round1.s1ft
 
 ## 指标解释与判定规则
 
-Alpha 1 不校验测试者、连拍档和照片格式。运行配对统计前须按上述条件分文件处理。
+Alpha 2 默认配对保留旧口径；运行对照统计时应使用 `--paired --strict`，按测试者、设备、批次和完整条件隔离。严格模式对缺少必要字段或控制不一致的轮次不计算差值，并在 `excluded`/`missing_reasons` 中给出原因。
 
 先检查 `issues`、`caveats`、`excluded` 和缺测。分组的 `arms` 是描述统计。配对的 `contrasts` 先对每次全按取首张延迟和该次各间隔的中位数，再逐轮相减，最后按毫秒汇总中位数、P95 和有效数。没有配对号不自动推断。同步到灯亮的配对要求对应灯每帧有效，失败仍进入漏闪统计。超过基线波动且可重复才值得继续调查。
 

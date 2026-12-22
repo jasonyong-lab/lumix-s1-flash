@@ -2,6 +2,8 @@
  * drain. Never interpret JPEG callbacks as exposures or flash pulses. */
 #include "flash_panel.h"
 
+#define PANEL_MIN_AREA 4000000u
+
 static struct {
     uint32_t next, reviewed, armed, first, gap1, gap2, count;
     const char *status;
@@ -19,9 +21,9 @@ static const char *review(const struct ft_buffer *t)
     uint32_t span = t->stop_tick - t->start_tick;
     uint32_t dims = 0, area = 0, presses = 0, releases = 0, key = 0;
     uint32_t order[3], n = 0;
-    int raw = 0;
+    int raw = 0, small = 0;
     uint32_t mode_drive = 0;
-    int saw_key = 0;
+    int saw_key = 0, saw_mode = 0;
     panel.count = 0;
     if (t->overflow || t->count > FT_CAPACITY) return "OVERFLOW";
     if (span >= 0x80000000u) return "CLOCK";
@@ -29,8 +31,14 @@ static const char *review(const struct ft_buffer *t)
         const struct ft_record *r = &t->events[i];
         uint32_t elapsed = r->tick - t->start_tick;
         if (r->seq != i + 1 || elapsed > span) return "INVALID";
+        if (r->kind == 3) {
+            if ((saw_mode || saw_key) && mode_drive != r->c) return "MODE CHANGE";
+            mode_drive = r->c;
+            saw_mode = 1;
+            continue;
+        }
         if (r->kind == 1) {
-            if (saw_key && mode_drive != r->c) return "MODE CHANGE";
+            if ((saw_key || saw_mode) && mode_drive != r->c) return "MODE CHANGE";
             mode_drive = r->c;
             saw_key = 1;
             if (r->a & 0x800u) { presses++; key = elapsed; }
@@ -44,10 +52,11 @@ static const char *review(const struct ft_buffer *t)
         uint32_t w = r->b & 65535, h = r->b >> 16;
         if (r->kind != 2 || (status > 1 && status != 5) ||
             w < 160 || h < 120 || w > 8192 || h > 6144) continue;
+        if (w * h < PANEL_MIN_AREA) { small = 1; continue; }
         if (w * h > area) { area = w * h; dims = r->b; }
     }
     if (presses != 1 || releases != 1) return "CHECK KEY";
-    if (!area) return "NO JPG";
+    if (!area) return small ? "SMALL JPG" : "NO JPG";
     uint32_t flags = 0;
     for (uint32_t i = 0; i < t->count; ++i) {
         const struct ft_record *r = &t->events[i];
@@ -126,12 +135,13 @@ char *ft_panel_text(unsigned row, char *out)
     const char *s = "-";
     if (ft_try_lock()) {
         int live = ft_enabled();
+        int pending = __atomic_load_n(&t->writers, __ATOMIC_SEQ_CST) != 0;
         int saved = !live && t->session && panel.reviewed == t->session;
         if (row == FT_PROFILE) {
             uint32_t p = live || (t->session && !saved) ? t->profile : panel.next;
             s = profiles[p <= 6 ? p : 0];
         } else if (row == FT_RECORD) {
-            s = live ? "STOP" : t->session && !saved ? "REVIEW" : panel.status;
+            s = live ? "STOP" : pending ? "DRAIN" : t->session && !saved ? "REVIEW" : panel.status;
         } else if (saved && !panel.armed && panel.count) {
             if (row == FT_FIRST) {
                 out = digits(out, panel.first);

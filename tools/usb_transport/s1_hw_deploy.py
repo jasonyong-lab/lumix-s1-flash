@@ -1411,9 +1411,26 @@ class S1Deployer:
             cdu_a_hw = (self.read16(0x0059D7FE), self.read16(0x0059D800))
             cdu_b_hw = (self.read16(0x0065E054), self.read16(0x0065E056))
             cdu_c_w = self.read32(0x014FE50C)
-            raw = self.read_bytes(g_v2_va, 0x17C)
-            hdr = struct.unpack_from("<39I", raw, 0)
+            manifest_path = syms_path.parent / "stage2_v2.manifest.json"
+            if not manifest_path.is_file():
+                raise ProtocolError("local Stage-2 manifest missing; cannot verify g_v2 layout")
+            try:
+                local_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                image_path = Path(local_manifest["files"]["bin"]["path"])
+                image = image_path.read_bytes()
+                expected_hash = local_manifest["files"]["bin"]["sha256"]
+            except (OSError, KeyError, json.JSONDecodeError) as exc:
+                raise ProtocolError(f"invalid local Stage-2 manifest: {exc}") from exc
+            if hashlib.sha256(image).hexdigest() != expected_hash:
+                raise ProtocolError("local Stage-2 binary does not match its manifest")
+            if self.read_bytes(0x00E040AC, len(image)) != image:
+                raise ProtocolError("resident build differs from local Stage-2; refusing g_v2 layout read")
+            raw = self.read_bytes(g_v2_va, 0x180)
+            hdr = struct.unpack_from("<40I", raw, 0)
+            if hdr[0] != 0x32563153:
+                raise ProtocolError("unexpected g_v2 layout magic")
             extra = {
+                "layout_verified": True,
                 "site_a_hw": [f"0x{cdu_a_hw[0]:04X}", f"0x{cdu_a_hw[1]:04X}"],
                 "site_b_hw": [f"0x{cdu_b_hw[0]:04X}", f"0x{cdu_b_hw[1]:04X}"],
                 "site_c_w": f"0x{cdu_c_w:08X}",
@@ -1424,16 +1441,17 @@ class S1Deployer:
                 "layer_pct": list(hdr[25:28]),
                 "calls_a": hdr[28],
                 "calls_b": hdr[29],
-                "jpg_baked_mem": hdr[30],
-                "last_skip": hdr[31],
-                "prev_size": f"{hdr[34]}x{hdr[35]}",
-                "sample_before": f"0x{hdr[36]:06X}",
-                "sample_after": f"0x{hdr[37]:06X}",
-                "diag_wr": hdr[38],
+                "calls_c": hdr[30],
+                "jpg_baked_mem": hdr[31],
+                "last_skip": hdr[32],
+                "prev_size": f"{hdr[35]}x{hdr[36]}",
+                "sample_before": f"0x{hdr[37]:06X}",
+                "sample_after": f"0x{hdr[38]:06X}",
+                "diag_wr": hdr[39],
             }
             recs = []
             for idx in range(8):
-                off = 39 * 4 + idx * 28
+                off = 40 * 4 + idx * 28
                 site, status, fmt48, cached, w, h, ys, cs, ya, ca, yva, cva = struct.unpack_from("<4B4H4I", raw, off)
                 if w or h or status or site:
                     recs.append({

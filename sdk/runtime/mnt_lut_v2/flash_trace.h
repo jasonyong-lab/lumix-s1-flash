@@ -12,6 +12,7 @@ struct ft_buffer {
     uint32_t magic, version, stride, capacity;
     uint32_t session, active, writers, count, overflow;
     uint32_t profile, sources, start_tick, stop_tick;
+    uint32_t dropped_capacity, dropped_stop;
     struct ft_record events[FT_CAPACITY];
 };
 extern struct ft_buffer g_flash_trace;

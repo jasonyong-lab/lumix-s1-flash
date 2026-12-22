@@ -367,3 +367,201 @@ def test_contradictory_clock_edges():
     anchors = [dict(from_t=0, to_t=i, **{"from": "a", "to": "b"}) for i in (1, 2)]
     with pytest.raises(ValueError, match="inconsistent clock"):
         tl.analyze_run(dict(matched("A"), clock_anchors=anchors))
+
+def strict_sample():
+    runs = json.loads((Path(__file__).resolve().parents[3] / "examples/flash/abcd.json").read_text(encoding="utf-8"))[:2]
+    for run, times in zip(runs, ((40, 240, 440), (50, 230, 450))):
+        run["meta"].update(participant_id="p01", device_id="body01", batch_id="day01",
+                           drive_mode="M", image_format="RAW", card_id="card01",
+                           lens="20-60", aperture=5.6, iso=100, shutter_speed="1/160")
+        for f, t in zip(run["frames"], times):
+            f["exposure"] = {"t": t}
+            if run["arm"] == "B":
+                f["sync"] = {"t": t + 1}
+                f["lights"]["main"] = {"state": "lit", "t": t + 4}
+    return runs
+
+
+def strict_pairs(runs):
+    report = tl.paired_summary(runs, strict=True)
+    return [pair for g in report["groups"] for pair in g["contrasts"]["B-A"]["pairs"]]
+
+
+@pytest.mark.parametrize("key,value", [
+    ("participant_id", "p02"),
+    ("drive_mode", "H"),
+    ("image_format", "JPEG"),
+])
+def test_strict_pairing_rejects_mismatched_scope_and_controls(key, value):
+    runs = strict_sample()
+    runs[1]["meta"][key] = value
+    assert strict_pairs(runs) == []
+
+
+def test_strict_pairing_outputs_independent_exposure_segments():
+    runs = strict_sample()
+    assert [tl.analyze_run(run)["actual_fps"] for run in runs] == [5, 5]
+    pair = strict_pairs(runs)[0]
+    assert pair["full_to_exposure"] == 10
+    assert pair["exposure_gap"] == 0
+    assert pair["gap_12"] == -20
+    assert pair["gap_23"] == 20
+    assert pair["actual_fps"] == 0
+    runs[1]["meta"]["iso"] = 100.0
+    assert len(strict_pairs(runs)) == 1
+
+
+@pytest.mark.parametrize("index,expected", [
+    (2, (10, -20, None)),
+    (1, (10, None, None)),
+])
+def test_strict_pairing_retains_valid_metrics_for_incomplete_bursts(index, expected):
+    runs = strict_sample()
+    runs[1]["frames"].pop(index)
+    pair = strict_pairs(runs)[0]
+    assert tuple(pair[k] for k in ("full_to_exposure", "gap_12", "gap_23")) == expected
+    assert pair["actual_fps"] is None
+    assert pair["complete_three_frame"] is False
+
+def test_strict_pairing_isolates_same_round_for_two_participants():
+    first = strict_sample()
+    second = json.loads(json.dumps(first))
+    for run in second:
+        run["run_id"] += "-p02"
+        run["meta"]["participant_id"] = "p02"
+    report = tl.paired_summary(first + second, strict=True)
+    pairs = strict_pairs(first + second)
+    assert len(report["groups"]) == 2
+    assert len(pairs) == 2
+    assert {g["strict_scope"]["participant_id"] for g in report["groups"]} == {"p01", "p02"}
+    assert all(len(g["contrasts"]["B-A"]["pairs"]) == 1 for g in report["groups"])
+
+
+@pytest.mark.parametrize("key", ["device_id", "batch_id"])
+def test_strict_pairing_isolates_device_and_batch(key):
+    runs = strict_sample()
+    runs[1]["meta"][key] = "different"
+    report = tl.paired_summary(runs, strict=True)
+    assert strict_pairs(runs) == []
+    assert len(report["groups"]) == 2
+    assert all(g["contrasts"]["B-A"]["excluded"] == {"round-1": "missing_arm"}
+               for g in report["groups"])
+
+
+def test_strict_pairing_reports_missing_and_mismatched_controls():
+    runs = strict_sample()
+    runs[1]["meta"]["drive_mode"] = "H"
+    report = tl.paired_summary(runs, strict=True)
+    assert strict_pairs(runs) == []
+    assert [g["contrasts"]["B-A"]["excluded"]["round-1"] for g in report["groups"]] == [
+        "missing_arm", "missing_arm"]
+    valid = strict_sample()
+    alternate = json.loads(json.dumps(valid))
+    for run in alternate:
+        run["run_id"] += "-H"
+        run["meta"]["drive_mode"] = "H"
+    assert len(strict_pairs(valid + alternate)) == 2
+    runs = strict_sample()
+    del runs[1]["meta"]["image_format"]
+    report = tl.paired_summary(runs, strict=True)
+    assert strict_pairs(runs) == []
+    assert {g["contrasts"]["B-A"]["excluded"]["round-1"] for g in report["groups"]} == {
+        "missing_arm"}
+
+
+def test_strict_pairing_retains_record_with_missing_scope():
+    runs = strict_sample()
+    del runs[0]["meta"]["participant_id"]
+    report = tl.paired_summary(runs, strict=True)
+    assert strict_pairs(runs) == []
+    reasons = [g["contrasts"]["B-A"]["excluded"]["round-1"] for g in report["groups"]]
+    assert "missing_scope:participant_id" in reasons
+    assert "missing_arm" in reasons
+    assert sorted(run_id for g in report["groups"] for a in g["arms"].values()
+                  for run_id in a["run_ids"]) == ["demo-A", "demo-B"]
+
+
+def test_strict_pairing_rejects_duplicate_arm_only_within_scope():
+    runs = strict_sample()
+    duplicate = json.loads(json.dumps(runs[0]))
+    duplicate["run_id"] = "duplicate-A"
+    with pytest.raises(ValueError, match="duplicate arm"):
+        tl.paired_summary(runs + [duplicate], strict=True)
+    other_scope = json.loads(json.dumps(runs))
+    for run in other_scope:
+        run["run_id"] += "-other"
+        run["meta"]["batch_id"] = "day02"
+    assert len(strict_pairs(runs + other_scope)) == 2
+
+
+def test_legacy_pairing_remains_opt_in_compatible():
+    runs = strict_sample()
+    runs[1]["meta"]["participant_id"] = "p02"
+    pair = tl.paired_summary(runs)["groups"][0]["contrasts"]["B-A"]["pairs"][0]
+    assert pair["full_to_exposure"] == 10
+    assert "gap_12" not in pair
+
+
+@pytest.mark.parametrize("index,missing", [(2, "gap_23"), (1, "gap_12")])
+def test_strict_missing_frame_reasons_and_complete_subset(index, missing):
+    runs = strict_sample()
+    runs[1]["frames"].pop(index)
+    report = tl.paired_summary(runs, strict=True)
+    group = report["groups"][0]
+    contrast = group["contrasts"]["B-A"]
+    reasons = contrast["delta_ms"][missing]["missing_reasons"]["round-1"]["B"]
+    assert reasons == [f"missing_frame:{index + 1}"]
+    assert contrast["complete_three_frame_subset"]["pairs"] == []
+    assert group["arms"]["B"]["three_frame_capture_complete"] == {"true": 0, "false": 1}
+    assert group["arms"]["B"]["complete_three_frame_subset"]["runs"] == 0
+
+
+def test_strict_metrics_do_not_depend_on_other_validity():
+    runs = strict_sample()
+    runs[1]["frames"][0]["full_press"] = None
+    pair = strict_pairs(runs)[0]
+    assert pair["full_to_exposure"] is None
+    assert pair["gap_12"] == -20
+    assert pair["gap_23"] == 20
+    assert pair["actual_fps"] == 0
+    assert pair["unavailable"]["full_to_exposure"]["B"] == ["missing_full_press:frame1"]
+    runs = strict_sample()
+    runs[0]["frames"][1]["exposure"]["t"] = 40
+    pair = strict_pairs(runs)[0]
+    assert pair["gap_12"] is None
+    assert pair["gap_23"] == -180
+    assert pair["exposure_gap"] is None
+    assert pair["actual_fps"] is None
+
+
+def test_segmented_exposure_cross_clock_wrap_and_seconds():
+    anchored = mkrun("anchored-gaps", "A", [
+        frame(1, sig(0), sig(40, "cam"), None),
+        frame(2, None, sig(245, "scope"), None),
+        frame(3, None, sig(440, "cam"), None),
+    ], clock_anchors=[{"from": "cam", "to": "scope", "from_t": 0, "to_t": 5}])
+    rep = tl.analyze_run(anchored)
+    assert [f["exposure_gap_before"] for f in rep["frames"]] == [None, 200, 200]
+    assert rep["actual_fps"] == 5
+    wrapped = mkrun("wrapped-gaps", "A", [
+        frame(1, sig(0xFFFFFFF0), sig(0xFFFFFFF0), None),
+        frame(2, None, sig(0x10), None),
+        frame(3, None, sig(0x30), None),
+    ], clock_modulus=1 << 32)
+    rep = tl.analyze_run(wrapped)
+    assert rep["exposure_gaps"] == [32, 32]
+    assert rep["actual_fps"] == pytest.approx(31.25)
+    runs = strict_sample()
+    runs[1]["time_unit"] = "s"
+    for fr in runs[1]["frames"]:
+        for key in ("full_press", "exposure", "sync"):
+            if fr[key] is not None:
+                fr[key]["t"] /= 1000
+        for light in fr["lights"].values():
+            if "t" in light:
+                light["t"] /= 1000
+    pair = strict_pairs(runs)[0]
+    assert pair["full_to_exposure"] == pytest.approx(10)
+    assert pair["gap_12"] == pytest.approx(-20)
+    assert pair["gap_23"] == pytest.approx(20)
+    assert pair["actual_fps"] == pytest.approx(0)

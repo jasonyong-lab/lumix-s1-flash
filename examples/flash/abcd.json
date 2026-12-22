@@ -17,7 +17,17 @@
       "focal_mm": 35,
       "af_mode": "MF",
       "shutter": "mechanical 1/160",
-      "lut": false
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
     },
     "frames": [
       {
@@ -101,7 +111,17 @@
       "focal_mm": 35,
       "af_mode": "MF",
       "shutter": "mechanical 1/160",
-      "lut": false
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
     },
     "frames": [
       {
@@ -194,7 +214,17 @@
       "focal_mm": 35,
       "af_mode": "MF",
       "shutter": "mechanical 1/160",
-      "lut": false
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
     },
     "frames": [
       {
@@ -287,7 +317,17 @@
       "focal_mm": 35,
       "af_mode": "MF",
       "shutter": "mechanical 1/160",
-      "lut": false
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
     },
     "frames": [
       {

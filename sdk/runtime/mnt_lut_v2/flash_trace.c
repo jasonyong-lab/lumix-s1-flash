@@ -6,7 +6,10 @@
 
 struct ft_buffer g_flash_trace;
 typedef char ft_record_size[(sizeof(struct ft_record) == 24) ? 1 : -1];
-typedef char ft_buffer_size[(sizeof(struct ft_buffer) == 52 + 24 * FT_CAPACITY) ? 1 : -1];
+typedef char ft_buffer_size[(sizeof(struct ft_buffer) == 60 + 24 * FT_CAPACITY) ? 1 : -1];
+
+static uint32_t mode_last;
+static uint32_t mode_known;
 
 /* noinline keeps a stable scheduling point for deterministic interleaving tests */
 static __attribute__((noinline)) uint32_t tick(void)
@@ -28,10 +31,11 @@ void ft_unlock(void)
 void ft_init(void)
 {
     busy = 0;
+    mode_last = mode_known = 0;
     ft_panel_init();
     /* lut_init has just zeroed .bss, but a direct re-init must not keep stale sessions. */
     g_flash_trace.magic = 0x54463153u; /* S1FT, little endian */
-    g_flash_trace.version = 1;
+    g_flash_trace.version = 2;
     g_flash_trace.stride = sizeof(struct ft_record);
     g_flash_trace.capacity = FT_CAPACITY;
     g_flash_trace.session = 0;
@@ -43,6 +47,8 @@ void ft_init(void)
     g_flash_trace.sources = 0;
     g_flash_trace.start_tick = 0;
     g_flash_trace.stop_tick = 0;
+    g_flash_trace.dropped_capacity = 0;
+    g_flash_trace.dropped_stop = 0;
 }
 
 void ft_shutdown(void)
@@ -83,6 +89,8 @@ int ft_start_locked(uint32_t profile, uint32_t sources)
     t->profile = profile;
     t->sources = sources;
     t->count = t->overflow = t->stop_tick = 0;
+    t->dropped_capacity = t->dropped_stop = 0;
+    mode_last = mode_known = 0;
     t->start_tick = tick();
     __atomic_store_n(&t->active, t->session, __ATOMIC_SEQ_CST);
     return 0;
@@ -102,6 +110,7 @@ static struct ft_record *reserve(uint32_t kind)
     if (!id) return 0;
     __atomic_fetch_add(&t->writers, 1u, __ATOMIC_SEQ_CST);
     if (__atomic_load_n(&t->active, __ATOMIC_SEQ_CST) != id) {
+        __atomic_fetch_add(&t->dropped_stop, 1u, __ATOMIC_RELAXED);
         finish(0);
         return 0;
     }
@@ -110,12 +119,14 @@ static struct ft_record *reserve(uint32_t kind)
      * accepted event's tick is therefore never later than stop_tick. */
     uint32_t when = tick();
     if (__atomic_load_n(&t->active, __ATOMIC_SEQ_CST) != id) {
+        __atomic_fetch_add(&t->dropped_stop, 1u, __ATOMIC_RELAXED);
         finish(0);
         return 0;
     }
     uint32_t i = __atomic_fetch_add(&t->count, 1u, __ATOMIC_RELAXED);
     if (i >= FT_CAPACITY) {
         __atomic_store_n(&t->overflow, 1u, __ATOMIC_RELAXED);
+        __atomic_fetch_add(&t->dropped_capacity, 1u, __ATOMIC_RELAXED);
         ft_shutdown();
         finish(0);
         return 0;
@@ -126,9 +137,23 @@ static struct ft_record *reserve(uint32_t kind)
     return r;
 }
 
+static void note_mode(uint32_t mode_drive)
+{
+    if (mode_known && mode_last == mode_drive) return;
+    struct ft_record *r = reserve(3);
+    if (!r) return;
+    r->a = 0;
+    r->b = 0;
+    r->c = mode_drive;
+    mode_last = mode_drive;
+    mode_known = 1;
+    finish(r);
+}
+
 void ft_key_event(uint32_t held, uint32_t down, uint32_t repeat, uint32_t up,
                   uint32_t mode_drive)
 {
+    note_mode(mode_drive);
     const uint32_t mask = 0xA00u;
     if (!((down | up) & mask)) return;
     struct ft_record *r = reserve(1);

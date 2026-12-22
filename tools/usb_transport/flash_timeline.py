@@ -17,6 +17,11 @@ LIGHTS = ("main", "rim", "background")
 META_KEYS = ("profile", "camera_build", "single_contact_state", "send_mode",
              "groups", "power", "focal_mm", "af_mode", "shutter", "lut")
 FLASH_METRICS = ("full_to_sync", "full_to_main", "sync_to_main", "sync_to_rim", "sync_to_background")
+STRICT_SCOPE_KEYS = ("participant_id", "device_id", "batch_id")
+STRICT_CONTROL_KEYS = ("camera_build", "lens", "focal_mm", "aperture", "iso",
+                       "shutter_speed", "af_mode", "shutter", "drive_mode",
+                       "image_format", "card_id", "lut")
+SEGMENT_METRICS = ("gap_12", "gap_23")
 
 
 def _number(value, what):
@@ -288,6 +293,9 @@ def analyze_run(run):
     actual_fps = None
     ids_sorted = [p["frame_id"] for p in parsed]
     contiguous = ids_sorted[0] == 1 and all(b - a == 1 for a, b in zip(ids_sorted, ids_sorted[1:]))
+    capture_complete = len(parsed) == 3 and contiguous
+    if not capture_complete:
+        caveats.append("incomplete_three_frame_capture")
     if len(parsed) != 3:
         caveats.append("not_three_frame_burst_fps_not_defined")
     elif not contiguous:
@@ -380,6 +388,7 @@ def analyze_run(run):
         "actual_fps": actual_fps,
         "fps_formula": "2/(last_exposure-first_exposure)",
         "lights": light_stats,
+        "three_frame_capture_complete": capture_complete,
         "three_frame_complete": complete,
         "three_frame_complete_reasons": sorted(set(reasons)),
         "jpeg_callbacks": jpeg,
@@ -391,6 +400,12 @@ def _collect(rep, metric):
         if len(rep["frames"]) == 3 and rep["actual_fps"] is None:
             return [None, None]
         return [f["exposure_gap_before"] for f in rep["frames"][1:]]
+    if metric in SEGMENT_METRICS:
+        frame_id = 2 if metric == "gap_12" else 3
+        fr = next((f for f in rep["frames"] if f["frame_id"] == frame_id), None)
+        return [None if fr is None else fr["exposure_gap_before"]]
+    if metric == "actual_fps":
+        return [rep["actual_fps"]]
     if metric == "full_to_exposure":
         return [rep["first_full_to_exposure"]]
     if metric == "full_to_sync":
@@ -402,7 +417,7 @@ def _collect(rep, metric):
     return [fr["sync_to_light"].get(light) for fr in rep["frames"]]
 
 
-def _paired_metric(reports, metric):
+def _paired_metric(reports, metric, strict=False):
     values, missing, failed_runs = [], 0, []
     for rep in reports:
         row = _collect(rep, metric)
@@ -410,10 +425,14 @@ def _paired_metric(reports, metric):
         missing += len(bad)
         if bad:
             failed_runs.append(rep["run_id"])
-        scale = 1000 if rep["unit"] == "s" else 1
+        scale = 1000 if rep["unit"] == "s" and metric != "actual_fps" else 1
         values.extend(v * scale for v in row if v is not None)
-    return {"runs": len(reports), **_stats(values), "missing": missing,
-            "failed_runs": sorted(failed_runs)}
+    result = {"runs": len(reports), **_stats(values), "missing": missing,
+              "failed_runs": sorted(failed_runs)}
+    if strict:
+        result["failed_reasons"] = {rep["run_id"]: _missing_reasons(rep, metric)
+                                    for rep in reports if rep["run_id"] in failed_runs}
+    return result
 
 
 ARM_MODES = {
@@ -424,36 +443,118 @@ ARM_MODES = {
 }
 
 
-def _mismatch(a, b):
+def _unknown(value):
+    return value in (None, "", "unknown", [], {})
+
+
+def _mismatch(a, b, strict=False):
+    if strict:
+        for key in STRICT_SCOPE_KEYS:
+            av, bv = a["meta"].get(key), b["meta"].get(key)
+            if _unknown(av) or _unknown(bv):
+                return "missing_scope:" + key
+            if av != bv:
+                return "mismatched_scope:" + key
     for rep in (a, b):
         m = rep["meta"]
         if (m["profile"], m["single_contact_state"], m["send_mode"]) != ARM_MODES[rep["arm"]]:
             return "unconfirmed_mode:" + rep["arm"]
         if rep["arm"] == "A" and any(s["lit"] or s["missed"] for s in rep["lights"].values()):
             return "unexpected_flash_baseline"
-    if len(a["frames"]) != len(b["frames"]):
+    if not strict and len(a["frames"]) != len(b["frames"]):
         return "different_burst_lengths"
-    controls = ["camera_build", "focal_mm", "af_mode", "shutter", "lut"]
+    controls = list(STRICT_CONTROL_KEYS) if strict else ["camera_build", "focal_mm", "af_mode", "shutter", "lut"]
     if a["arm"] != "A":
         controls.extend(["groups", "power"])
-    for k in controls:
-        v = a["meta"][k]
-        if v in (None, "", "unknown", [], {}) or v != b["meta"][k]:
-            return "check_control:" + k
+    for key in controls:
+        av, bv = a["meta"].get(key), b["meta"].get(key)
+        if _unknown(av) or _unknown(bv):
+            return ("missing_control:" if strict else "check_control:") + key
+        if av != bv:
+            return ("mismatched_control:" if strict else "check_control:") + key
     return None
 
 
 def _burst_value(rep, metric):
-    # Equal weight per burst. Do not silently compare different subsets of lights.
     if metric == "exposure_gap" and rep["actual_fps"] is None:
         return None
     values = _collect(rep, metric)
     if not values or None in values:
         return None
-    return _stats(values)["median"] * (1000 if rep["unit"] == "s" else 1)
+    scale = 1000 if rep["unit"] == "s" and metric != "actual_fps" else 1
+    return _stats(values)["median"] * scale
 
 
-def _contrasts(arms):
+def _missing_reasons(rep, metric):
+    if _burst_value(rep, metric) is not None:
+        return []
+    if metric == "actual_fps":
+        reasons = [c for c in rep["caveats"] if "fps" in c or c == "incomplete_three_frame_capture"]
+        reasons.extend(i for i in rep["issues"]
+                       if "fps" in i or "exposure_sequence" in i or "exposure_span" in i)
+        return sorted(set(reasons)) or ["actual_fps_unavailable"]
+    if metric in SEGMENT_METRICS:
+        frame_id = 2 if metric == "gap_12" else 3
+        fr = next((f for f in rep["frames"] if f["frame_id"] == frame_id), None)
+        if fr is None:
+            return [f"missing_frame:{frame_id}"]
+        prev = next((f for f in rep["frames"] if f["frame_id"] == frame_id - 1), None)
+        reasons = []
+        if prev is None:
+            reasons.append(f"missing_frame:{frame_id - 1}")
+        elif prev["exposure"] is None:
+            reasons.append(f"missing_exposure:frame{frame_id - 1}")
+        if fr["exposure"] is None:
+            reasons.append(f"missing_exposure:frame{frame_id}")
+        if not reasons:
+            reasons.extend(i for i in rep["issues"] if "clock" in i or "exposure_gap" in i)
+        return sorted(set(reasons)) or ["invalid_or_unmeasured_exposure_gap"]
+    if metric == "full_to_exposure":
+        first = next((f for f in rep["frames"] if f["frame_id"] == 1), None)
+        if first is None:
+            return ["missing_frame:1"]
+        reasons = []
+        if first["full_press"] is None:
+            reasons.append("missing_full_press:frame1")
+        if first["exposure"] is None:
+            reasons.append("missing_exposure:frame1")
+        if not reasons:
+            reasons.extend(i for i in rep["issues"] if "clock" in i)
+        return sorted(set(reasons)) or ["full_to_exposure_unavailable"]
+    if metric == "exposure_gap":
+        return ["complete_three_frame_exposure_required"]
+    return ["unmeasured_or_invalid:" + metric]
+
+
+def _delta_stats(rows, metric, strict):
+    result = {**_stats([r[metric] for r in rows if r[metric] is not None]),
+              "missing": [r["pair_id"] for r in rows if r[metric] is None]}
+    if strict:
+        result["missing_reasons"] = {r["pair_id"]: r["unavailable"][metric]
+                                     for r in rows if r[metric] is None}
+    return result
+
+
+def _contrast_result(left, right, rows, excluded, strict):
+    metrics = ["full_to_exposure", "exposure_gap"]
+    if strict:
+        metrics.extend(SEGMENT_METRICS)
+    if left != "A":
+        metrics.extend(FLASH_METRICS)
+    result = {"pairs": rows, "excluded": excluded,
+              "delta_ms": {k: _delta_stats(rows, k, strict) for k in metrics}}
+    if strict:
+        result["delta_fps"] = {"actual_fps": _delta_stats(rows, "actual_fps", strict)}
+        complete = [r for r in rows if r["complete_three_frame"]]
+        result["complete_three_frame_subset"] = {
+            "pairs": complete,
+            "delta_ms": {k: _delta_stats(complete, k, strict) for k in metrics},
+            "delta_fps": {"actual_fps": _delta_stats(complete, "actual_fps", strict)},
+        }
+    return result
+
+
+def _contrasts(arms, strict=False):
     pairs = {}
     for arm, reports in arms.items():
         for r in reports:
@@ -465,37 +566,85 @@ def _contrasts(arms):
             block[arm] = r
     result = {}
     for left, right in ("AB", "BC", "CD"):
-        metrics = ["full_to_exposure", "exposure_gap"]
-        if left != "A":
-            metrics.extend(FLASH_METRICS)
         rows, excluded = [], {}
         for pid, block in sorted(pairs.items()):
+            if left not in block and right not in block:
+                continue
+            if strict:
+                missing_scope = [key for arm in (left, right) if arm in block
+                                 for key in STRICT_SCOPE_KEYS if _unknown(block[arm]["meta"].get(key))]
+                if missing_scope:
+                    excluded[pid] = "missing_scope:" + sorted(missing_scope)[0]
+                    continue
             if left not in block or right not in block:
-                if left in block or right in block:
-                    excluded[pid] = "missing_arm"
+                excluded[pid] = "missing_arm"
                 continue
             a, b = block[left], block[right]
-            why = _mismatch(a, b)
+            why = _mismatch(a, b, strict)
             if why:
                 excluded[pid] = why
                 continue
             row = {"pair_id": pid, "runs": [a["run_id"], b["run_id"]]}
+            metrics = ["full_to_exposure", "exposure_gap"]
+            if strict:
+                metrics.extend(SEGMENT_METRICS)
+            if left != "A":
+                metrics.extend(FLASH_METRICS)
+            if strict:
+                metrics.append("actual_fps")
+            unavailable = {}
             for metric in metrics:
                 x, y = _burst_value(a, metric), _burst_value(b, metric)
                 row[metric] = None if x is None or y is None else y - x
+                if strict and row[metric] is None:
+                    unavailable[metric] = {left: _missing_reasons(a, metric),
+                                           right: _missing_reasons(b, metric)}
+            if strict:
+                row["complete_three_frame"] = a["actual_fps"] is not None and b["actual_fps"] is not None
+                row["capture_complete"] = {left: a["three_frame_capture_complete"],
+                                           right: b["three_frame_capture_complete"]}
+                row["unavailable"] = unavailable
             rows.append(row)
-        result[right + "-" + left] = {
-            "pairs": rows, "excluded": excluded,
-            "delta_ms": {k: {**_stats([r[k] for r in rows if r[k] is not None]),
-                             "missing": [r["pair_id"] for r in rows if r[k] is None]}
-                         for k in metrics}}
+        result[right + "-" + left] = _contrast_result(left, right, rows, excluded, strict)
     return result
 
 
-def paired_summary(runs):
-    """Group by condition_id and arm; A is compared with B on exposure only."""
+def _freeze(value):
+    if isinstance(value, bool) or value is None:
+        return json.dumps(value, sort_keys=True, ensure_ascii=False)
+    if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise ValueError("control values must be finite")
+        return "number:" + format(float(value), ".17g")
+    return json.dumps(value, sort_keys=True, ensure_ascii=False)
+
+
+def _strict_pair_key(rep):
+    return (rep.get("condition_id") or "default",
+            *((key, _freeze(rep["meta"].get(key))) for key in STRICT_SCOPE_KEYS))
+
+
+def _strict_group_key(rep):
+    return _strict_pair_key(rep) + tuple((key, _freeze(rep["meta"].get(key)))
+                                         for key in STRICT_CONTROL_KEYS)
+
+
+def _restrict_contrasts(contrasts, pair_ids):
+    result = {}
+    for name, contrast in contrasts.items():
+        rows = [r for r in contrast["pairs"] if r["pair_id"] in pair_ids]
+        excluded = {pid: why for pid, why in contrast["excluded"].items() if pid in pair_ids}
+        result[name] = _contrast_result(name[-1], name[0], rows, excluded, True)
+    return result
+
+
+def paired_summary(runs, strict=False):
+    """Group by condition and arm, optionally enforcing acquisition identity and controls."""
     if not runs:
-        return {"time_unit": "ms", "synthetic": None, "groups": []}
+        result = {"time_unit": "ms", "synthetic": None, "groups": []}
+        if strict:
+            result["strict"] = True
+        return result
     flags = {r.get("synthetic") for r in runs if isinstance(r, dict)}
     if not flags <= {True, False}:
         raise ValueError("each run must declare synthetic true or false")
@@ -506,9 +655,10 @@ def paired_summary(runs):
         raise ValueError("duplicate run_id")
     groups = {}
     for rep in reports:
-        gid = rep.get("condition_id") or "default"
+        gid = _strict_group_key(rep) if strict else (rep.get("condition_id") or "default")
         arm = rep.get("arm") or "unspecified"
         groups.setdefault(gid, {}).setdefault(arm, []).append(rep)
+    all_contrasts = {gid: _contrasts(arms, strict) for gid, arms in groups.items()}
     out_groups = []
     light_names = list(LIGHTS)
     for gid in sorted(groups):
@@ -516,13 +666,17 @@ def paired_summary(runs):
         for arm in sorted(groups[gid]):
             reps = groups[gid][arm]
             metrics = {}
-            for metric in ("full_to_exposure", "exposure_gap"):
-                metrics[metric] = _paired_metric(reps, metric)
+            exposure_metrics = ["full_to_exposure", "exposure_gap"]
+            if strict:
+                exposure_metrics.extend(SEGMENT_METRICS)
+                exposure_metrics.append("actual_fps")
+            for metric in exposure_metrics:
+                metrics[metric] = _paired_metric(reps, metric, strict)
             for metric in FLASH_METRICS:
                 if arm == "A":
                     metrics[metric] = {"excluded": "arm_A_has_no_flash", "n": 0}
                 else:
-                    metrics[metric] = _paired_metric(reps, metric)
+                    metrics[metric] = _paired_metric(reps, metric, strict)
             counts = {n: {"lit": 0, "missed": 0, "disabled": 0, "unmeasured": 0}
                       for n in light_names}
             for rep in reps:
@@ -547,30 +701,58 @@ def paired_summary(runs):
                 },
                 "run_ids": sorted(rep["run_id"] for rep in reps),
             }
+            if strict:
+                capture = [rep["three_frame_capture_complete"] for rep in reps]
+                complete_reps = [rep for rep in reps if rep["actual_fps"] is not None]
+                arms_out[arm]["three_frame_capture_complete"] = {
+                    "true": capture.count(True), "false": capture.count(False),
+                }
+                arms_out[arm]["complete_three_frame_subset"] = {
+                    "runs": len(complete_reps),
+                    "run_ids": sorted(rep["run_id"] for rep in complete_reps),
+                    "metrics": {metric: _paired_metric(complete_reps, metric, True)
+                                for metric in exposure_metrics},
+                }
         base = arms_out.get("A", {}).get("metrics")
         baseline = None
         if base is not None:
             baseline = {"arm": "A", "full_to_exposure": base["full_to_exposure"],
                         "exposure_gap": base["exposure_gap"],
                         "variation_rule": "max-min of valid baseline samples"}
-        out_groups.append({"condition_id": gid, "arms": arms_out,
-                           "baseline_variation": baseline,
-                           "contrasts": _contrasts(groups[gid]),
-                           "unpaired_runs": sorted(r["run_id"] for a in groups[gid].values()
-                                                   for r in a if r["pair_id"] is None)})
-    return {"time_unit": "ms", "synthetic": reports[0]["synthetic"], "groups": out_groups}
+            if strict:
+                baseline.update({metric: base[metric] for metric in SEGMENT_METRICS + ("actual_fps",)})
+
+        contrasts = all_contrasts[gid]
+        group = {"condition_id": groups[gid][next(iter(groups[gid]))][0]["condition_id"] if strict else gid,
+                 "arms": arms_out, "baseline_variation": baseline, "contrasts": contrasts,
+                 "unpaired_runs": sorted(r["run_id"] for a in groups[gid].values()
+                                         for r in a if r["pair_id"] is None)}
+        if strict:
+            first = groups[gid][next(iter(groups[gid]))][0]
+            group["strict_scope"] = {key: first["meta"].get(key) for key in STRICT_SCOPE_KEYS}
+            group["strict_controls"] = {key: first["meta"].get(key)
+                                        for key in STRICT_CONTROL_KEYS}
+        out_groups.append(group)
+    result = {"time_unit": "ms", "synthetic": reports[0]["synthetic"], "groups": out_groups}
+    if strict:
+        result["strict"] = True
+    return result
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", type=Path, nargs="+")
     p.add_argument("--paired", action="store_true", help="paired A/B/C/D summary")
+    p.add_argument("--strict", action="store_true",
+                   help="with --paired, isolate acquisition scopes and report independent exposure segments")
     args = p.parse_args(argv)
+    if args.strict and not args.paired:
+        p.error("--strict requires --paired")
     runs = []
     for f in args.files:
         data = json.loads(f.read_text(encoding="utf-8"))
         runs.extend(data if isinstance(data, list) else [data])
-    result = paired_summary(runs) if args.paired else [analyze_run(r) for r in runs]
+    result = paired_summary(runs, strict=args.strict) if args.paired else [analyze_run(r) for r in runs]
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False))
     return 0
 

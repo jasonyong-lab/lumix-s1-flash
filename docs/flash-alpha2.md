@@ -1,6 +1,6 @@
 # Alpha 2 开发与实机验证计划
 
-适用机型为初代 DC-S1，MC892 V2.40。实现基线为 [Alpha 1](https://github.com/jasonyong-lab/lumix-s1-flash/commit/bbb5d40d5043813f5317e1ae477d220a554e4622)。以下任务尚未完成。实测数据入口为 [Issue #1](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)。
+适用机型为初代 DC-S1，MC892 V2.40。实现基线为 [Alpha 1](https://github.com/jasonyong-lab/lumix-s1-flash/commit/bbb5d40d5043813f5317e1ae477d220a554e4622)。截至 2026-12-23，阶段 1、2 的主机算法、S1FT v2 记录语义和 ARM 回调回归已完成离线验证；阶段 3、4 仍需实机授权和数据。实测数据入口为 [Issue #1](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)。
 
 ## 核心问题
 
@@ -19,15 +19,19 @@
 
 入口为 [flash_timeline.py](../tools/usb_transport/flash_timeline.py) 的 `paired_summary`、`_contrasts` 和 `_mismatch`。回归测试放在 [test_flash_timeline.py](../tools/usb_transport/tests/test_flash_timeline.py)。
 
-当前实现按条件和轮次组织对照，未核对测试者、驱动模式及照片格式。使用 [abcd.json](../examples/flash/abcd.json) 的 A、B 两条记录，每次只改一项，基线均产生 1 个有效 B−A 配对。
+Alpha 2 已实现 `paired_summary(..., strict=True)` 和 CLI `--paired --strict`。使用 [abcd.json](../examples/flash/abcd.json) 的 A、B 两条记录，每次只改一项，基线产生 1 个有效 B−A 配对。
 
-| 修改字段 | A | B | Alpha 2 预期 |
+| 修改字段 | A | B | Alpha 2 严格模式 |
 |---|---|---|---|
-| `meta.participant_id` | p01 | p02 | 各自缺少对照组，不能跨人配对 |
-| `meta.drive_mode` | M | H | 排除并注明驱动模式不一致 |
-| `meta.image_format` | RAW | JPEG | 排除并注明照片格式不一致 |
+| `meta.participant_id` | p01 | p02 | 拆成两个单臂组，不跨人配对 |
+| `meta.drive_mode` | M | H | 两个控制组各自缺臂，不生成配对 |
+| `meta.image_format` | RAW | JPEG | 两个控制组各自缺臂，不生成配对 |
 
-新增严格配对模式，保留现有单文件分析能力。测试者使用匿名编号，机身用本次采集内的设备代号，禁止录入序列号。以测试者、设备、采集批次、条件和轮次划分配对范围。两位测试者都使用 `round-1` 时应分别保留各自的 A/B。严格模式下缺少必要字段的记录仍进入样本清单，但不计算差值。旧版数据须显示未核对的条件。
+```sh
+python tools/usb_transport/flash_timeline.py --paired --strict examples/flash/abcd.json
+```
+
+严格模式保留现有单文件分析和默认配对能力。测试者使用匿名编号，机身用本次采集内的设备代号，禁止录入序列号。以测试者、设备、采集批次、条件和完整固定控制域划分配对范围；不同控制域使用同一 `pair_id` 时分别成为独立组，不会误报重复组别或交叉配对。两位测试者都使用 `round-1` 时分别保留各自的 A/B。严格模式下缺少必要字段的记录仍进入样本清单，但不计算差值。旧版数据可按默认命令运行，但不会得到严格结论。
 
 同一轮固定机身构建、镜头、焦距、曝光参数、对焦、机械快门、连拍档、照片格式、存储卡和 LUT 状态。A 组没有灯具及功率，B、C、D 之间另核对引闪器、灯具尾缀、灯组和功率。按同样的条件拆分描述统计，避免在汇总阶段重新混入其他设备。未知单触点状态、重复组别及混合真实与合成数据须保留现有防误判行为。
 
@@ -43,7 +47,9 @@
 | 三帧平均帧率 | 2 / (E3 − E1)，时间单位为秒 | 三次曝光必须连续且时间严格递增 |
 | 同步至主闪 | 同一帧、同一灯的 L − S | 缺同步、仅预闪、未测或主闪归属不明时留空 |
 
-对照差值按轮次计算 B−A、C−B 和 D−C。保留原有 `exposure_gap` 字段，并新增独立的 `gap_12`、`gap_23`。按指标输出有效对数、中位数、P95、缺测和排除原因。条件匹配但某次仅拍两张时，首张和第一段间隔可独立判断，同时报告拍摄未完成；不得为缺失帧补零。另列完整三帧子集结果，便于检查只保留成功样本带来的偏差。
+对照差值按轮次计算 B−A、C−B 和 D−C，已保留原有 `exposure_gap` 字段，并新增独立的 `gap_12`、`gap_23` 和 `actual_fps`。严格模式按指标输出有效对数、中位数、P95、缺测和逐次原因；条件匹配但某次仅拍两张时，首张和第一段间隔可独立判断，同时 `three_frame_capture_complete=false`。不得为缺失帧补零，不得用 `gap_23` 代替缺失的相邻间隔。另列完整三帧子集结果，便于检查只保留成功样本带来的偏差。
+
+S1FT v2 在 v1 记录基础上增加 `dropped_capacity`、`dropped_stop` 和驱动模式变化事件。容量溢出保留前 256 条并明确停止；停止瞬间的在途写入单独计数，相关轮次不得作为完整测量。主机仍可解码旧 v1 文件；新 resident 导出的 v2 文件由同一版本主机解析。
 
 **验收样例（合成，单位 ms）**　P 均为 0。A 的曝光时间为 [40, 240, 440]，B 为 [50, 230, 450]。两组平均帧率均为 5 fps，旧间隔汇总的差为 0。新报告应给出首张 +10、第二张间隔 −20、第三张间隔 +20。若删除 B 的第三张，第三张差值与 B 的三帧帧率必须为空。若移除 B 的第二张，两个相邻差值都必须为空。
 

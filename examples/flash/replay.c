@@ -1,8 +1,11 @@
 /* Synthetic S1FT round trip. No device I/O. */
 #include <assert.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include "flash_panel.h"
+
+typedef char ft_events_offset[(offsetof(struct ft_buffer, events) == 60) ? 1 : -1];
 
 static uint32_t now;
 uint32_t ft_port_tick(void) { return now; }
@@ -48,7 +51,7 @@ int main(int argc, char **argv)
     check(FT_GAPS, "200/210");
     FILE *out = fopen(argv[1], "wbx");
     if (!out) return 3;
-    size_t size = 52 + g_flash_trace.count * sizeof(struct ft_record);
+    size_t size = offsetof(struct ft_buffer, events) + g_flash_trace.count * sizeof(struct ft_record);
     if (fwrite(&g_flash_trace, 1, size, out) != size || fclose(out)) return 4;
     ft_panel_press(FT_PROFILE, 3);
     check(FT_RECORD, "REPLACE?");

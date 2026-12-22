@@ -1,0 +1,83 @@
+# Alpha 2 离线开发交接断点
+
+日期：2026-12-23。起点提交：`89180ee`。本断点只覆盖主机分析、ARM 回调和离线仿真，未连接真实相机，未部署 resident，未产生可信实机闪光时序结论。
+
+## 本轮完成
+
+- 严格 A/B/C/D 配对：测试者、设备、采集批次、条件和完整固定控制域隔离；默认配对行为保留。
+- 独立分段指标：`full_to_exposure`、`gap_12`、`gap_23`、`actual_fps`，附加完整三帧子集和逐指标缺测原因。
+- S1FT v2：容量丢弃、停止期丢弃、驱动模式变化；主机兼容 v1。
+- CDU 诊断：真机预遍形状不再被 stride 误杀；低于 4 MP 的回调默认不作测量帧；面板显示 `SMALL JPG`。
+- 时序健壮性：`flat_clock`、未知事件默认阻断、重复 mode 事件去重、`DRAIN` 可见、`MODE CHANGE` 由模式事件覆盖。
+- 主机读取：`jpg_diag` 先校验本地构建哈希与运行中 resident，再使用新 `g_v2` 偏移；Site C 独立计数。
+- 外部分析：完成 44 个 LUMIX 相关仓库的本地参考抽取；Issue #1 无回复。
+
+## 修改文件
+
+- `tools/usb_transport/flash_timeline.py`
+- `tools/usb_transport/flash_trace.py`
+- `tools/usb_transport/s1_hw_deploy.py`
+- `tools/usb_transport/tests/test_flash_timeline.py`
+- `tools/usb_transport/tests/test_flash_trace.py`
+- `tools/usb_transport/tests/test_flash_examples.py`
+- `examples/flash/abcd.json`
+- `examples/flash/replay.c`
+- `sdk/runtime/mnt_lut_v2/flash_trace.c`
+- `sdk/runtime/mnt_lut_v2/flash_trace.h`
+- `sdk/runtime/mnt_lut_v2/flash_panel.c`
+- `sdk/runtime/mnt_lut_v2/lut_v2.c`
+- `sdk/runtime/mnt_lut_v2/lut_v2.h`
+- `README.md`
+- `docs/flash-alpha2.md`
+- `docs/flash-diagnostics.md`
+- `docs/flash-offline-research.md`
+- `docs/flash-alpha2-handover.md`
+
+## 验证结果
+
+```sh
+python -B tools/usb_transport/flash_timeline.py --paired examples/flash/abcd.json
+python -B tools/usb_transport/flash_timeline.py --paired --strict examples/flash/abcd.json
+python -B -m pytest -p no:cacheprovider tools/usb_transport/tests/test_flash_timeline.py \
+  tools/usb_transport/tests/test_flash_trace.py tools/usb_transport/tests/test_flash_examples.py
+python -B ..\00-交接\alpha2_probe.py --strict
+```
+
+本轮结果：
+
+- 全仓回归：246 passed，26 subtests passed。
+- `alpha2_probe.py --strict`：`Unmet targets: 0`。
+- ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
+- SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
+- replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
+- 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
+
+完整回归命令和最终构建哈希以本轮交付报告为准；文档改动后需再次运行全仓门禁。
+
+## 已验证与未验证
+
+已验证：
+
+- 主机严格配对算法、缺帧原因和 v1/v2 解码。
+- ARM 回调在 Unicorn 中的按键透传、CDU 分类、溢出、停止竞争和模式事件。
+- ARM 构建预算与主机/固件字节兼容。
+
+未验证：
+
+- 任何真实快门延迟、曝光间隔、出光完整性、同步沿或限速函数。
+- 新 S1FT v2 resident 在真实机身上的加载、缓存一致性、USB 停止/导出和面板读数。
+- tick 频率、DVFS 影响、跨 USB 模式连续性和真实 CDU 尺寸分布。
+- `g_v2` 构建校验在真实旧 build 混用时的提示路径。
+
+## 下一阶段优先级
+
+1. 在机主明确授权后，用已有 A/B 采集窗口做 TRACE 关闭/启用对照，先测记录器自身扰动。
+2. 以 MF、机械快门、固定低功率、A/B 交替开始实机矩阵；保留失败和反向样本。
+3. 核对同一会话的机内面板、S1FT 导出和外部曝光/同步时间线是否一致。
+4. 确认 tick 源和真实 CDU 预遍/预览/缩略图分布，再决定是否引入额外事件源。
+5. 只有候选等待可重复解释外部差值且记录器扰动已排除，才评审任何时序修改；默认关闭、可恢复。
+6. 继续离线 QEMU 全链路和纯策略属性测试，不把 S5 地址或策略直接移植到 S1。
+
+## 下一次接手
+
+先读 [Alpha 2 开发计划](flash-alpha2.md)、[诊断手册](flash-diagnostics.md)、[离线研究边界](flash-offline-research.md)。运行严格探针和 host 全套，确认 `Unmet targets: 0`。没有新实机数据时，只推进离线可证伪任务；不得把回调当曝光，不得根据合成数据调整快门时序。
