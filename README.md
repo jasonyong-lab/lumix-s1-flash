@@ -1,49 +1,45 @@
-# LUMIX S1 离机闪光研究
+# LUMIX DC-S1 离机闪光时序诊断
 
-**[手上有初代 S1？来帮忙拍两组三连拍 →](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)**
+本项目在初代 Panasonic DC-S1 的 RAM 运行时中记录快门按键和 JPEG 处理事件，配合外部曝光、同步及光脉冲测量，定位离机引闪时的首张延迟、连拍间隔变化和漏闪。
 
-已经装过 S1 Mod 的朋友，直接用你现在的版本就行。原厂固件也欢迎。拍一面墙，取下引闪器拍一组，装上再拍一组，回帖告诉我们实际拍了几张、哪几张亮了。两组没差别也很有用。
+**v0.1.0-alpha.1** 面向 MC892 V2.40。ARM 构建、回调仿真和离线分析已通过[持续集成](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml)。新增诊断功能尚未完成实机验证。此版本不修改快门时序、热靴协议、回电等待或连拍上限，不提供可刷写的固件包。
 
-我平时用初代 S1 拍 Cosplay，灯放在机外，手动定功率。拍甩头发、转身这种动作，最在意两件事。按下去能不能赶上想要的那一瞬间？按住拍三张，后两张能不能跟上，灯有没有每张都亮？
+[实测数据征集 #1](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1) · [采集与分析](docs/flash-diagnostics.md) · [下一阶段开发计划](docs/flash-alpha2.md) · [贡献指南](CONTRIBUTING.md)
 
-这就是我想改 S1 闪光体验的原因。第一步先把时间量清楚。首张慢、连拍变慢、灯没跟上，拍出来都可能是错过了动作，但要改的地方差得很远。
+## 验证目标
 
-**目前是诊断版 v0.1.0-alpha.1。** 目标机型为初代 Panasonic DC-S1（MC892，固件 V2.40）。新增功能通过了电脑测试和 ARM 仿真，还没上机验证。现在没有可直接刷入的升级包，也没有改动快门时序或解除连拍限制。
+优先验证单触点、M 档定功率条件下的机身行为。基准组合为神牛 X3Pro O、离机 V860II-S / N / C 和 LUMIX S 20–60 mm。各灯型独立测试。其他器材的结果单独分组。
 
-## 最想先弄清楚的一个问题
+| 观测项 | 所需数据 | 输出 |
+|---|---|---|
+| 机内处理时序 | 按键事件、JPEG 编码入口回调 | 全按至首个候选回调的时间、相邻回调间隔，默认单位为 ticks |
+| 首张曝光延迟和连拍速度 | 可比较的全按与实际曝光时间戳 | 首张延迟、两段曝光间隔、三帧平均帧率 |
+| 离机闪光响应 | 机身同步参考、各灯主闪光脉冲 | 同步至主闪延迟、逐灯漏闪率、三帧出光完整性 |
 
-同一台 S1，手动对焦、机械快门，其他设置不动。第一轮取下引闪器，第二轮装上神牛 X3Pro O，确认单触点，离机灯用 M 档低功率。每轮按住快门拍三张。
+JPEG 回调可能包含预处理、重试或预览图。仅凭回调间隔无法确定曝光帧率。灯组使用 M 档也不代表热靴已切换为单触点。
 
-**装上引闪器以后，第一张真的更晚曝光了吗？第二、三张之间又差了多少？**
+## 实机测试
 
-我这边主要用 20–60 mm 和 V860II-S、N、C。你手上的灯或引闪器不同也欢迎来对照。灯组设成 M 只说明功率由你控制，不能据此判断热靴是不是单触点。没确认就写“不确定”。
+原厂固件和已有 S1 Mod 均可参与基础对照，无需更新。在固定机位、手动对焦和机械快门条件下，对比取下引闪器与安装引闪器的三连拍。记录实际照片数和每张的亮暗。请将同一设备的成对结果提交到[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)。稳定可复现的异常可[单独提交](https://github.com/jasonyong-lab/lumix-s1-flash/issues/new?template=flash-report.md)。
 
-普通对照结果直接放在[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)里，方便大家互相对照。如果某个设置一开就能稳定复现问题，欢迎[单独开个 Issue](https://github.com/jasonyong-lab/lumix-s1-flash/issues/new?template=flash-report.md)，我们可以在里面跟进复测。
+## 离线分析
 
-## 现在能测到什么
-
-| 你想知道的事 | 从哪里看 |
-|---|---|
-| 全按之后，机身多久开始处理 JPEG？ | 运行时的 SYS 菜单可以录一轮，回看全按到首个候选 JPEG 回调的时间，以及后面两段回调间隔。默认单位是计时器刻度（ticks）。 |
-| 快门到底晚了多少，三张实际拍了多久？ | 需要独立记录全按和真实曝光时刻，再交给分析工具计算。只看 JPEG 回调推不出真实帧率。 |
-| 灯是晚亮了，还是根本没亮？ | 如果同时记录了同步信号和各盏灯的光脉冲，就能分开算延迟和漏闪率。没测到的灯不会直接算成漏闪。 |
-
-[机内操作与实拍方法](docs/flash-diagnostics.md) · [参与开发](CONTRIBUTING.md) · [原项目的 LUT、菜单和运行时](BASELINE.md)
-
-## 没有相机也可以试试
-
-在仓库根目录用 Python 3.12 运行。分析命令只依赖标准库。
+在仓库根目录使用 Python 3.12 运行。分析工具仅依赖标准库。
 
 ```sh
 python tools/usb_transport/flash_timeline.py examples/flash/abcd.json
 python tools/usb_transport/flash_timeline.py --paired examples/flash/abcd.json
 ```
 
-这里用的是[模拟数据](examples/flash/abcd.json)。第一条命令逐张看，第二条命令把同一轮的设置两两对照。
+[示例输入](examples/flash/abcd.json)使用合成数据。第一条命令输出逐帧报告，第二条输出配对差值。示例中 A、B 两组的首张曝光延迟分别为 40 ms 和 50 ms，`groups[0].contrasts["B-A"].delta_ms.full_to_exposure.median` 应为 10 ms。该数值只用于验证算法。
 
-拿 A 和 B 举例，A 没装引闪器，第一张在全按后 40 ms 曝光。B 用单触点，第一张在 50 ms 曝光。报告里 `groups[0].contrasts["B-A"].delta_ms.full_to_exposure.median` 就是 10。这个数只用来核对算法，不能当成 S1 的实测延迟。
+当前版本按 `condition_id` 和 `pair_id` 组织配对。分析前请按测试者、设备、连拍档和照片格式分开输入，防止同名轮次被错误配对。
 
-想看代码可以从 [C 回放示例](examples/flash/replay.c) 读起，再看[机内记录器](sdk/runtime/mnt_lut_v2/flash_trace.c)、[菜单回看](sdk/runtime/mnt_lut_v2/flash_panel.c)和[时间线分析](tools/usb_transport/flash_timeline.py)。
+## 模块索引
+
+- [事件记录器](sdk/runtime/mnt_lut_v2/flash_trace.c)与[机内回看](sdk/runtime/mnt_lut_v2/flash_panel.c)
+- [S1FT 解码与时钟标定](tools/usb_transport/flash_trace.py)和[外部时间线分析](tools/usb_transport/flash_timeline.py)
+- [主机回放示例](examples/flash/replay.c)与[原项目功能记录](BASELINE.md)
 
 ## 构建和验证
 

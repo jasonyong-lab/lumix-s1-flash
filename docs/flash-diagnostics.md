@@ -1,10 +1,10 @@
 # 单触点 M 档快门与连拍诊断
 
-如果你在用原厂固件或旧版 Mod，直接按[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)里的步骤拍摄和回帖即可。下文的 SYS → TRACE 仅适用于包含闪光记录器的构建。
+原厂固件和旧版 Mod 的对照流程见[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)。SYS → TRACE 仅适用于包含闪光记录器的构建。
 
 目标组合为 DC-S1、X3Pro O、离机 V860II-S/N/C，常用 20–60 mm。灯组手动定功率和热靴单触点是两个独立条件。相机菜单里的模式只给样本加标签，不会识别或改变引闪器设置。没核对单触点时将 JSON 的 `single_contact_state` 记为 `unknown`，该轮保留在分组统计，跳过严格配对。
 
-## 不接 USB 拍一轮
+## 机内采集与回看
 
 前提是本版运行时已在机内运行，UI 和 JPEG 回调均已启用。机内流程不写卡。不要依据 Alpha 直接覆盖或刷写原厂固件。
 
@@ -44,11 +44,13 @@ python tools/usb_transport/flash_trace.py --events captures/round1.s1ft
 | C | 多触点，M，One-Shoot | multi-m | multi | one-shoot |
 | D | 多触点，M，All-Shoot | all-m | multi | all-shoot |
 
-以 [abcd.json](../examples/flash/abcd.json) 为模板。每次全按独立一个 `run_id`。同一条件用同一 `condition_id`，把机身设置、灯尾缀、无线模式之外的固定条件写清。相邻对照轮共享 `pair_id`，每组每轮最多一次。实拍用 `synthetic: false`，不能与示例混合。不同测量设备用不同 `clock` 名称，只有已确认等速且有对应同步点时才提供 `clock_anchors`。例如 `[{"from":"cam","to":"scope","from_t":100,"to_t":5}]` 只校正偏移，不能校正漂移。
+以 [abcd.json](../examples/flash/abcd.json) 为模板。每次全按分配唯一的 `run_id`。同一条件用同一 `condition_id`，把机身设置、灯尾缀、无线模式之外的固定条件写清。相邻对照轮共享 `pair_id`，每组每轮最多一次。实拍用 `synthetic: false`，不能与示例混合。不同测量设备用不同 `clock` 名称，只有已确认等速且有对应同步点时才提供 `clock_anchors`。例如 `[{"from":"cam","to":"scope","from_t":100,"to_t":5}]` 只校正偏移，不能校正漂移。
 
 时间戳用同一外部时基记录全按、真实曝光、同步参考和各灯主闪。没有可靠曝光参考就填 null，快门声和 JPEG 都不能替代它。帧号从 1 起，保留失败帧。灯状态分为 lit、missed、unmeasured 和 disabled。漏闪率分母只有确认亮和确认漏的样本。预闪单独标记为 preflash。曝光帧率仅在三次连续、可比较且严格递增的真实曝光下计算，为 2 除以首末曝光相隔秒数。
 
-## 怎么看报告
+## 指标解释与判定规则
+
+Alpha 1 不校验测试者、连拍档和照片格式。运行配对统计前须按上述条件分文件处理。
 
 先检查 `issues`、`caveats`、`excluded` 和缺测。分组的 `arms` 是描述统计。配对的 `contrasts` 先对每次全按取首张延迟和该次各间隔的中位数，再逐轮相减，最后按毫秒汇总中位数、P95 和有效数。没有配对号不自动推断。同步到灯亮的配对要求对应灯每帧有效，失败仍进入漏闪统计。超过基线波动且可重复才值得继续调查。
 
