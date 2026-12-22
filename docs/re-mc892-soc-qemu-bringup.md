@@ -15,12 +15,12 @@ src=/path/to/qemu-8.2.2
 qemu/build_qemu_mc892.sh "$src" "$work/build"
 board="$work/build/obj/qemu-system-arm"
 "$py" -B qemu/mk_mc892_flash.py -o "$work/nand.img"
-"$py" -B s1_soc_re.py inspect > "$work/inspection.json"
-"$py" -B s1_soc_re.py verify
-"$py" -B s1_soc_re.py board --qemu "$board" --nand "$work/nand.img" --audit-out "$work/cold.tsv" --timeout 60
-"$py" -B s1_soc_re.py board --qemu "$board" --nand "$work/nand.img" --power-off --timeout 60
-"$py" -B s1_soc_re.py linux --qemu "$board" --timeout 45
-MC892_BOARD_QEMU="$board" "$py" -B test_re_soc_qemu.py
+"$py" -B research/probes/s1_soc_re.py inspect > "$work/inspection.json"
+"$py" -B research/probes/s1_soc_re.py verify
+"$py" -B research/probes/s1_soc_re.py board --qemu "$board" --nand "$work/nand.img" --audit-out "$work/cold.tsv" --timeout 60
+"$py" -B research/probes/s1_soc_re.py board --qemu "$board" --nand "$work/nand.img" --power-off --timeout 60
+"$py" -B research/probes/s1_soc_re.py linux --qemu "$board" --timeout 45
+MC892_BOARD_QEMU="$board" "$py" -B research/probes/test_re_soc_qemu.py
 ```
 
 直接运行机器可用 `"$board" -M mc892 -smp 4 -accel tcg,thread=single -bios "$work/nand.img" -display none -serial stdio -monitor none`。命令行的 `-bios` 接收物理 NAND 镜像。模型只读取宿主文件，复位时用第 0、1 页的数据区提供 loader1 复位向量。芯片内置 ROM 的指令不在 UPD 中。生成器拒绝覆盖已有文件及符号链接，成功校验并生成全部页后才发布输出。[生成器](../qemu/mk_mc892_flash.py) · [构建脚本](../qemu/build_qemu_mc892.sh)
@@ -34,10 +34,10 @@ MC892_BOARD_QEMU="$board" "$py" -B test_re_soc_qemu.py
 ```sh
 for layer in loader1 loader2 loader3; do
   for isa in arm thumb; do
-    "$py" -B s1_soc_re.py disasm --component "$layer" --isa "$isa" > "$work/$layer.$isa"
+    "$py" -B research/probes/s1_soc_re.py disasm --component "$layer" --isa "$isa" > "$work/$layer.$isa"
   done
 done
-"$py" -B s1_soc_re.py disasm --component kernel --start 0xc049fa60 --stop 0xc049faa4
+"$py" -B research/probes/s1_soc_re.py disasm --component kernel --start 0xc049fa60 --stop 0xc049faa4
 ```
 
 | 启动环节 | MC892 的指令与硬件行为 |

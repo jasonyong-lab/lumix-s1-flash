@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile, ZipInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'research' / 'probes'))
 from s1_verify_repo import S1_HOME
 
 

@@ -13,11 +13,11 @@
 在任务工作树根目录执行以下命令。分析器可接受一个位置参数指定原厂固件文件，示例省略该参数以使用原厂 ZIP。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_xm4_cdnn_re.py --summary
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_xm4_cdnn_re.py --section cdnn
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_xm4_cdnn_re.py --section xm4
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_xm4_cdnn_re.py --section host
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_xm4_cdnn_re.py --section cdnn --compact
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_xm4_cdnn_re.py --summary
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_xm4_cdnn_re.py --section cdnn
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_xm4_cdnn_re.py --section xm4
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_xm4_cdnn_re.py --section host
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_xm4_cdnn_re.py --section cdnn --compact
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_xm4_cdnn
 ```
 

@@ -190,7 +190,7 @@ OW 的初始化上游为 `program+0x0F4558 → +0x489F82`。在读回分支，`+
 在仓库根目录执行以下两条命令。第一条依次查工作树的固件路径和指定回退路径，输出 JSON。密钥只由原有解码器从指定文件读入内存。第二条执行真实固件测试、合成反例和 QEMU 测试。
 
 ```sh
-python3 -B s1_eep_probe.py
+python3 -B research/probes/s1_eep_probe.py
 python3 -B -m unittest -v test_re_eep_checksum
 ```
 

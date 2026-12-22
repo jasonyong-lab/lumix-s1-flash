@@ -38,9 +38,9 @@
       "registry/mc892_mmio_catalog.json": "9d78f7c93ebb3d7ae09cffe1241c2a37b0b8826b42c503b78c9170e836428248",
       "registry/mc892_rtos_abi.json": "6642fe65287591112c302b978486a3bb86e78212ec8669bb752540de3988a103",
       "registry/mc892_v24.json": "b0dbedcffdbed637b662463a2f599c79d6f1fc2be2d61d21ff85a01265cbd6a8",
-      "s1_re_index.py": "432fed94b36382a296f847a10653615c7f923af37dd034b719111dbad1466441",
-      "s1_rtos_probe.py": "caff4afd44dd452f108d0806afea6837c0ef6db84c18082e65dae174eaee9a9e",
-      "s1_updater_map.py": "93f278f3caec8b009403297bc05c73f78669b9f9805bc83a793e58f93aad89f3"
+      "research/probes/s1_re_index.py": "432fed94b36382a296f847a10653615c7f923af37dd034b719111dbad1466441",
+      "research/probes/s1_rtos_probe.py": "caff4afd44dd452f108d0806afea6837c0ef6db84c18082e65dae174eaee9a9e",
+      "research/probes/s1_updater_map.py": "93f278f3caec8b009403297bc05c73f78669b9f9805bc83a793e58f93aad89f3"
     },
     "segments": [
       {

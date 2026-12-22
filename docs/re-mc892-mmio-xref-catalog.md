@@ -73,17 +73,17 @@ P6-B 将 HDMI 状态 `0x7F100008` 和 `lcd_sys_status` 的 `0x7C00011C` 注册�
 
 ```sh
 PY=/home/user/github-project/lumix/s1/.venv/bin/python
-"$PY" -B s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json
-"$PY" -B s1_re_index.py query-mmio 0x7F100008
-"$PY" -B s1_re_index.py query-mmio 0x7C168000 --page
-"$PY" -B s1_re_index.py query-mmio 0x7C16
-"$PY" -B s1_re_index.py query-mmio 0x7C300000 --raw
-"$PY" -B s1_re_index.py unmodeled --confirmed --limit 10
-"$PY" -B s1_re_index.py unmodeled
-"$PY" -B s1_re_index.py query-str 'Sddr_UHS2GetGeneric' --literal
-"$PY" -B s1_re_index.py query-str '(ERROR|ASSERT).*SD' --ignore-case --limit 20
-"$PY" -B s1_re_index.py task-profile uiTSK001
-"$PY" -B s1_re_index.py task-profile all --span 0x100
+"$PY" -B research/probes/s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json
+"$PY" -B research/probes/s1_re_index.py query-mmio 0x7F100008
+"$PY" -B research/probes/s1_re_index.py query-mmio 0x7C168000 --page
+"$PY" -B research/probes/s1_re_index.py query-mmio 0x7C16
+"$PY" -B research/probes/s1_re_index.py query-mmio 0x7C300000 --raw
+"$PY" -B research/probes/s1_re_index.py unmodeled --confirmed --limit 10
+"$PY" -B research/probes/s1_re_index.py unmodeled
+"$PY" -B research/probes/s1_re_index.py query-str 'Sddr_UHS2GetGeneric' --literal
+"$PY" -B research/probes/s1_re_index.py query-str '(ERROR|ASSERT).*SD' --ignore-case --limit 20
+"$PY" -B research/probes/s1_re_index.py task-profile uiTSK001
+"$PY" -B research/probes/s1_re_index.py task-profile all --span 0x100
 "$PY" -B -m unittest -v test_re_index
 ```
 

@@ -310,13 +310,13 @@ PTP/IP 的 8 字节应答、`cam.cgi` 的 XML 模板、USB 的 Still Imaging 端
 
 ```sh
 py=/home/user/github-project/lumix/s1/.venv/bin/python
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" summary
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs1 list
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 list
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" read /etc/init.d/netstart
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" read /etc/menuxml/MC892_allmenu.xml | sha256sum
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 elf /usr/pvc/bin/psm
-"$py" -B s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 read /usr/pvc/bin/ptpip | llvm-objdump --triple=armv7 -d --start-address=0x18330 --stop-address=0x1836c -
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" summary
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs1 list
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 list
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" read /etc/init.d/netstart
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" read /etc/menuxml/MC892_allmenu.xml | sha256sum
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 elf /usr/pvc/bin/psm
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$S1_KEY_FILE" --part rootfs2 read /usr/pvc/bin/ptpip | llvm-objdump --triple=armv7 -d --start-address=0x18330 --stop-address=0x1836c -
 "$py" -B -m unittest -v test_re_linux_ipc_usb
 ```
 

@@ -52,11 +52,11 @@ README 分组列出从样本准备到 204 项全量回归的可执行命令。�
 
 ```sh
 "$py" -B inspect_container.py firmware/S1___V24.zip --key-file "$work/../S1/S1-key.txt" > "$build/container.json"
-"$py" -B s1_updater_map.py --key-file "$work/../S1/S1-key.txt" > "$build/updater-map.json"
-"$py" -B s1_video_tables.py --key-file "$work/../S1/S1-key.txt" > "$build/video-tables.json"
+"$py" -B research/probes/s1_updater_map.py --key-file "$work/../S1/S1-key.txt" > "$build/updater-map.json"
+"$py" -B research/probes/s1_video_tables.py --key-file "$work/../S1/S1-key.txt" > "$build/video-tables.json"
 "$py" -B qemu/s1_hle_runner.py verify --timeout 30 --key-file "$work/../S1/S1-key.txt" > "$build/hle-verify.json"
-"$py" -B s1_rootfs_inspector.py --key-file "$work/../S1/S1-key.txt" summary > "$build/rootfs-summary.json"
-"$py" -B s1_abi_probe.py --key-file "$work/../S1/S1-key.txt"
+"$py" -B research/probes/s1_rootfs_inspector.py --key-file "$work/../S1/S1-key.txt" summary > "$build/rootfs-summary.json"
+"$py" -B research/probes/s1_abi_probe.py --key-file "$work/../S1/S1-key.txt"
 "$py" inspect_media.py "$build/slow-fhd.mp4" --s1-mode slow-fhd180 --s1-fps 180 --s1-area FULL缩窄 --s1-tb exact
 "$py" audio_sync.py analyze "$build/pulse.wav" --video-flash-ms 100 --simulated
 "$py" capture_budget.py record --s1-mode mov-6k --firmware 2.4 --sfu2 --s1-fps 24 --duration-s 60 --card-free-gb 128 --battery-wh 72 --power-w 12

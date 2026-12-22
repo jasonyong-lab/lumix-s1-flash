@@ -15,9 +15,9 @@
 在仓库根目录执行下列命令，可分别获得 JSON、主机整函数清单、USB MCU 全载荷清单和测试结果。三种分析输出均写到标准输出，均可用位置参数指定原厂 ZIP。本文的主机偏移相对于分段明文，链接 VA 分别加上 `program 0x00130000`、`postboot1 0x00F50000` 或 `postboot3 0x013F0000`。STM32 的偏移起算于 16 B 包装头之后，链接 VA 等于 `0x08000C00 + 偏移`。[分析器](../s1_coproc_re.py) · [测试](../test_re_coproc_isa.py)
 
 ```sh
-python -B s1_coproc_re.py
-python -B s1_coproc_re.py --host-listing
-python -B s1_coproc_re.py --usb-listing
+python -B research/probes/s1_coproc_re.py
+python -B research/probes/s1_coproc_re.py --host-listing
+python -B research/probes/s1_coproc_re.py --usb-listing
 python -B -m unittest -v test_re_coproc_isa
 ```
 

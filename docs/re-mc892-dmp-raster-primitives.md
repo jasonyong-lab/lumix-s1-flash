@@ -81,4 +81,4 @@ bash "$D/gate.sh" final
 
 `receipt.json` 汇总精确分母和 SHA-256。`r5f-battery-compare.png`、`boot-batch-05-compare.png`、`bitmap-region-compare.png`、`gradient-job-48-compare.png` 均为左旧右新。并排图以相同灰底显示透明像素，各自的 `*-before.png` 和 `*-after.png` 保留原 RGBA。时区提示的 R5-F 原始抓帧见 `retail-early-r5f-before/`、`retail-early-r5f/` 和 `retail-uninstrumented/`。
 
-`s1_verify_repo.py --all` 在同一隔离条件下分别运行基线和改动版。两个报告均为 `FAIL`。基线 611 项通过，改动版 614 项通过，二者均为 6 项失败、46 项错误和 44 项跳过。DMP 所在的 `qemu.test_osd_sd_input` 从 40/40 增至 **43/43** 通过，零跳过。独立核心的 ASan/UBSan 回归 **19/19** 通过。链接和注册表检查通过。隔离环境屏蔽外部密钥及 Luminol，密钥扫描为 `SKIPPED_NO_KEY_FILE`，参考仓门禁为 `LUMINOL_GIT_ERROR`，接力工作树现有的 `firmware` 符号链接使 `git check-ignore firmware/S1___V24.zip` 失败。逐套对照见 `gate-baseline.json` 与 `gate-final.json`。
+`research/probes/s1_verify_repo.py --all` 在同一隔离条件下分别运行基线和改动版。两个报告均为 `FAIL`。基线 611 项通过，改动版 614 项通过，二者均为 6 项失败、46 项错误和 44 项跳过。DMP 所在的 `qemu.test_osd_sd_input` 从 40/40 增至 **43/43** 通过，零跳过。独立核心的 ASan/UBSan 回归 **19/19** 通过。链接和注册表检查通过。隔离环境屏蔽外部密钥及 Luminol，密钥扫描为 `SKIPPED_NO_KEY_FILE`，参考仓门禁为 `LUMINOL_GIT_ERROR`，接力工作树现有的 `firmware` 符号链接使 `git check-ignore firmware/S1___V24.zip` 失败。逐套对照见 `gate-baseline.json` 与 `gate-final.json`。

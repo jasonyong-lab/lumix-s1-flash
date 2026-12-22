@@ -7,13 +7,13 @@ base=/home/user/github-project/lumix/s1
 py="$base/.venv/bin/python"
 build="$base/build/mc892-stock-combined"
 
-"$py" -B s1_verify_repo.py hygiene --json
-"$py" -B s1_verify_repo.py links --json
-"$py" -B s1_verify_repo.py registries --json
-"$py" -B s1_verify_repo.py tests --dry-run
-"$py" -B s1_verify_repo.py tests --suite 'qemu.*' --suite sdk/tests \
+"$py" -B research/probes/s1_verify_repo.py hygiene --json
+"$py" -B research/probes/s1_verify_repo.py links --json
+"$py" -B research/probes/s1_verify_repo.py registries --json
+"$py" -B research/probes/s1_verify_repo.py tests --dry-run
+"$py" -B research/probes/s1_verify_repo.py tests --suite 'qemu.*' --suite sdk/tests \
     --qemu-build "$build" --board-qemu "$build/obj/qemu-system-arm"
-"$py" -B s1_verify_repo.py --all --json \
+"$py" -B research/probes/s1_verify_repo.py --all --json \
     --qemu-build "$build" --board-qemu "$build/obj/qemu-system-arm"
 ```
 

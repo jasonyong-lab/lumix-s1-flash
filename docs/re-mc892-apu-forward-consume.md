@@ -74,7 +74,7 @@ done
 
 ```sh
 qemu_build="$lumix_root/build/mc892-stock-combined"
-"$py" -B s1_verify_repo.py --all --json --qemu-build "$qemu_build" \
+"$py" -B research/probes/s1_verify_repo.py --all --json --qemu-build "$qemu_build" \
   --board-qemu "$qemu_build/obj/qemu-system-arm"
 ```
 

@@ -12,6 +12,7 @@ import zlib
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research' / 'probes'))
 
 from s1_input_map import (
     ADC_CHANNELS as CHANNELS, ADC_KEYS, DRIVE_ADC, DRIVE_DIAL_SAMPLES,

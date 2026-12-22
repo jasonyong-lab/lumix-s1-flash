@@ -21,7 +21,7 @@ Git 长期保存源码和文档。小型结构化证据随复跑说明归档，�
 2. 删除前从原始记录核对摘要，记录仍可重算的字段。计数与对照可以从摘要核算时写清输入。逐事件顺序、逐像素回放等依赖原始数据的结论，注明需要重新采集，并区分新运行与历史运行。
 3. 主控核对清单路径、大小及运行状态，处理原始记录与生成物，复核工作树、收据目录与剩余容量。校验清单应明确区分仍保存的文件与仅保留指纹的历史文件。
 
-交付前执行 `git ls-files -i -c --exclude-standard`，输出应为空，并运行 `python -B s1_verify_repo.py --json links` 与 `python -B s1_verify_repo.py --json hygiene`。
+交付前执行 `git ls-files -i -c --exclude-standard`，输出应为空，并运行 `python -B research/probes/s1_verify_repo.py --json links` 与 `python -B research/probes/s1_verify_repo.py --json hygiene`。
 
 ## 2026-12-04 实测瘦身
 
@@ -32,7 +32,7 @@ Git 长期保存源码和文档。小型结构化证据随复跑说明归档，�
 
 换入后 `git fsck --full` 退出 0，`git status --porcelain` 输出为空，`git ls-files | wc -l` 前后均为 238。换入前后 HEAD 均为 `80c9bac7fb4f0228748ee18ccc5e440fced91edc`。过滤范围内的分支提交没有变化，临时克隆已丢弃原共享仓的快照引用，GC 回收了不可达对象和临时包。
 
-换入前后，`qemu/mc892_apu0.c` 的 SHA-256 为 `5cc23ee59f5b1c29143b5e465e4f1cba6ba4f31616651e72c94d318e3407ef77`，`s1_verify_repo.py` 为 `b0845c76eeee1eadbe864561d70c94c422445f62fe548477a5bb82acf8e3960f`。本文件在追加本节前的 SHA-256 保持为 `a54822e3536b0da0dbddecc8b5bb41ffc31ac81da574a74338c362a4c4f828a2`。
+换入前后，`qemu/mc892_apu0.c` 的 SHA-256 为 `5cc23ee59f5b1c29143b5e465e4f1cba6ba4f31616651e72c94d318e3407ef77`，`research/probes/s1_verify_repo.py` 为 `b0845c76eeee1eadbe864561d70c94c422445f62fe548477a5bb82acf8e3960f`。本文件在追加本节前的 SHA-256 保持为 `a54822e3536b0da0dbddecc8b5bb41ffc31ac81da574a74338c362a4c4f828a2`。
 
 仓外删除 7,517 个文件，涉及 135 个收据目录。136 份重建校验清单均通过 `sha256sum -c`，包括 1 个嵌套收据。26 份删前清单复制自原有清单，另 110 份按现存文件生成。各单的 `SLIM.md` 记录原大小、删除类别及复核边界。执行清单和逐单对照分别为工作区 `build/backup/receipt-delete-plan.tsv` 和 `build/backup/receipt-slim-before-after.tsv`。
 

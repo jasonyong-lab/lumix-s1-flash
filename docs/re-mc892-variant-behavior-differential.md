@@ -58,7 +58,7 @@
 | 打过补丁的整机镜像仍过 S1–S4 | `QEMU_VERIFIED` |
 | 该补丁在真机上的表现 | `NOT_RUN`（`HARDWARE_VERIFIED = 0`） |
 | 其它函数（LUT 采样、查表分派）的同类差分 | `NOT_RUN`；本轮只做 CRC32 表这一处 |
-| 该差分作为回归被门禁自动执行 | `NOT_RUN`；脚本已进仓但未接入 `s1_verify_repo.py` 套件（避免新增跳过项） |
+| 该差分作为回归被门禁自动执行 | `NOT_RUN`；脚本已进仓但未接入 `research/probes/s1_verify_repo.py` 套件（避免新增跳过项） |
 
 ## 6. 复跑
 

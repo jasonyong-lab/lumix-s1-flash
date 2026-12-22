@@ -12,7 +12,7 @@
 | --- | --- |
 | 仓库 | `/home/user/github-project/lumix/s1/lumix-s1` |
 | HEAD | `1e11836`（修复瘦身导致的夹具缺失，门禁恢复 922/922） |
-| 门禁 | `s1_verify_repo.py --all` = **PASS**，44 套件、ran 922 / passed 922 / failed 0 / errors 0 / skipped 0 |
+| 门禁 | `research/probes/s1_verify_repo.py --all` = **PASS**，44 套件、ran 922 / passed 922 / failed 0 / errors 0 / skipped 0 |
 | 门禁收据 | `build/backup/verify-fix-all.json`（30,083 B）、`verify-fix-final.json`（30,078 B） |
 | 跟踪文件 | 241（含新增夹具 3 个） |
 | `.git` | 2,514,944 B（瘦身前 3,023,511,552 B） |
@@ -25,7 +25,7 @@
 cd /home/user/github-project/lumix/s1/lumix-s1
 MC892_QEMU_BUILD=/home/user/github-project/lumix/s1/build/mc892-stock-combined \
 MC892_BOARD_QEMU=/home/user/github-project/lumix/s1/build/mc892-stock-combined/obj/qemu-system-arm \
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py --all --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py --all --json
 ```
 
 ### 2. 判据总账
@@ -109,7 +109,7 @@ MC892_BOARD_QEMU=/home/user/github-project/lumix/s1/build/mc892-stock-combined/o
 3. **审批在本会话会自动拒绝**：需要审批的删除（workspace 外路径）一律改道——用临时克隆在 `$S` 内完成，或直接保留。
 4. **zsh 的 `status` 是只读变量**：核验脚本里用 `repo_status`，并统一用 `bash -lc`。
 5. **软链与目标同生共死**：瘦身保留软链却删目标 → 夹具断链 → 两个套件 skip → 门禁 920/922。
-6. **任何新 `.py`/`.md` 必须重跑**：`s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`。
+6. **任何新 `.py`/`.md` 必须重跑**：`research/probes/s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `research/probes/s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`。
 7. **门禁必须在提交之后跑**，收据 `hygiene.head` 必须等于提交 HEAD。
 8. **`T1-B`/`T1-F` 是本仓内部任务编号**，不是核家族名（R58 纠正）。
 7. **`0x28000080` 不是 MMIO 地址**，是厂商诊断错误码标签（BIS GYRO R）。
@@ -135,7 +135,7 @@ MC892_BOARD_QEMU=/home/user/github-project/lumix/s1/build/mc892-stock-combined/o
   A2 MENU/SET 抓到主菜单帧（PNG + 非底色像素统计），翻页键抓到不同第二帧
   A3 快门后 JPEG/RAW 落卡，文件头与元数据可解析
   A4 JPEG 通道自然完成 / USB 原生 OpenSession / 无线扫描回包（三选一，USB 枚举已达成）
-  A5 每次改动后 s1_verify_repo.py --all 保持 PASS（922/922、0 skip）
+  A5 每次改动后 research/probes/s1_verify_repo.py --all 保持 PASS（922/922、0 skip）
 
 【硬事实，不要重查】
 - 自然首帧已达成：bis-runtime 使原厂 SSP0 E2 经 BIS 定时器→板内 GPIO→PL022 收齐 16 字，

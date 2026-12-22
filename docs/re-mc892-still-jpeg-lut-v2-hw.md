@@ -85,7 +85,7 @@ arm-none-eabi-size sdk/runtime/mnt_lut_v2/build/stage2_v2.elf
 /opt/anaconda/bin/python -B -m pytest -q -p no:cacheprovider tools/lut_codec tools/ui_engine
 
 # 3. 仓库卫生校验（确保未误带入 build/ 或 EEPROM 备份文件）
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py hygiene
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py hygiene
 ```
 
 ### 2.3 将 `.cube` 烘焙为双载荷 `.s1l` v2（22,636 B）

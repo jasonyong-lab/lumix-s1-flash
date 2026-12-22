@@ -123,7 +123,7 @@ MMIO 窗口是 `0x7C168000..0x7C16A0F3`，`3693BC` 取基址，`3693CA → 36930
 
 ## 软件光栅化与复跑
 
-`s1_dmp_gpu.py` 从两路命令继承状态，并以 `01A4` 区分主缓冲和离屏表面。已支持原厂型清除、直线闭合轮廓的矩形和多边形填充、裁剪框并集、受限 RGBA source-over，以及提供像素与布局后的最近邻图像复制。RGBA/PNG 统一按顶行先出。软件选用像素中心覆盖、线性内存、分行限界和独立表面，格式 0 的默认宿主表面用 4 B RGBA。纹理输入通过 `--surfaces` 注册，可给出 `address`、`width`、`height`、`format`、可选 `stride` 和相对于清单的 `raw`。曲线、描边、渐变、mask、硬件抗锯齿和多数混合方式保留在解码输出，重放逐作业报明跳过原因。
+`research/probes/s1_dmp_gpu.py` 从两路命令继承状态，并以 `01A4` 区分主缓冲和离屏表面。已支持原厂型清除、直线闭合轮廓的矩形和多边形填充、裁剪框并集、受限 RGBA source-over，以及提供像素与布局后的最近邻图像复制。RGBA/PNG 统一按顶行先出。软件选用像素中心覆盖、线性内存、分行限界和独立表面，格式 0 的默认宿主表面用 4 B RGBA。纹理输入通过 `--surfaces` 注册，可给出 `address`、`width`、`height`、`format`、可选 `stride` 和相对于清单的 `raw`。曲线、描边、渐变、mask、硬件抗锯齿和多数混合方式保留在解码输出，重放逐作业报明跳过原因。
 
 旧流子集回放处理 14/101 个作业，含 6 个可见矩形清除。余下 87 个中，45 个描边、23 个曲线或扩展路径、16 个 paint 模式 0、3 个缺采样字节。裁剪后 RGBA SHA-256 为 `754bfa68dbc5c581531f1fbcf8f4e24ad7705a334613acd60c0a9b39aca53786`。该图像为 SIMULATED。完整原厂菜单、真机显存对照和 QEMU 接入后出帧为 NOT_RUN。
 
@@ -133,13 +133,13 @@ MMIO 窗口是 `0x7C168000..0x7C16A0F3`，`3693BC` 取基址，`3693CA → 36930
 P=/home/user/github-project/lumix/s1/.venv/bin/python
 OUT=$(mktemp -d /tmp/mc892-p6a-replay-XXXXXX)
 "$P" -B -m unittest -v test_re_dmp_gpu
-"$P" -B s1_dmp_gpu.py verify-firmware
-"$P" -B s1_dmp_gpu.py decode --details > "$OUT/decoded.json"
-"$P" -B s1_dmp_gpu.py replay --surface 0x08cbe800 --crop 1024 682 \
+"$P" -B research/probes/s1_dmp_gpu.py verify-firmware
+"$P" -B research/probes/s1_dmp_gpu.py decode --details > "$OUT/decoded.json"
+"$P" -B research/probes/s1_dmp_gpu.py replay --surface 0x08cbe800 --crop 1024 682 \
     --rgba "$OUT/frame.rgba" --png "$OUT/frame.png" > "$OUT/replay.json"
-"$P" -B s1_dmp_gpu.py demo --write-stream "$OUT/synthetic.json" --png "$OUT/synthetic.png"
-"$P" -B s1_dmp_gpu.py decode "$OUT/synthetic.json"
-"$P" -B s1_dmp_gpu.py replay "$OUT/synthetic.json" --surface 0x2000
+"$P" -B research/probes/s1_dmp_gpu.py demo --write-stream "$OUT/synthetic.json" --png "$OUT/synthetic.png"
+"$P" -B research/probes/s1_dmp_gpu.py decode "$OUT/synthetic.json"
+"$P" -B research/probes/s1_dmp_gpu.py replay "$OUT/synthetic.json" --surface 0x2000
 ```
 
 独立环境缺宿主采证时，`demo` 及合成用例继续运行，真实流用例报告跳过。下一轮接入可在 `+10D0/+10E0` 读取保留长度的双路流，使已验证的清除矩形在完成中断前写入 `01A4` 指向的 RAM。用原描述符和抓帧回归颜色、行向、步幅与时序，再补采纹理和描边参考。

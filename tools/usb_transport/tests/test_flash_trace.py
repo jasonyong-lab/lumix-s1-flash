@@ -12,6 +12,7 @@ import pytest
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
+sys.path.insert(0, str(TOOLS.parent.parent / 'research' / 'probes'))
 import flash_trace as ft
 import flash_manifest as fm
 import s1_hw_deploy as deploy

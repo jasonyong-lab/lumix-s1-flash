@@ -6,7 +6,7 @@
 
 - **A1 启动验收**沿用同一 QEMU 进程的 60 秒冷启动观测。VIN 开的零售轮全程零外部注入、零诊断写，须同时观察到自然 192/193、`0x001E` 请求计数为 0、原厂 UI 主循环的直接证据。收据保留 BIS、APU ready、ARM 锁存及 VIN 关阴性对照。
 - **启动后专题**按独立证据验收。真机菜单与翻页、JPEG/RAW 落卡、PTP 和无线先做原厂取证及正常操作验证，QEMU 的对应功能复现和外设保真后置。已验证的夹具继续供离线复核。
-- **A5 工程门禁**继续执行。提交后跑 `s1_verify_repo.py --all`，核对 `hygiene.head` 和失败、错误、跳过均为 0。
+- **A5 工程门禁**继续执行。提交后跑 `research/probes/s1_verify_repo.py --all`，核对 `hygiene.head` 和失败、错误、跳过均为 0。
 
 目前 A1 仍为 `blocked-on-external`。自然 BIS 首帧已验证，指令裁决等待可区分 `2FD3→2FD5` 的原厂 ISS 或真机只读 APU0 证据。可并行推进有独立输入的专题。下文各轮数字按当时工况存档。 [当前续跑模板](docs/next-goal-prompt.md)
 
@@ -170,7 +170,7 @@ R38 定位到的新前置是：SSP2 配置后无运行期数据帧，APU→ARM �
 2. **APU0 正向命令环可被原厂消费者取走。** 诊断轮中原厂 APU0 在 `131A` 提交，正向计数 `17/0/0 → 17/1/0`，节拍跑完 `64/1/0`，四个半字与 ARM 实发一致。ready 半字的写入指令钉死为 `366A 1200`（R16 低半字 → `M[R0]`，R0=`2FE4`），四组延迟槽替代证明写址与取值链。自然路径的卡点已确认在仿真器：`3140 CE26` 停核与 `3668 D5C6` 第一延迟槽。
 3. **原生首场的缺口在板模，不在固件。** 固件侧 GIC 路由（loader3 `+0x11EA`）、边沿触发（`+0x11D4`）、使能（`223DC2/223DC8`）与驱动写序列（`7B193448=1`、`7B197020=01050107`）全部实跑到；`0x7B19xxxx` 没有设备接收，写落进 loader2 RAM。外部注入 192/193 时整条链路完好。
 
-派单侧：B（首场侦察）、A2（自检绘时）、W2（APU0 正向消费）、W3（DMP 光栅原语）已交付并入主树；**D（板模 VIN 场时序）已合并**——无外部注入下 192/193 各自 406/405 次、Q117 消费 1643、Event 43 405、提交模式 1108、S1–S4 全过，`vin=off` 回 1017/FF0D；冷启动审计新增两条 loader2 stage 2 记录，`cold_trace_rows` 基线按“只在末尾追加 + `previous_capture` 按当时行数切片”换代；E（APU0 自然路径）已实现 `CE26` 的 32 位地址加法、3140→3142 推进，仍停在 `3154 C0A6 70A0`，正向 63/0/0、ready 未锁存。在飞任务、派单台账、合并流程与风险见 [派单交接](docs/re-mc892-dispatch-handoff-20261204.md)；两组实测见 [变体镜像夹具](docs/re-mc892-variant-image-fixture.md) 与 [APU0 正向消费](docs/re-mc892-apu-forward-consume.md)。本轮改动尚未提交 Git，但已按合并前标准跑完整门禁：**44 套 918/918，0 失败、错误或跳过**，`links` 65 篇 865 条全通，`hygiene` PASS，收据 `build/e2e-logs/mc892-vin-merged-gate.8y2AZX/gate.json`。DMP 原语代码已并入并按新源码重编 QEMU（`build/mc892-stock-combined`），`qemu.test_osd_sd_input` 43/43。**注意：新增 `.py`/`.md` 会改变 `registry/mc892_mmio_catalog.json` 与 `registry/mc892_unmodeled_top15.json`，合并后必须用 `s1_re_index.py build-catalog` 与 `s1_mmio_classify.py` 重生成，否则 `test_re_index`/`test_re_mmio_classify` 会失败。**机身实测仍为 `NOT_RUN`（`HARDWARE_VERIFIED = 0`），原厂主菜单仍为 `NOT_VERIFIED`。
+派单侧：B（首场侦察）、A2（自检绘时）、W2（APU0 正向消费）、W3（DMP 光栅原语）已交付并入主树；**D（板模 VIN 场时序）已合并**——无外部注入下 192/193 各自 406/405 次、Q117 消费 1643、Event 43 405、提交模式 1108、S1–S4 全过，`vin=off` 回 1017/FF0D；冷启动审计新增两条 loader2 stage 2 记录，`cold_trace_rows` 基线按“只在末尾追加 + `previous_capture` 按当时行数切片”换代；E（APU0 自然路径）已实现 `CE26` 的 32 位地址加法、3140→3142 推进，仍停在 `3154 C0A6 70A0`，正向 63/0/0、ready 未锁存。在飞任务、派单台账、合并流程与风险见 [派单交接](docs/re-mc892-dispatch-handoff-20261204.md)；两组实测见 [变体镜像夹具](docs/re-mc892-variant-image-fixture.md) 与 [APU0 正向消费](docs/re-mc892-apu-forward-consume.md)。本轮改动尚未提交 Git，但已按合并前标准跑完整门禁：**44 套 918/918，0 失败、错误或跳过**，`links` 65 篇 865 条全通，`hygiene` PASS，收据 `build/e2e-logs/mc892-vin-merged-gate.8y2AZX/gate.json`。DMP 原语代码已并入并按新源码重编 QEMU（`build/mc892-stock-combined`），`qemu.test_osd_sd_input` 43/43。**注意：新增 `.py`/`.md` 会改变 `registry/mc892_mmio_catalog.json` 与 `registry/mc892_unmodeled_top15.json`，合并后必须用 `research/probes/s1_re_index.py build-catalog` 与 `research/probes/s1_mmio_classify.py` 重生成，否则 `test_re_index`/`test_re_mmio_classify` 会失败。**机身实测仍为 `NOT_RUN`（`HARDWARE_VERIFIED = 0`），原厂主菜单仍为 `NOT_VERIFIED`。
 
 ### 会话收尾状态（2026-12-04 03:20）
 
@@ -182,7 +182,7 @@ R38 定位到的新前置是：SSP2 配置后无运行期数据帧，APU→ARM �
 - **仓库外遗留**：`build/e2e-logs/mc892-variant-manual-20261204-022022/`（八组变体实测收据）、`mc892-vin-natural.*`（自然场首测）、`mc892-vin-merged-gate.8y2AZX/`（当前门禁）。
 - **工作树**：已完成的单仍保留 `codex-relay/1c18e05c`、`d3931185`、`4078f9f0`、`4c744a66` 四棵树，其 `build/e2e-logs/` 里有多份被文档直接引用的收据（尤其 D 的 `mc892-vin-field-20261204`）。清理时要先把需要的收据拷到 `build/e2e-logs/`，再用 `git worktree remove --force` 删树、`git branch -D` 删分支。
 
-下次接手第一件事：确认 `git log -1` 是 `a408e61`，跑一遍 `s1_verify_repo.py --all` 对齐 918/918，然后按派单交接第六节重派 M 与 E2。
+下次接手第一件事：确认 `git log -1` 是 `a408e61`，跑一遍 `research/probes/s1_verify_repo.py --all` 对齐 918/918，然后按派单交接第六节重派 M 与 E2。
 
 ## 首轮交接（2026-12-04）
 
@@ -251,22 +251,22 @@ R38 定位到的新前置是：SSP2 配置后无运行期数据帧，APU→ARM �
 
 | 轨道 | 提交号 | 工具 / 注册表 / 测试 | 文档 |
 |---|---|---|---|
-| **A · 升级器/验签与防砖** | `b3fd52b` | [s1_updater_map.py](s1_updater_map.py) · [test_re_updater_map.py](test_re_updater_map.py) | [re-mc892-updater-safety.md](docs/re-mc892-updater-safety.md) |
-| **B · 视频表/SFU2/时限** | `a641ee9` | [s1_video_tables.py](s1_video_tables.py) · [test_re_video_tables.py](test_re_video_tables.py) | [re-mc892-video-sfu2.md](docs/re-mc892-video-sfu2.md) |
-| **C · 启动链与 QEMU HLE** | `e1952ac` | [qemu/s1_hle_runner.py](qemu/s1_hle_runner.py) · [test_re_qemu_boot.py](test_re_qemu_boot.py) | [re-mc892-qemu-boot.md](docs/re-mc892-qemu-boot.md) |
-| **D · 双系统 IPC 与 USB/PTP** | `24b7f68` | [s1_rootfs_inspector.py](s1_rootfs_inspector.py) · [test_re_linux_ipc_usb.py](test_re_linux_ipc_usb.py) | [re-mc892-linux-ipc-usb.md](docs/re-mc892-linux-ipc-usb.md) |
-| **E · ABI/LUT/校准/协处理器** | `7cea333` | [registry/mc892_v24.json](registry/mc892_v24.json) · [s1_abi_probe.py](s1_abi_probe.py) · [test_re_abi_coproc.py](test_re_abi_coproc.py) | [re-mc892-abi-coproc.md](docs/re-mc892-abi-coproc.md) |
+| **A · 升级器/验签与防砖** | `b3fd52b` | [research/probes/s1_updater_map.py](research/probes/s1_updater_map.py) · [research/probes/test_re_updater_map.py](research/probes/test_re_updater_map.py) | [re-mc892-updater-safety.md](docs/re-mc892-updater-safety.md) |
+| **B · 视频表/SFU2/时限** | `a641ee9` | [research/probes/s1_video_tables.py](research/probes/s1_video_tables.py) · [research/probes/test_re_video_tables.py](research/probes/test_re_video_tables.py) | [re-mc892-video-sfu2.md](docs/re-mc892-video-sfu2.md) |
+| **C · 启动链与 QEMU HLE** | `e1952ac` | [qemu/s1_hle_runner.py](qemu/s1_hle_runner.py) · [research/probes/test_re_qemu_boot.py](research/probes/test_re_qemu_boot.py) | [re-mc892-qemu-boot.md](docs/re-mc892-qemu-boot.md) |
+| **D · 双系统 IPC 与 USB/PTP** | `24b7f68` | [research/probes/s1_rootfs_inspector.py](research/probes/s1_rootfs_inspector.py) · [research/probes/test_re_linux_ipc_usb.py](research/probes/test_re_linux_ipc_usb.py) | [re-mc892-linux-ipc-usb.md](docs/re-mc892-linux-ipc-usb.md) |
+| **E · ABI/LUT/校准/协处理器** | `7cea333` | [registry/mc892_v24.json](registry/mc892_v24.json) · [research/probes/s1_abi_probe.py](research/probes/s1_abi_probe.py) · [research/probes/test_re_abi_coproc.py](research/probes/test_re_abi_coproc.py) | [re-mc892-abi-coproc.md](docs/re-mc892-abi-coproc.md) |
 
 ### 2.3 六路 Astra Max 深度逆向与 QEMU 板级建模交付（Phase 3，`e391ffe`..`850baa5`）
 
 | 轨道 | 提交号 | 工具 / 板级代码 / 注册表 / 测试 | 文档 |
 |---|---|---|---|
-| **Track 1 · SoC/Boot/Linux 与 QEMU `-M mc892`** | `850baa5` | [s1_soc_re.py](s1_soc_re.py) · [qemu/mc892_board.c](qemu/mc892_board.c) · [qemu/mk_mc892_flash.py](qemu/mk_mc892_flash.py) · [qemu/build_qemu_mc892.sh](qemu/build_qemu_mc892.sh) · [registry/mc892_hw_map.json](registry/mc892_hw_map.json) · [test_re_soc_qemu.py](test_re_soc_qemu.py) | [re-mc892-soc-qemu-bringup.md](docs/re-mc892-soc-qemu-bringup.md) |
-| **Track 2 · 运行期 MMU/ThreadX SMP/核心 ABI** | `715dd6b` | [s1_rtos_probe.py](s1_rtos_probe.py) · [registry/mc892_rtos_abi.json](registry/mc892_rtos_abi.json) · [test_re_rtos_abi.py](test_re_rtos_abi.py) | [re-mc892-rtos-abi.md](docs/re-mc892-rtos-abi.md) |
-| **Track 3 · 信任根/升级链与 SFU2 算法** | `ed5a4a7` | [s1_trust_sfu2_probe.py](s1_trust_sfu2_probe.py) · [test_re_trust_sfu2.py](test_re_trust_sfu2.py) | [re-mc892-trust-sfu2.md](docs/re-mc892-trust-sfu2.md) |
-| **Track 4 · EEPROM 非线性校验与校准布局** | `e391ffe` | [s1_eep_probe.py](s1_eep_probe.py) · [test_re_eep_checksum.py](test_re_eep_checksum.py) | [re-mc892-eeprom-cal.md](docs/re-mc892-eeprom-cal.md) |
-| **Track 5 · `0x7B`/APU0/IPU/STM32L0 协处理器** | `38986fd` | [s1_coproc_re.py](s1_coproc_re.py) · [test_re_coproc_isa.py](test_re_coproc_isa.py) | [re-mc892-coproc-isa.md](docs/re-mc892-coproc-isa.md) |
-| **Track 6 · 资源/FPGA/休眠段与 53/53 全分区解读** | `79e0920` | [s1_assets_fpga_probe.py](s1_assets_fpga_probe.py) · [test_re_assets_fpga.py](test_re_assets_fpga.py) | [re-mc892-assets-fpga.md](docs/re-mc892-assets-fpga.md) |
+| **Track 1 · SoC/Boot/Linux 与 QEMU `-M mc892`** | `850baa5` | [research/probes/s1_soc_re.py](research/probes/s1_soc_re.py) · [qemu/mc892_board.c](qemu/mc892_board.c) · [qemu/mk_mc892_flash.py](qemu/mk_mc892_flash.py) · [qemu/build_qemu_mc892.sh](qemu/build_qemu_mc892.sh) · [registry/mc892_hw_map.json](registry/mc892_hw_map.json) · [research/probes/test_re_soc_qemu.py](research/probes/test_re_soc_qemu.py) | [re-mc892-soc-qemu-bringup.md](docs/re-mc892-soc-qemu-bringup.md) |
+| **Track 2 · 运行期 MMU/ThreadX SMP/核心 ABI** | `715dd6b` | [research/probes/s1_rtos_probe.py](research/probes/s1_rtos_probe.py) · [registry/mc892_rtos_abi.json](registry/mc892_rtos_abi.json) · [research/probes/test_re_rtos_abi.py](research/probes/test_re_rtos_abi.py) | [re-mc892-rtos-abi.md](docs/re-mc892-rtos-abi.md) |
+| **Track 3 · 信任根/升级链与 SFU2 算法** | `ed5a4a7` | [research/probes/s1_trust_sfu2_probe.py](research/probes/s1_trust_sfu2_probe.py) · [research/probes/test_re_trust_sfu2.py](research/probes/test_re_trust_sfu2.py) | [re-mc892-trust-sfu2.md](docs/re-mc892-trust-sfu2.md) |
+| **Track 4 · EEPROM 非线性校验与校准布局** | `e391ffe` | [research/probes/s1_eep_probe.py](research/probes/s1_eep_probe.py) · [research/probes/test_re_eep_checksum.py](research/probes/test_re_eep_checksum.py) | [re-mc892-eeprom-cal.md](docs/re-mc892-eeprom-cal.md) |
+| **Track 5 · `0x7B`/APU0/IPU/STM32L0 协处理器** | `38986fd` | [research/probes/s1_coproc_re.py](research/probes/s1_coproc_re.py) · [research/probes/test_re_coproc_isa.py](research/probes/test_re_coproc_isa.py) | [re-mc892-coproc-isa.md](docs/re-mc892-coproc-isa.md) |
+| **Track 6 · 资源/FPGA/休眠段与 53/53 全分区解读** | `79e0920` | [research/probes/s1_assets_fpga_probe.py](research/probes/s1_assets_fpga_probe.py) · [research/probes/test_re_assets_fpga.py](research/probes/test_re_assets_fpga.py) | [re-mc892-assets-fpga.md](docs/re-mc892-assets-fpga.md) |
 
 ---
 
@@ -363,4 +363,4 @@ git -C "$base/Luminol" rev-parse HEAD && git -C "$base/Luminol" status --porcela
 ## 6. Phase 3 并行逆向收尾记录（2026-12-02）
 
 1. 自 `2e25690`（5 路通过 `takeover` 暂存为 `host`）恢复后，已逐一 `resume`、`inspect` 核实证据/无密钥泄漏并合入 `main`：依次完成 Track 5（`38986fd`）、Track 3（`ed5a4a7`）、Track 6（`79e0920`）、Track 2（`715dd6b`）、Track 1（`850baa5`），连同早先合入的 Track 4（`e391ffe`），Phase 3 六路任务**全部闭环验收（6/6 `done`）**。
-2. 已使用 [build_qemu_mc892.sh](qemu/build_qemu_mc892.sh) 在仓库外持久化目录 `/home/user/github-project/lumix/s1/build/mc892-qemu` 编译产出 `obj/qemu-system-arm` 与 TCG 插件 `obj/mc892-audit.so`，并在 [test_re_soc_qemu.py](test_re_soc_qemu.py) 中增加本地构建二进制自动回落，在 `main` 上实跑通过全部 18 模块 **334/334** 测试（0 跳过）。
+2. 已使用 [build_qemu_mc892.sh](qemu/build_qemu_mc892.sh) 在仓库外持久化目录 `/home/user/github-project/lumix/s1/build/mc892-qemu` 编译产出 `obj/qemu-system-arm` 与 TCG 插件 `obj/mc892-audit.so`，并在 [research/probes/test_re_soc_qemu.py](research/probes/test_re_soc_qemu.py) 中增加本地构建二进制自动回落，在 `main` 上实跑通过全部 18 模块 **334/334** 测试（0 跳过）。

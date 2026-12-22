@@ -152,7 +152,7 @@ JSON 的 `normal_update_flow.direct_edges` 为每条边保存所在函数、指�
 在项目根目录运行。依赖为 Linux、Python 3、Node.js、OpenSSL、GNU ARM objdump 和 7z。默认先查 `firmware/S1___V24.zip`，本次实际使用 `/home/user/github-project/lumix/s1/lumix-s1/firmware/S1___V24.zip`。外部容器密钥由 `inspect_container.py` 读取和解密。探针在标准输出生成 JSON，公钥记录仅输出偏移与指纹。
 
 ```sh
-python3 -B s1_trust_sfu2_probe.py
+python3 -B research/probes/s1_trust_sfu2_probe.py
 python3 -B -m unittest -v test_re_trust_sfu2
 ```
 

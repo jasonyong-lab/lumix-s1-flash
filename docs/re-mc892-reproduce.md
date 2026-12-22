@@ -80,15 +80,15 @@ sha256sum "$board" "$audit" | tee "$replay/qemu-sha256.txt"
 TCG 插件统计指令及读写。需要窄范围板级审计时，执行下列短命令，文件由 `--audit-out` 写入指定路径。S1–S4 使用下一节之后的独立观测器入口。 [板级短测](../s1_soc_re.py)
 
 ```bash
-"$py" -B s1_soc_re.py board --firmware "$firmware" --qemu "$board" --nand "$nand" \
+"$py" -B research/probes/s1_soc_re.py board --firmware "$firmware" --qemu "$board" --nand "$nand" \
   --audit-out "$replay/cold-board.tsv" --timeout 60 > "$replay/board.json"
 ```
 
 ## 全仓门禁
 
 ```bash
-"$py" -B s1_verify_repo.py tests --dry-run --json > "$replay/test-plan.json"
-"$py" -B s1_verify_repo.py --all --json --key-file "$key_file" \
+"$py" -B research/probes/s1_verify_repo.py tests --dry-run --json > "$replay/test-plan.json"
+"$py" -B research/probes/s1_verify_repo.py --all --json --key-file "$key_file" \
   --qemu-build "$build" --board-qemu "$board" > "$replay/gate.json"
 jq '{status,hygiene:.hygiene.status,links:.links.status,registries:.registries.status,
      suites:.tests.suite_count,totals:.tests.totals}' "$replay/gate.json"
@@ -122,7 +122,7 @@ jq -e '[.status, .S1.status, .S2.status, .S3.status, .S4.status]
 # 快速跑板级 ADC qtest，然后按需扩大到外设回归套件
 MC892_BOARD_QEMU="$board" "$py" -B -m unittest -v \
   test_re_soc_qemu.QemuPeripherals.test_qemu_82_qtest_adc_and_configuration_windows
-"$py" -B s1_verify_repo.py tests --json --qemu-build "$build" --board-qemu "$board" \
+"$py" -B research/probes/s1_verify_repo.py tests --json --qemu-build "$build" --board-qemu "$board" \
   --suite test_re_soc_qemu --suite qemu.test_jpeg_cdu --suite qemu.test_wifi_sdio \
   --suite qemu.test_dwc3_device > "$replay/board-tests.json"
 

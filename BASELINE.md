@@ -52,7 +52,7 @@ python3 -B -m unittest -v test_mnt_live_lut
 python3 -B -m pytest -q -p no:cacheprovider tools/lut_codec tools/ui_engine
 
 # 3. 仓库卫生扫描（核对零密钥/固件/EEPROM 泄露）
-python3 -B s1_verify_repo.py hygiene
+python3 -B research/probes/s1_verify_repo.py hygiene
 ```
 
 将 `.cube` 烘焙为双载荷 `.s1l` v2（`22,636 B`：64 B 头 + 9³ 监看 + 17³ 成片）：

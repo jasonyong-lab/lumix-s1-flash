@@ -77,7 +77,7 @@ qemu_build="$lumix_root/build/mc892-stock-combined"
 out=$(mktemp -d /tmp/mc892-peer-handoff.XXXXXX)
 export PYTHONPATH="$PWD"
 
-"$py" -B s1_verify_repo.py --all --json --qemu-build "$qemu_build" \
+"$py" -B research/probes/s1_verify_repo.py --all --json --qemu-build "$qemu_build" \
   --board-qemu "$qemu_build/obj/qemu-system-arm" > "$out/gate.json"
 "$py" -B qemu/observe_mc892_boot.py --qemu "$qemu_build/obj/qemu-system-arm" \
   --nand "$logs/nand.img" --out "$out/cold" --collect-runtime-state

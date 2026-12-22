@@ -63,7 +63,7 @@ DWC3 占用 `[0x7C200000, 0x7C270000)`，区间与其他板模窗无交集，INT
 | `tests` | `PASS`，34 套，757/757 项通过，0 失败、0 错误、0 跳过。 |
 
 ```sh
-"$PY" -B s1_verify_repo.py --all --json \
+"$PY" -B research/probes/s1_verify_repo.py --all --json \
     --qemu-build "$BUILD" --board-qemu "$BUILD/obj/qemu-system-arm"
 ```
 

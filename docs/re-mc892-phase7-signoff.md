@@ -52,7 +52,7 @@ py="$base/.venv/bin/python"
 build="$base/build/mc892-phase7-final"
 
 sh qemu/build_qemu_mc892.sh "$base/build/mc892-phase7-source" "$base/build/mc892-phase7-repeat"
-"$py" -B s1_verify_repo.py --all --json --qemu-build "$build" --board-qemu "$build/obj/qemu-system-arm"
+"$py" -B research/probes/s1_verify_repo.py --all --json --qemu-build "$build" --board-qemu "$build/obj/qemu-system-arm"
 ```
 
 | 收据 | 路径或摘要 |

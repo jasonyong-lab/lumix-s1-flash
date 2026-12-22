@@ -25,7 +25,7 @@ S1–S4 为 T3-A 的零售冷启动结果。PID 838247 和无插件 PID 836709 �
 ### 2026-12-02 10:50 · 步骤 0.0 启动
 
 - 原计划派单 Codex，因其额度用尽（至 2026-12-04）失败；按用户要求改为反重力亲自执行。
-- 读取 `HANDOVER.md`、`docs/re-mc892-soc-qemu-bringup.md`、`qemu/mc892_board.c`、`s1_soc_re.py`（`board_run`）。基线运行方式：QMP `stdio` + `-d exec,nochain -dfilter` 检查点。
+- 读取 `HANDOVER.md`、`docs/re-mc892-soc-qemu-bringup.md`、`qemu/mc892_board.c`、`research/probes/s1_soc_re.py`（`board_run`）。基线运行方式：QMP `stdio` + `-d exec,nochain -dfilter` 检查点。
 
 ### 10:50 · 步骤 0.1 确认构建产物与 NAND 镜像 — `QEMU_VERIFIED`
 
@@ -35,8 +35,8 @@ S1–S4 为 T3-A 的零售冷启动结果。PID 838247 和无插件 PID 836709 �
 ### 10:51 · 步骤 0.2 复跑两项基线 — `QEMU_VERIFIED`
 
 ```sh
-s1_soc_re.py board --qemu $Q --nand build/e2e-logs/nand.img --timeout 90   # 3.5 s
-s1_soc_re.py linux --qemu $Q --timeout 90                                   # 3.7 s
+research/probes/s1_soc_re.py board --qemu $Q --nand build/e2e-logs/nand.img --timeout 90   # 3.5 s
+research/probes/s1_soc_re.py linux --qemu $Q --timeout 90                                   # 3.7 s
 ```
 
 - 冷启动：核 0/1/2 命中 `0x130004`，核 3 命中 loader3 `+0x370`，`0x80008000 = 0xffffffff`，RAM 中 `program` 14,811,136 B SHA-256 `1fd2db11…0f06` 吻合。

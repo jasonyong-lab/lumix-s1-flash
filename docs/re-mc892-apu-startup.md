@@ -176,7 +176,7 @@ QEMU 在回边检查实际代码的 39 个半字及确定的后态。下一圈�
 
 以上环夹具只在匿名 qtest 输入里改调用点，由测试跳板置 `R12=1` 后进入 `2EC8`，保留 `2EC8/12ED/2F19` 的原厂实现。15 例逐条比对全部 SRAM 写入与各自掩码，检查每个等待和停核快照的 117 项寄存器、谓词、STEP 和端口字段。数据 SRAM + 符号位掩码 + 代码 SRAM 各 65,536 B 均核对 SHA-256，数据内全已知字节另通过总线逐字节比对，差异为 0。[回归实现](../test_re_coproc_isa.py) 对应回执 `/tmp/mc892-p6d-run/differential.json`。
 
-补丁应用前，115 项原样 unittest 出现 7 条失败记录，均命中 `test_re_soc_qemu.py` 的 `3EBB` 历史停点断言，其中两条属于同一测试的子用例。经授权应用已审补丁后，直接从当前工作树运行 `test_re_coproc_isa` 和 `test_re_soc_qemu`，**115/115 通过，0 失败、0 跳过**，耗时 31.035 秒。补丁位于 `/tmp/mc892-p6d-run/test_re_soc_qemu-proposed.patch`，最终日志位于 `/tmp/mc892-p6d-run/unittest-worktree.log`。
+补丁应用前，115 项原样 unittest 出现 7 条失败记录，均命中 `research/probes/test_re_soc_qemu.py` 的 `3EBB` 历史停点断言，其中两条属于同一测试的子用例。经授权应用已审补丁后，直接从当前工作树运行 `test_re_coproc_isa` 和 `test_re_soc_qemu`，**115/115 通过，0 失败、0 跳过**，耗时 31.035 秒。补丁位于 `/tmp/mc892-p6d-run/test_re_soc_qemu-proposed.patch`，最终日志位于 `/tmp/mc892-p6d-run/unittest-worktree.log`。
 
 ## 复跑
 

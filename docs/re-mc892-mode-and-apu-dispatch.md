@@ -324,11 +324,11 @@ P6-D 零售冷启动发布 17 条后写标志 1，APU0 从 `3EB3` 多退役一�
 
 ```sh
 py=/home/user/github-project/lumix/s1/.venv/bin/python
-"$py" -B s1_mode_apu_re.py
-"$py" -B s1_mode_apu_re.py --section mode --json
-"$py" -B s1_mode_apu_re.py --section tasks --json
-"$py" -B s1_mode_apu_re.py --section apu --json
-"$py" -B s1_mode_apu_re.py --section dispatch --json
+"$py" -B research/probes/s1_mode_apu_re.py
+"$py" -B research/probes/s1_mode_apu_re.py --section mode --json
+"$py" -B research/probes/s1_mode_apu_re.py --section tasks --json
+"$py" -B research/probes/s1_mode_apu_re.py --section apu --json
+"$py" -B research/probes/s1_mode_apu_re.py --section dispatch --json
 "$py" -B -m unittest -v test_re_mode_apu
 ```
 

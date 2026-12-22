@@ -135,7 +135,7 @@ P-256 坐标测试只检验公钥点编码。判断签名 `(r,s)` 需要消息�
 在仓库根目录执行。默认先查本 worktree 的 `firmware/S1___V24.zip`，再查 `/home/user/github-project/lumix/s1/lumix-s1/firmware/S1___V24.zip`。CLI 也接受显式 ZIP 路径。密钥选项只接受文件路径。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_updater_map.py --key-file /home/user/github-project/lumix/S1/S1-key.txt
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_updater_map.py --key-file /home/user/github-project/lumix/S1/S1-key.txt
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_updater_map
 ```
 

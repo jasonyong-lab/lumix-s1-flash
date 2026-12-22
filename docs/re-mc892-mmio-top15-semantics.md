@@ -71,6 +71,6 @@ P7-Z 接入 JPEG 后，五个原榜单页已由 QEMU 映射覆盖。当前 Top-1
 
 ```sh
 PY=/home/user/github-project/lumix/s1/.venv/bin/python
-"$PY" -B s1_mmio_classify.py --check
+"$PY" -B research/probes/s1_mmio_classify.py --check
 "$PY" -B -m unittest -v test_re_mmio_classify
 ```

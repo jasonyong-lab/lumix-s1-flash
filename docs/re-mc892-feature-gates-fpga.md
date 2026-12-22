@@ -185,7 +185,7 @@ B1+260A30 的 UTF-16LE 版权段前有 `XLR\0`。29 张 `osdover` 语言索引�
 ## 离线复算
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_feature_fpga_re.py --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_feature_fpga_re.py --json
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_feature_fpga
 ```
 

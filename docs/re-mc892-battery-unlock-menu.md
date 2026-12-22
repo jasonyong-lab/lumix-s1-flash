@@ -115,8 +115,8 @@ PYTHONPATH="$PWD" "$P" -B "$RUN/live.py" retail-early-repeat \
   --capture-at 5.4 --capture-at 6.5 --seconds 37
 MC892_QEMU_BUILD="$BUILD" MC892_BOARD_QEMU="$Q" "$P" -B -m unittest -v \
   qemu.test_battery_menu qemu.test_osd_sd_input qemu.test_usbcharge_ptp test_re_soc_qemu
-"$P" -B s1_verify_repo.py hygiene --json
-"$P" -B s1_verify_repo.py links --json
+"$P" -B research/probes/s1_verify_repo.py hygiene --json
+"$P" -B research/probes/s1_verify_repo.py links --json
 git diff --check
 ```
 

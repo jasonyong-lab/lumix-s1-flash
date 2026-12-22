@@ -21,7 +21,7 @@
 从仓库根目录运行以下命令。需要 Linux、Node.js、支持 SquashFS 的 7z 和 `arm-none-eabi-objdump`。固件优先取当前仓库的 `firmware/S1___V24.zip`，其次取任务指定的原仓路径。可用位置参数和 `--key-file` 分别指定输入。默认只向标准输出写 JSON。7z 与反汇编器读取匿名内存文件描述符。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_video_tables.py
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_video_tables.py
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_video_tables
 ```
 

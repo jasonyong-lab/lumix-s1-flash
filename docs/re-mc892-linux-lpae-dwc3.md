@@ -177,7 +177,7 @@ WLAN function 1 由 `wlan_gen3 .text+0x4d050` 绑定。`kalFirmwareOpen` 在 `+0
 脚本复用 `inspect_container.py` 的私有内存解码和 UPD 整成员及分段哈希检查。它重新解析 DTB 父子资源、内核 kallsyms、ARM ELF 节与分支重定位、原厂脚本、两个无线固件阶段和带 scatter 表的 RTOS ICC2 路径，输出对应的 ELF 节偏移、文件偏移或 RTOS VA。本轮 JSON 位于 `/tmp/mc892-p6f-run/linux_hw_contract.json`。密钥文件路径由本地默认值或 `S1_KEY_FILE` 提供。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_linux_hw_contract.py
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_linux_hw_contract.py
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v qemu.test_boot_observer test_re_linux_hw_contract
 ```
 

@@ -181,7 +181,7 @@ OW 首三页的 510 B 页体完全相同，页尾原始字节依次为 `e3 a5`�
 在工作树根目录运行。默认依次查找本树的 `firmware/S1___V24.zip` 和已配置的外部固件路径，也可将 ZIP 作为位置参数。执行期间，分段明文仅存在于内存和解码器的私有管道。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_abi_probe.py --key-file /home/user/github-project/lumix/S1/S1-key.txt
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_abi_probe.py --key-file /home/user/github-project/lumix/S1/S1-key.txt
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_abi_coproc
 ```
 

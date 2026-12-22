@@ -297,7 +297,7 @@ CPU0–2 的 VA→PA 恒等区间、AP、XN/PXN、domain、TEX/C/B、S、nG、NS
 在仓库根目录执行以下两条命令。首条重新读取真实固件、核对每段明文摘要并比较完整注册表，第二条运行实包断言与合成反例。两个命令都使用 `-B`。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_rtos_probe.py --verify
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_rtos_probe.py --verify
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_rtos_abi
 ```
 

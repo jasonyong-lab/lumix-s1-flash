@@ -19,7 +19,7 @@
 ## 2. 门禁与合并状态
 
 - 主树 `ed4fbb513` 已包含五单交付：`qemu/mc892_vin.c/.h`、`qemu/test_vin_field.py`、`qemu/mc892_osd_gpu.c/.h`、`qemu/test_osd_sd_input.py`，以及四篇新文档；逐文件哈希与对应工作树一致。
-- 本次复跑顺序为 `links → hygiene → --all`，全部 PASS。新增本页后按铁律重跑 `s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`；两份派生登记表内容未产生额外 Git 改动。最终 `gate-all-after-doc.json` 记录 44 套 920 项，失败/错误/跳过 0，links 72 篇 912 条。
+- 本次复跑顺序为 `links → hygiene → --all`，全部 PASS。新增本页后按铁律重跑 `research/probes/s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `research/probes/s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`；两份派生登记表内容未产生额外 Git 改动。最终 `gate-all-after-doc.json` 记录 44 套 920 项，失败/错误/跳过 0，links 72 篇 912 条。
 - 旧工作树报告中出现的 `FAIL` 不作为代码退化：DMP 的失败/错误/跳过与同条件基线逐套一致，VIN 的 3 项失败来自新增 MMIO 设备后的冻结注册表/冷启动轨迹基线；主树已按三步换代处理。
 - 读单中的 APU0 消费、VIN 60 Hz 长跑、DMP 诊断回放、自检独立整包扫描均明确带诊断条件或 `UNKNOWN` 边界，不与零诊断写零售冷启动混写。
 

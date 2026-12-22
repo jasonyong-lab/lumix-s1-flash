@@ -46,7 +46,7 @@
 # 1. 编译真机加固载荷（产物留在被 .gitignore 忽略的 build/）
 make -C sdk/runtime/mnt_lut clean all
 
-# 2. 离线回归单测（同时由 s1_verify_repo.py tests 自动执行）
+# 2. 离线回归单测（同时由 research/probes/s1_verify_repo.py tests 自动执行）
 python3 -B -m unittest -v test_mnt_live_lut
 
 # 3. 真机接入 04DA:2370 后：只读验真 + 强制 EEPROM 备份

@@ -51,7 +51,7 @@ Epson `XV7001BB_AE_Ver.1.01` 的四线协议将命令 bit7 用作读写标志、
 
 原厂写入 `0B=05` 将角速度格式设为 24 位。`8A` 的从机地址为 `00`，寄存器为 `0A`，以同一片选周期依次读出两颗器件的大端角速度。`04.bit3` 是温度数据有效位，`08` 读温度，`1C=4B` 选择该协议的默认 12 位温度格式。Epson 产品目录也把 XV7001BB 列为单轴 SPI 数字陀螺仪。 [全局角速度表 5.5.2.2](https://cdn.semikey.com/upload/pdfs/31/7c/317c5695116672fc02f2a2c0ac10ca4d.pdf#page=26) · [Epson 产品目录](https://www.epsondevice.com/crystal/en/products/catalog/pdf/catalog.pdf#page=105)
 
-独立字节模型 [s1_bis_gyro.py](../s1_bis_gyro.py) 实现可寻址的两颗器件，按广播写入更新各自的寄存器，从机未驱动时返回高阻。角速度和温度由调用者提供。主机 GPIO、串行控制器时序和 ARM 共享区属于模型外部。私有原厂 H8 复跑和离线测试共用这份代码。
+独立字节模型 [research/probes/s1_bis_gyro.py](../s1_bis_gyro.py) 实现可寻址的两颗器件，按广播写入更新各自的寄存器，从机未驱动时返回高阻。角速度和温度由调用者提供。主机 GPIO、串行控制器时序和 ARM 共享区属于模型外部。私有原厂 H8 复跑和离线测试共用这份代码。
 
 | 私有诊断条件 | 原厂结果 |
 | --- | --- |

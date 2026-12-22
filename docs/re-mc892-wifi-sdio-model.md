@@ -58,7 +58,7 @@ DMA 单次最多 511 × 512 B，要求地址和长度 8 B 对齐，拒绝越过 
 MC892_BOARD_QEMU=/home/user/github-project/lumix/s1/build/mc892-wifi-sol/obj/qemu-system-arm \
 MC892_QEMU_BUILD=/home/user/github-project/lumix/s1/build/mc892-wifi-sol \
   /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v qemu.test_wifi_sdio test_re_wifi_sdio
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py hygiene --json
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py links --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py hygiene --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py links --json
 git diff --check
 ```

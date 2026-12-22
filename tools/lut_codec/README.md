@@ -33,7 +33,7 @@ ROI JSON 将名称映射到 `[x, y, width, height]`，坐标以定向后图像�
 
 - `identity` 检查每帧每个 ROI 的各通道均值绝对偏差均严格小于 `2.0`。省略 ROI 时检查整图。
 - `swap_rb` 检查 `red` 和 `blue` 两块。基准色的主通道以及处理后翻转到的主通道均须领先另外两个通道至少 `20.0`。省略 ROI 时按相同阈值从基准帧选取红、蓝像素，再检查处理帧中的相同坐标。
-- JSON 沿用 `s1_verify_repo.py tests --json` 的 `status`、`suites` 和 `totals` 字段。`suites[0].checks` 保存帧路径、ROI、样本数、均值与判定。`PASS`、`FAIL`、`ERROR` 对应退出码 `0`、`1`、`2`。省略 `--report` 时写到标准输出。
+- JSON 沿用 `research/probes/s1_verify_repo.py tests --json` 的 `status`、`suites` 和 `totals` 字段。`suites[0].checks` 保存帧路径、ROI、样本数、均值与判定。`PASS`、`FAIL`、`ERROR` 对应退出码 `0`、`1`、`2`。省略 `--report` 时写到标准输出。
 
 ## 局部测试
 

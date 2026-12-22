@@ -49,9 +49,9 @@ W3 的工作树里 `--all` 有 6 失败 / 46 错误 / 44 跳过，与该环境�
 
 1. 先在任务工作树里看 `git status --porcelain` 与 `git diff --stat`，确认只动了声明的路径；证据目录必须在仓外或未跟踪目录。
 2. 把新增文档与源文件拷进主树，**不要**把工作树里的 `build/` 一起带进来。
-3. 合并后依次跑：`s1_verify_repo.py links`、`hygiene`、`--all`（后者含 43 套回归）。任何一项不 PASS 就不合并。
+3. 合并后依次跑：`research/probes/s1_verify_repo.py links`、`hygiene`、`--all`（后者含 43 套回归）。任何一项不 PASS 就不合并。
 4. 合并后更新 [文档索引](README.md) 的“全部专题文档”和“验收记录”两张表。
-5. **新增任何 `.py` 或 `.md` 都会改变 MMIO 目录**：重跑 `s1_re_index.py build-catalog` 与 `s1_mmio_classify.py` 刷新 `registry/mc892_mmio_catalog.json`、`registry/mc892_unmodeled_top15.json`，否则 `test_re_index` 与 `test_re_mmio_classify` 必失败（本轮实测踩到）。
+5. **新增任何 `.py` 或 `.md` 都会改变 MMIO 目录**：重跑 `research/probes/s1_re_index.py build-catalog` 与 `research/probes/s1_mmio_classify.py` 刷新 `registry/mc892_mmio_catalog.json`、`registry/mc892_unmodeled_top15.json`，否则 `test_re_index` 与 `test_re_mmio_classify` 必失败（本轮实测踩到）。
 6. 改了 `qemu/*.c` 必须重编：`sh qemu/build_qemu_mc892.sh --incremental /home/user/github-project/lumix/s1/build/mc892-phase7-source /home/user/github-project/lumix/s1/build/mc892-stock-combined`。
 
 ## 四、复跑入口
@@ -67,7 +67,7 @@ qemu="$base/build/mc892-stock-combined/obj/qemu-system-arm"
   --nand-sha "$(sha256sum /tmp/v-ud.img | cut -d' ' -f1)" --seconds 60 --out /tmp/v-ud-run
 
 # 全仓门禁
-"$py" -B s1_verify_repo.py --all --json --qemu-build "$base/build/mc892-stock-combined" \
+"$py" -B research/probes/s1_verify_repo.py --all --json --qemu-build "$base/build/mc892-stock-combined" \
   --board-qemu "$qemu"
 ```
 

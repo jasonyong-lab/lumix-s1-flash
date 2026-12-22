@@ -79,10 +79,10 @@ RAM 固件的两段为 `0x91400 / 218112 B / 107 片` 与 `0x209c000 / 19264 B /
 ## 复算
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_wifi_sdio_re.py --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_wifi_sdio_re.py --json
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_wifi_sdio
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py hygiene --json
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_verify_repo.py links --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py hygiene --json
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_verify_repo.py links --json
 git diff --check
 ```
 

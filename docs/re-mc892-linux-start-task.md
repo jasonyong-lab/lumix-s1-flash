@@ -7,7 +7,7 @@
 
 ## 样本与方法
 
-静态部分沿用 T1-A 已验收的 MC892 V2.40 反汇编。`s1_soc_re.py` 核对 UPD 成员与分段摘要，任务编号由 `s1_rtos_probe.py` 的启动路径和 `task_configs()` 交叉核验。除特别注明外，`program` 代码地址为链接 VA，对应分段偏移为 VA 减 `0x00130000`。动态部分用固定原厂 NAND 和只读调试器在同一 QEMU 进程采集，见下节。
+静态部分沿用 T1-A 已验收的 MC892 V2.40 反汇编。`research/probes/s1_soc_re.py` 核对 UPD 成员与分段摘要，任务编号由 `research/probes/s1_rtos_probe.py` 的启动路径和 `task_configs()` 交叉核验。除特别注明外，`program` 代码地址为链接 VA，对应分段偏移为 VA 减 `0x00130000`。动态部分用固定原厂 NAND 和只读调试器在同一 QEMU 进程采集，见下节。
 
 ## 原厂自然激活链
 
@@ -103,8 +103,8 @@
 
 ## 依据
 
-- `s1_soc_re.py`：`stock()`、只读 `disasm` 入口。
-- `s1_rtos_probe.py` 与 `registry/mc892_rtos_abi.json`：ThreadX 成功路径、任务配置/ID 静态重建。
+- `research/probes/s1_soc_re.py`：`stock()`、只读 `disasm` 入口。
+- `research/probes/s1_rtos_probe.py` 与 `registry/mc892_rtos_abi.json`：ThreadX 成功路径、任务配置/ID 静态重建。
 - `docs/re-mc892-qemu-boot.md`：资源读取参数、rootfs2 分支、zboot/CPU3 邮箱交接。
 - `docs/re-mc892-coproc-isa.md`：APU 调用者、轮询指令与共享字内存访问。
 - `docs/re-mc892-e2e-coldboot.md`：历史 APU 轮询和 `uiTSK059` 栈归属记录。

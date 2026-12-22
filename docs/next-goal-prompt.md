@@ -45,6 +45,6 @@ A1 仍为 blocked-on-external。自然 BIS 首帧已收齐 16 字；历史候选
 2. 真机与原厂专题沿已确认的连接或样本开展。正常操作、离线夹具和零售 QEMU 各自记录实际轮次与证据。
 3. 派单按专题拆独立 worktree。常规单用 gpt-6.2-sol；USB 执行使用 dsh WorkBuddy DeepSeek 4.1 Flash high，由主控复核。
 4. 每单写清零注入、零诊断写、阳性或阴性对照、实跑数字和收据路径。先固化收据，再验收或取消。交付 ≤200 MB，构建、套接字和临时介质放 /tmp，勿复制 final/。
-5. 改 qemu/*.c 后重编，新增 .py/.md 后重算两份登记表。提交后跑 s1_verify_repo.py --all，核对 hygiene.head 及失败、错误、跳过均为 0。无仓内改动的只读取证可引用同 HEAD 门禁。
+5. 改 qemu/*.c 后重编，新增 .py/.md 后重算两份登记表。提交后跑 research/probes/s1_verify_repo.py --all，核对 hygiene.head 及失败、错误、跳过均为 0。无仓内改动的只读取证可引用同 HEAD 门禁。
 6. 未运行写 NOT_RUN，未验证写 UNVERIFIED，未知写 UNKNOWN。新材料优先用于能区分当前阻塞的观测。
 ```

@@ -25,7 +25,7 @@
 | `3170/3171/3172` | `20F2`、`987F`、`C166 1D28` | 取低 7 位并与接收尾字比较，给 `3174` 提供相等谓词 | 差分 |
 | `318E` | `A554 7FEF` | `318D` 清 R8 后释放接收尾字；写宽仍按相邻高半字一致时取半字 | 差分 |
 
-`s1_coproc_re.py` 与 `qemu/mc892_apu0.c` 两执行器同步，新增 `test_retail_bis_sample_copy_delay_cursor`、`test_retail_bis_receive_checksum_differential` 等用例；APU 消费 29 项、ISA 80 项、启动观察器 67 项，合计 **176 项通过、零跳过**。
+`research/probes/s1_coproc_re.py` 与 `qemu/mc892_apu0.c` 两执行器同步，新增 `test_retail_bis_sample_copy_delay_cursor`、`test_retail_bis_receive_checksum_differential` 等用例；APU 消费 29 项、ISA 80 项、启动观察器 67 项，合计 **176 项通过、零跳过**。
 
 ## 2. 隔离判别（四组 C/Python 一致）
 

@@ -53,10 +53,10 @@ P7-C1 的 `live_hud_overlay.c` 优先对 `04795DB8` 做 QEMU 回调验证。应�
 
 ```sh
 py=/home/user/github-project/lumix/s1/.venv/bin/python
-"$py" -B s1_plugin_hooks_re.py | diff - sdk/registry/hooks_v24.json
+"$py" -B research/probes/s1_plugin_hooks_re.py | diff - sdk/registry/hooks_v24.json
 "$py" -B -m unittest -v test_re_plugin_hooks
-"$py" -B s1_verify_repo.py registries --json
-"$py" -B s1_verify_repo.py hygiene --json
-"$py" -B s1_verify_repo.py links --json
+"$py" -B research/probes/s1_verify_repo.py registries --json
+"$py" -B research/probes/s1_verify_repo.py hygiene --json
+"$py" -B research/probes/s1_verify_repo.py links --json
 git diff --check
 ```

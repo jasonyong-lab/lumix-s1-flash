@@ -57,7 +57,7 @@
 | C 虚拟时钟 | `qtest-rate.json`、`check_virtual_rate.py` |
 | 全仓门禁 | `gate.json`、`gate-failures.log`、`baseline-targeted.log`、`audit-delta.json` |
 
-`s1_verify_repo.py --all` 汇总为 `FAIL`。44 套共运行 915 项，912 通过、3 失败、0 跳过。卫生、链接、注册表结构检查均通过，密钥扫描匹配为 0。两项快照复建 `test_re_index`、`test_re_mmio_classify` 由于板模和 VIN 源码指纹更新与已冻结的 JSON 不同。`test_re_soc_qemu` 的冷 DMA 跟踪新增 loader2 `0xD08 → 0x7B193448` 的 MMIO 写与对应 `0xD0A` 的分块，缺失旧记录数为 0，program 内容验收仍通过。原基线 `cb388f5` 上这三项复跑均通过。更新冻结快照需要扩大本次改动范围。
+`research/probes/s1_verify_repo.py --all` 汇总为 `FAIL`。44 套共运行 915 项，912 通过、3 失败、0 跳过。卫生、链接、注册表结构检查均通过，密钥扫描匹配为 0。两项快照复建 `test_re_index`、`test_re_mmio_classify` 由于板模和 VIN 源码指纹更新与已冻结的 JSON 不同。`test_re_soc_qemu` 的冷 DMA 跟踪新增 loader2 `0xD08 → 0x7B193448` 的 MMIO 写与对应 `0xD0A` 的分块，缺失旧记录数为 0，program 内容验收仍通过。原基线 `cb388f5` 上这三项复跑均通过。更新冻结快照需要扩大本次改动范围。
 
 复跑时从工作树根目录执行，`logs` 指向收据目录，`build` 指向私有 QEMU 构建。输出需为仓外新目录。
 
@@ -81,7 +81,7 @@ for hz in 30 60; do
     "$nand" "$out/rate-$hz" "$hz" --seconds 120
 done
 
-python -B s1_verify_repo.py --all --json --qemu-build "$build" \
+python -B research/probes/s1_verify_repo.py --all --json --qemu-build "$build" \
   --board-qemu "$build/obj/qemu-system-arm"
 ```
 

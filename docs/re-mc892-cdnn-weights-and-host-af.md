@@ -11,10 +11,10 @@
 在任务工作树根目录运行。工具优先使用本地 `firmware/S1___V24.zip`，缺失时使用外部原厂 ZIP。可显式指定固件路径与 `--key-file` 路径。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_cdnn_inspect.py
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_cdnn_inspect.py --format anchors --model hm_d_nw
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_cdnn_inspect.py --format mermaid --model hm_d_nw
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_cdnn_inspect.py --format dot --model hm_d_nw_sng
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_cdnn_inspect.py
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_cdnn_inspect.py --format anchors --model hm_d_nw
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_cdnn_inspect.py --format mermaid --model hm_d_nw
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_cdnn_inspect.py --format dot --model hm_d_nw_sng
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_cdnn_inspect test_re_xm4_cdnn
 ```
 

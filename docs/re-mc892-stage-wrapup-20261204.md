@@ -49,7 +49,7 @@
 
 ## 5. 工程铁律与硬规则
 
-1. 新增 `.py`/`.md` 后重跑：`s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`；否则 `test_re_index` / `test_re_mmio_classify` 失败。
+1. 新增 `.py`/`.md` 后重跑：`research/probes/s1_re_index.py build-catalog --out registry/mc892_mmio_catalog.json` 与 `research/probes/s1_mmio_classify.py > registry/mc892_unmodeled_top15.json`；否则 `test_re_index` / `test_re_mmio_classify` 失败。
 2. 改 `qemu/*.c` 必须重编：`sh qemu/build_qemu_mc892.sh --incremental /home/user/github-project/lumix/s1/build/mc892-phase7-source /home/user/github-project/lumix/s1/build/mc892-stock-combined`。
 3. 新增 MMIO 设备按冻结轨迹三部分换代：末尾追加 `cold_trace_rows` → 同步 `row_count` / `tsv_sha256` → 历史重建改 `rows[:prior['rows']]`。
 4. 密钥只在内存使用，禁止打印、落盘、入 git、进命令行参数。

@@ -12,7 +12,7 @@
 - JSON 保留 53 行分区索引、每个已检查的主机操作数、独立反汇编窗口、全部字符范围、358,382 个原始字符串指针、两张完整资源 ID 表、逐对象及逐图层字段、逐帧范围、休眠段的全部指令和数据区。十进制 JSON 偏移可直接转换成下文的十六进制。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_assets_fpga_probe.py
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_assets_fpga_probe.py
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_assets_fpga
 ```
 
@@ -190,7 +190,7 @@ P+1D0612 配置 GPIO `0x7F086000`，P+16DC34 跳至 P+1D06A4 分派回调。P+33
 解析器校验目录头尾、256 个内存槽上限、5,712 B 目录读取范围、载荷范围、累计长度、32 位指针和逐项 CRC。合成双条目测试使用载荷 `123456789` 和 `abc`，大端 CRC 分别为 `CBF43926` 和 `352441C2`。正例和损坏输入均在内存中构造。对已有的独立样本，可直接读取目录文件及其内含载荷。
 
 ```sh
-/home/user/github-project/lumix/s1/.venv/bin/python -B s1_assets_fpga_probe.py --lens-directory lens-directory.bin
+/home/user/github-project/lumix/s1/.venv/bin/python -B research/probes/s1_assets_fpga_probe.py --lens-directory lens-directory.bin
 ```
 
 ## 10 dram_sleep
