@@ -34,7 +34,7 @@ APU0 活体追踪在 `0x3F9B` 将就绪半字的字址 `0x2FE4` 存入 `M[0x020C
 | --- | --- |
 | JPEG CDU/JPU | 板级 qtest 覆盖五个地址窗、四路 GIC 及 JPU 有界 RAM 读取。零售冷启动采样时通道空闲。 [模型](re-mc892-jpeg-cdu-model.md) · [板级测试](../qemu/test_jpeg_cdu.py) |
 | PVC SDIO/MT6630 | 板级 qtest 覆盖 `0x7C304000`、INTID 91/92 与复位状态。零售冷启动采样时控制器未开钟、未选卡。零售驱动绑定、无线关联及原生 PTP/IP 待验证。 [模型](re-mc892-wifi-sdio-model.md) · [板级测试](../qemu/test_wifi_sdio.py) |
-| SSP2/APU0 | qtest 验证 INTID 402 的上升沿转发、持续高电平、APU 局部复位和整机复位后再次触发。零售固件初始化时实写 `CR1=4`、`IMSC=0`，随后启用 GIC 402。观测窗内 402 电平变化与确认均为 0。独立消费者夹具完成 17/17 条，零售自然轮为 0/17 条。 [指令和夹具证据](re-mc892-apu0-consume.md) · [接线回归](../test_re_apu_consume.py) |
+| SSP2/APU0 | qtest 验证 INTID 402 的上升沿转发、持续高电平、APU 局部复位和整机复位后再次触发。零售固件初始化时实写 `CR1=4`、`IMSC=0`，随后启用 GIC 402。观测窗内 402 电平变化与确认均为 0。独立消费者夹具完成 17/17 条，零售自然轮为 0/17 条。 [指令和夹具证据](re-mc892-apu0-consume.md) · [接线回归](../research/probes/test_re_apu_consume.py) |
 | DWC3 | 板级回归覆盖 QMP 主机连接、控制传输、端点和 DMA。最终零售轮附接 HS 主机时控制器未进入运行态，INTID 151 确认为 0。此前 HS/SS 枚举在 `DIAG_SHIM` 下完成，USB-PTP 停在 `OpenSession`。 [活体 USB 证据](re-mc892-dwc3-live-usb.md) |
 | ARM/Thumb 插件 | 将独立复跑的期望 QEMU SHA-256 固定为本轮净编摘要。四枚插件共六次调用，HUD 恢复原帧，能力审计 21/21 条与来宾 RAM 一致。零售固件经 `QEMU_RAM_LOADER` 执行插件后恢复计时。 [插件套件和证据口径](re-mc892-runtime-plugin-suite.md) |
 

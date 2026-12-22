@@ -12,7 +12,7 @@
 
 实际读取回退路径 `/home/user/github-project/lumix/s1/lumix-s1/firmware/S1___V24.zip`。唯一成员 `S1___V24.bin` 共 90,226,176 B，CRC32 为 `48830b6a`（覆盖 UPD 载荷），成员 SHA-256 为 `1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd`。默认 JSON 选取的 **24/24 段**均匹配原包描述符中的明文 SHA-256，包含原 22 段及两份 HM 网络。JSON 给出每段的索引、BIN 偏移、长度、描述符 `p14` 原值和摘要。解密和分析使用内存中的分段，objdump 从 Linux 匿名内存文件读取。机身操作和 USB 总线实测次数均为 0。
 
-在仓库根目录执行下列命令，可分别获得 JSON、主机整函数清单、USB MCU 全载荷清单和测试结果。三种分析输出均写到标准输出，均可用位置参数指定原厂 ZIP。本文的主机偏移相对于分段明文，链接 VA 分别加上 `program 0x00130000`、`postboot1 0x00F50000` 或 `postboot3 0x013F0000`。STM32 的偏移起算于 16 B 包装头之后，链接 VA 等于 `0x08000C00 + 偏移`。[分析器](../s1_coproc_re.py) · [测试](../test_re_coproc_isa.py)
+在仓库根目录执行下列命令，可分别获得 JSON、主机整函数清单、USB MCU 全载荷清单和测试结果。三种分析输出均写到标准输出，均可用位置参数指定原厂 ZIP。本文的主机偏移相对于分段明文，链接 VA 分别加上 `program 0x00130000`、`postboot1 0x00F50000` 或 `postboot3 0x013F0000`。STM32 的偏移起算于 16 B 包装头之后，链接 VA 等于 `0x08000C00 + 偏移`。[分析器](../research/probes/s1_coproc_re.py) · [测试](../research/probes/test_re_coproc_isa.py)
 
 ```sh
 python -B research/probes/s1_coproc_re.py

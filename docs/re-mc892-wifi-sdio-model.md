@@ -1,6 +1,6 @@
 # MC892 PVC SDIO 与 MT6630 模型
 
-模型给 `/sdio@7c304000` 提供 `[0x7c304000, 0x7c305000)` 的 32 位小端 MMIO，并接入虚拟 `037a:6630` SDIO 卡。零售 DTB 声明 0x2000 字节，驱动实际映射 0x1000 字节。两路高电平中断为 INTID 91/92，模型分别承载主机状态和卡功能 IRQ。零售驱动将两路 IRQ 注册到同一处理函数，实际硬件分流为 UNKNOWN。[P7-F 契约](re-mc892-wifi-sdio-contract.md) · [取证分析器](../s1_wifi_sdio_re.py)
+模型给 `/sdio@7c304000` 提供 `[0x7c304000, 0x7c305000)` 的 32 位小端 MMIO，并接入虚拟 `037a:6630` SDIO 卡。零售 DTB 声明 0x2000 字节，驱动实际映射 0x1000 字节。两路高电平中断为 INTID 91/92，模型分别承载主机状态和卡功能 IRQ。零售驱动将两路 IRQ 注册到同一处理函数，实际硬件分流为 UNKNOWN。[P7-F 契约](re-mc892-wifi-sdio-contract.md) · [取证分析器](../research/probes/s1_wifi_sdio_re.py)
 
 | 覆盖范围 | 模型行为 |
 |---|---|

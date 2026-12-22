@@ -1,6 +1,6 @@
 # 初代 DC-S1 MC892 V2.40 启动链与 Cortex-A7 实测
 
-**QEMU 11.1.3 的两次独立单核启动验证了三段原厂行为。** `loader3` 生成的 16,384 个页表项与 Python 逐项一致。`program` 对完整 UPD 载荷的 CRC32 为 `48830b6a`，与包头一致。`zimage` 自带的解压器输出 5,187,520 字节，与 Python 解压结果逐字节一致。三项均为 `QEMU_VERIFIED`。整机从复位运行至 ThreadX、Linux 挂载根文件系统和机身热重启均为 `NOT_RUN`。[执行器](../qemu/s1_hle_runner.py) · [验收测试](../test_re_qemu_boot.py)
+**QEMU 11.1.3 的两次独立单核启动验证了三段原厂行为。** `loader3` 生成的 16,384 个页表项与 Python 逐项一致。`program` 对完整 UPD 载荷的 CRC32 为 `48830b6a`，与包头一致。`zimage` 自带的解压器输出 5,187,520 字节，与 Python 解压结果逐字节一致。三项均为 `QEMU_VERIFIED`。整机从复位运行至 ThreadX、Linux 挂载根文件系统和机身热重启均为 `NOT_RUN`。[执行器](../qemu/s1_hle_runner.py) · [验收测试](../research/probes/test_re_qemu_boot.py)
 
 ## 样本与地址
 

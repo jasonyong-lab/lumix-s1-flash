@@ -8,7 +8,7 @@
 
 ## 样本与复算
 
-原厂 `S1___V24.zip` 的唯一成员为 `S1___V24.bin`，长 90,226,176 B，外层 CRC32 为 `48830b6a`，成员 SHA-256 为 `1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd`。53/53 个分区匹配描述符明文摘要，其中 46 个在内存解密。解密使用仓库既有 `inspect_container.py` 私有管道，GNU ARM objdump 读取 Linux 匿名内存文件。CLI 输出和注册表仅保留结构化信息与摘要。机身、像素结果和总线时序为 `NOT_RUN`。 [分析器](../s1_xm4_cdnn_re.py) · [图注册表](../registry/mc892_cdnn_graph.json) · [回归测试](../test_re_xm4_cdnn.py)
+原厂 `S1___V24.zip` 的唯一成员为 `S1___V24.bin`，长 90,226,176 B，外层 CRC32 为 `48830b6a`，成员 SHA-256 为 `1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd`。53/53 个分区匹配描述符明文摘要，其中 46 个在内存解密。解密使用仓库既有 `inspect_container.py` 私有管道，GNU ARM objdump 读取 Linux 匿名内存文件。CLI 输出和注册表仅保留结构化信息与摘要。机身、像素结果和总线时序为 `NOT_RUN`。 [分析器](../research/probes/s1_xm4_cdnn_re.py) · [图注册表](../registry/mc892_cdnn_graph.json) · [回归测试](../research/probes/test_re_xm4_cdnn.py)
 
 在任务工作树根目录执行以下命令。分析器可接受一个位置参数指定原厂固件文件，示例省略该参数以使用原厂 ZIP。
 

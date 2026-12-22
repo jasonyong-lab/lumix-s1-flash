@@ -114,7 +114,7 @@ Luminol 的 S5 参考脚本在其拼接图像内用了三处 shim。MC892 的默
 | rootfs1 | `0x42a00000` | `0x80400000` | `0x300000` |
 | rootfs2 | `0x42e00000` | `0x80700000` | `0xa00000` |
 
-在 QEMU **11.1.3** 的 `-M none -cpu cortex-a7` 上，三个新增切片均为 `QEMU_VERIFIED`。每个切片启动独立 QEMU 进程，核对原始指令翻译地址和客体输出。`loader3_relocate` 从带保护字的脏 RAM 开始，核对 72 B 已初始化数据、4,352 B BSS 及两侧保护字，共 4,432 B。`program_mode_stacks` 执行原始 MPIDR 和模式切换，读回四个栈指针，共 16 B。`zboot_to_zimage` 从核号判定之后进入，给单核客体设置该分支输入并运行到 zImage `+0xa0`，核对 20 B 的寄存器和同步字。四核板上运行的预装载试验另外覆盖了真实 MPIDR 判断。[切片与板级执行器](../s1_soc_re.py) · [固件与合成回归](../test_re_soc_qemu.py)
+在 QEMU **11.1.3** 的 `-M none -cpu cortex-a7` 上，三个新增切片均为 `QEMU_VERIFIED`。每个切片启动独立 QEMU 进程，核对原始指令翻译地址和客体输出。`loader3_relocate` 从带保护字的脏 RAM 开始，核对 72 B 已初始化数据、4,352 B BSS 及两侧保护字，共 4,432 B。`program_mode_stacks` 执行原始 MPIDR 和模式切换，读回四个栈指针，共 16 B。`zboot_to_zimage` 从核号判定之后进入，给单核客体设置该分支输入并运行到 zImage `+0xa0`，核对 20 B 的寄存器和同步字。四核板上运行的预装载试验另外覆盖了真实 MPIDR 判断。[切片与板级执行器](../research/probes/s1_soc_re.py) · [固件与合成回归](../research/probes/test_re_soc_qemu.py)
 
 ## 本次验收
 

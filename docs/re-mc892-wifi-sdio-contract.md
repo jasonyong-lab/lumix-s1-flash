@@ -86,4 +86,4 @@ RAM 固件的两段为 `0x91400 / 218112 B / 107 片` 与 `0x209c000 / 19264 B /
 git diff --check
 ```
 
-[分析器](../s1_wifi_sdio_re.py) 使用本机 Capstone 5，沿用 `S1_FIRMWARE` 和 `S1_KEY_FILE` 两个输入路径变量。stdout 的 schema v1 含 `host`、`mt6630`、`ipc` 和 `acceptance`，地址以 JSON 整数表示，包含哈希、寄存器与协议字段及解码锚点。固件和密钥只在进程内存中使用。
+[分析器](../research/probes/s1_wifi_sdio_re.py) 使用本机 Capstone 5，沿用 `S1_FIRMWARE` 和 `S1_KEY_FILE` 两个输入路径变量。stdout 的 schema v1 含 `host`、`mt6630`、`ipc` 和 `acceptance`，地址以 JSON 整数表示，包含哈希、寄存器与协议字段及解码锚点。固件和密钥只在进程内存中使用。

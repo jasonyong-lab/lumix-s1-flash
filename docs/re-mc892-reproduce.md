@@ -77,7 +77,7 @@ sha256sum "$board" "$audit" | tee "$replay/qemu-sha256.txt"
 | `build/mc892-stock-combined/obj/qemu-system-arm` | `c35bd1114d6fc22ab632c103fd767d09048979b2341e2d35016adb8b1b5b0232` |
 | `build/mc892-stock-combined/obj/mc892-audit.so` | `b5a92d4736897e9a79eb5c63071c97240acc12c24fbb9201365670ad639fb82c` |
 
-TCG 插件统计指令及读写。需要窄范围板级审计时，执行下列短命令，文件由 `--audit-out` 写入指定路径。S1–S4 使用下一节之后的独立观测器入口。 [板级短测](../s1_soc_re.py)
+TCG 插件统计指令及读写。需要窄范围板级审计时，执行下列短命令，文件由 `--audit-out` 写入指定路径。S1–S4 使用下一节之后的独立观测器入口。 [板级短测](../research/probes/s1_soc_re.py)
 
 ```bash
 "$py" -B research/probes/s1_soc_re.py board --firmware "$firmware" --qemu "$board" --nand "$nand" \

@@ -301,7 +301,7 @@ CPU0–2 的 VA→PA 恒等区间、AP、XN/PXN、domain、TEX/C/B、S、nG、NS
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_rtos_abi
 ```
 
-探针用摘要固定输入。合成反例覆盖错误样本先于密钥访问被拒绝、地址域与哨兵、越界源、指令变化、带符号分支、启动错误边、配置字缺失、音频表截断和跨模块调用的链接起点。[静态探针](../s1_rtos_probe.py) · [测试](../test_re_rtos_abi.py)
+探针用摘要固定输入。合成反例覆盖错误样本先于密钥访问被拒绝、地址域与哨兵、越界源、指令变化、带符号分支、启动错误边、配置字缺失、音频表截断和跨模块调用的链接起点。[静态探针](../research/probes/s1_rtos_probe.py) · [测试](../research/probes/test_re_rtos_abi.py)
 
 实包重算返回 `OFFLINE_VERIFIED MC892 0240 12 components, 294 task IDs`。新增测试核对域状态、静态边摘要、LOAD 原址与共享区、按键阈值边界、焊盘和两路消息映射。
 

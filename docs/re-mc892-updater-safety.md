@@ -139,6 +139,6 @@ P-256 坐标测试只检验公钥点编码。判断签名 `(r,s)` 需要消息�
 /home/user/github-project/lumix/s1/.venv/bin/python -B -m unittest -v test_re_updater_map
 ```
 
-Python API 为 `analyze(firmware=None, *, key_file=DEFAULT_KEY_FILE)`。CLI 成功时向标准输出写一个 JSON 对象，核验失败时以状态 1 退出并向标准错误写 JSON。合成测试以 `test_re_updater_map.Synthetic` 独立运行。真实样本及密钥存在时，集成测试还检查实际 CLI、错密钥拒绝、保留字节受完整成员摘要保护。[只读核验器](../s1_updater_map.py) · [测试](../test_re_updater_map.py)
+Python API 为 `analyze(firmware=None, *, key_file=DEFAULT_KEY_FILE)`。CLI 成功时向标准输出写一个 JSON 对象，核验失败时以状态 1 退出并向标准错误写 JSON。合成测试以 `test_re_updater_map.Synthetic` 独立运行。真实样本及密钥存在时，集成测试还检查实际 CLI、错密钥拒绝、保留字节受完整成员摘要保护。[只读核验器](../research/probes/s1_updater_map.py) · [测试](../research/probes/test_re_updater_map.py)
 
 第一阶段专项测试通过 15/15 项，全仓回归通过 96/96 项。补充应用期反汇编后，专项测试通过 22/22 项，其中合成测试 17 项，真实容器测试 5 项。全仓回归通过 103/103 项，均为 0 跳过。为满足旧测试的相对路径，全仓回归在 worktree 内临时复制相同源码，用符号链接读取现有固件、外部密钥、LUT 和 QEMU。QEMU 测试运行仓库自带的串口示例。临时目录在测试结束时清除。

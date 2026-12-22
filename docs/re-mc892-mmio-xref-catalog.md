@@ -16,7 +16,7 @@
 | dram_sleep | `0x70028000` | 6,144 | 59 | 60 | 58 | 33 | 30 |
 | 合计 | | 28,803,072 | 98,107 | 6,242 | 4,781 | 1,301 | 893 去重 |
 
-范围为 `0x70000000..0x7FFFFFFF`。文件扫描覆盖全部八段。`program+0xB4D948` 的五行 LOAD 描述符与指令中的表地址互证，三个核心 postboot 的 LOAD 头分别校验。loader1 的 `+0x6AC..+0x83F` 按 SRAM `0x70029D00` 报告 VA。loader2 的 `+0x1800` 起主体按 `0x7B100000` 报告 VA。索引也利用已验证的启动 scatter 复制表解析运行地址指回固件中指针初值的情况。 [LOAD 验证器](../s1_updater_map.py) · [冷、热启动装载证据](re-mc892-qemu-boot.md)
+范围为 `0x70000000..0x7FFFFFFF`。文件扫描覆盖全部八段。`program+0xB4D948` 的五行 LOAD 描述符与指令中的表地址互证，三个核心 postboot 的 LOAD 头分别校验。loader1 的 `+0x6AC..+0x83F` 按 SRAM `0x70029D00` 报告 VA。loader2 的 `+0x1800` 起主体按 `0x7B100000` 报告 VA。索引也利用已验证的启动 scatter 复制表解析运行地址指回固件中指针初值的情况。 [LOAD 验证器](../research/probes/s1_updater_map.py) · [冷、热启动装载证据](re-mc892-qemu-boot.md)
 
 ### 证据等级
 

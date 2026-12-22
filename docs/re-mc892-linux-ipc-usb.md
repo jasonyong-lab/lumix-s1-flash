@@ -320,7 +320,7 @@ py=/home/user/github-project/lumix/s1/.venv/bin/python
 "$py" -B -m unittest -v test_re_linux_ipc_usb
 ```
 
-`read_segments(path, key_file, names)` 返回经过表内哈希校验的分段。`SquashFS(data)` 接受原始镜像和单个 gzip 外层，`listing()` 给出路径和类型，`read_file(path)` 读取普通文件，`elf_metadata(data)` 返回 ELF 节头、解释器、直接依赖及具名动态符号。CLI 的 `--image` 也可读取独立镜像。该版本支持本机型用到的 SquashFS 4.0 小端 LZO1X，以及使用 zlib 的 4.0 镜像。单个逻辑文件与 gzip 外层解压上限为 128 MiB。[检查器](../s1_rootfs_inspector.py) · [合成格式与实包测试](../test_re_linux_ipc_usb.py)
+`read_segments(path, key_file, names)` 返回经过表内哈希校验的分段。`SquashFS(data)` 接受原始镜像和单个 gzip 外层，`listing()` 给出路径和类型，`read_file(path)` 读取普通文件，`elf_metadata(data)` 返回 ELF 节头、解释器、直接依赖及具名动态符号。CLI 的 `--image` 也可读取独立镜像。该版本支持本机型用到的 SquashFS 4.0 小端 LZO1X，以及使用 zlib 的 4.0 镜像。单个逻辑文件与 gzip 外层解压上限为 128 MiB。[检查器](../research/probes/s1_rootfs_inspector.py) · [合成格式与实包测试](../research/probes/test_re_linux_ipc_usb.py)
 
 `summary` 中，`kernel.kallsyms` 给出符号目录布局及计数，`driver_inventory` 给出两个分区的实体模块计数和驱动族检查。`recover_kallsyms(blob)` 接受解压后的内核字节，返回布局与完整的 `(VA, 类型, 名称)` 行。`ipc.channel_map` 给出节点和调用者，`ipc.protocol_catalog` 给出 ioctl、共享环、ICSM 池、ICC1 事件、ICC2 分支与 `ptpip` 监听。`tether.wave4` 给出桥接路线和运行状态。`usb.mnt` 给出静态 PID、EP0 与本地 UDC 状态，`usb.still_imaging_mode` 给出模式 3 的 PTP 接口，`tether.capabilities` 和 `tether.extensions` 给出上层能力与扩展操作。
 

@@ -6,7 +6,7 @@
 
 ## 样本与复算
 
-原厂 `S1___V24.zip` 的成员 `S1___V24.bin` SHA-256 为 `1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd`。使用既有 `inspect_container.py` 读取与解密，53/53 个分区通过描述符 SHA-256 校验，其中 46 个在内存中解密。GNU ARM objdump 通过 Linux 匿名内存文件读取指令切片。CLI 通过 stdout 返回统计、摘要、拓扑或生成的几何。 [分析器](../s1_cdnn_inspect.py) · [测试](../test_re_cdnn_inspect.py) · [图结构基线](re-mc892-xm4-cdnn-ipu.md)
+原厂 `S1___V24.zip` 的成员 `S1___V24.bin` SHA-256 为 `1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd`。使用既有 `inspect_container.py` 读取与解密，53/53 个分区通过描述符 SHA-256 校验，其中 46 个在内存中解密。GNU ARM objdump 通过 Linux 匿名内存文件读取指令切片。CLI 通过 stdout 返回统计、摘要、拓扑或生成的几何。 [分析器](../research/probes/s1_cdnn_inspect.py) · [测试](../research/probes/test_re_cdnn_inspect.py) · [图结构基线](re-mc892-xm4-cdnn-ipu.md)
 
 在任务工作树根目录运行。工具优先使用本地 `firmware/S1___V24.zip`，缺失时使用外部原厂 ZIP。可显式指定固件路径与 `--key-file` 路径。
 

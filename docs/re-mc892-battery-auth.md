@@ -4,7 +4,7 @@
 
 `DISASM_VERIFIED` 表示原厂指令、数据表或有界数据流已核对。`OFFLINE_VERIFIED` 表示容器摘要、资源或离线结果已核对。`UNKNOWN` 标记尚未定位的来源、物理语义或条件。`NOT_RUN` 表示本轮未做 QEMU 启动或机身测量。ARM 坐标使用链接 VA，STM32 的 `+offset` 从 `USBCHARGE` 16 B 包装头之后起算，链接基址为 `0x08000C00`。数值默认为十六进制，长度、任务号及注明的模式值按十进制。
 
-运行 `python -B research/probes/s1_battery_re.py --json` 得到 `mc892.power_battery.v1`。分析器对 V2.40 的八个分区核验表内 SHA-256，复用容器解码器、Capstone 和原有任务初始化解析。可传入 ZIP/UPD 路径和 `--key-file`。JSON 只输出规格、摘要和定点指令，解密在内存中完成。测试包含合成编解码、实包及 CLI 对照。[分析器](../s1_battery_re.py) · [测试](../test_re_battery_auth.py)
+运行 `python -B research/probes/s1_battery_re.py --json` 得到 `mc892.power_battery.v1`。分析器对 V2.40 的八个分区核验表内 SHA-256，复用容器解码器、Capstone 和原有任务初始化解析。可传入 ZIP/UPD 路径和 `--key-file`。JSON 只输出规格、摘要和定点指令，解密在内存中完成。测试包含合成编解码、实包及 CLI 对照。[分析器](../research/probes/s1_battery_re.py) · [测试](../research/probes/test_re_battery_auth.py)
 
 ## 对话框与模式 1017
 

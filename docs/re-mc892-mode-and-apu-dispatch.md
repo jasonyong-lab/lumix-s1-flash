@@ -332,4 +332,4 @@ py=/home/user/github-project/lumix/s1/.venv/bin/python
 "$py" -B -m unittest -v test_re_mode_apu
 ```
 
-指定输入时可传 `--firmware` 和 `--key-file` 本地路径。默认从工作树的 `firmware/S1___V24.zip` 或主仓对应 ZIP 读取。[离线脚本](../s1_mode_apu_re.py) · [回归测试](../test_re_mode_apu.py)
+指定输入时可传 `--firmware` 和 `--key-file` 本地路径。默认从工作树的 `firmware/S1___V24.zip` 或主仓对应 ZIP 读取。[离线脚本](../research/probes/s1_mode_apu_re.py) · [回归测试](../research/probes/test_re_mode_apu.py)

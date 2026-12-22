@@ -49,7 +49,7 @@ P7-C1 的 `live_hud_overlay.c` 优先对 `04795DB8` 做 QEMU 回调验证。应�
 
 - SD 已核对 `/PRIVATE/PANA_GRP/PAVC/LUMIX` 的缓存路径、原厂授权导入导出路径和 VLT 掩码。PTP 已重走 `9102/9103/9104/9801/9802/9803/9805` 的指令分派，`9804` 是未公布的默认拒绝操作。Linux 第一根分区的 `psm/ptpip/usbd` 链接到第二根分区的 ARM ELF，由 `netstart` 只读挂载。三类入口的插件装载证据均为 `HARDWARE_ENTRY_UNKNOWN`。 [卡授权](re-mc892-trust-sfu2.md) · [Linux 与 PTP](re-mc892-linux-ipc-usb.md)
 - 原厂 QEMU 冷启动的 DMP 帧是 `QEMU_VERIFIED`。本轮只读分析未安装客体插件，达到 `QEMU_RAM_PLUGIN_READY` 的契约清单为空。升级器验签、闪存、授权、地区、热保护、电源保护、校准与 NVM 全部保留。
-- 分析器通过 `inspect_container.py` 校验 UPD 和分段摘要，经管道在内存解密，并用 Capstone 5 复核指令。既有表解码器用匿名 RAM 文件描述符读取必要片段。输出为结构化证据与摘要。依赖包括项目 Python 环境、Node.js、ARM binutils 和系统 Capstone 5。 [分析器](../s1_plugin_hooks_re.py) · [实包测试](../test_re_plugin_hooks.py)
+- 分析器通过 `inspect_container.py` 校验 UPD 和分段摘要，经管道在内存解密，并用 Capstone 5 复核指令。既有表解码器用匿名 RAM 文件描述符读取必要片段。输出为结构化证据与摘要。依赖包括项目 Python 环境、Node.js、ARM binutils 和系统 Capstone 5。 [分析器](../research/probes/s1_plugin_hooks_re.py) · [实包测试](../research/probes/test_re_plugin_hooks.py)
 
 ```sh
 py=/home/user/github-project/lumix/s1/.venv/bin/python

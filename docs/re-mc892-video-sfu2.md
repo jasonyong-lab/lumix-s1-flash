@@ -27,7 +27,7 @@
 
 视频模块的 27 项回归测试覆盖 81 处指令锚点、原厂 QID、编码行、完整数值矩阵和显示标签。时限测试另覆盖较小预算、阈值两侧和外层门控。密钥扫描覆盖该命令行工具的标准输出、错误输出和三个交付文件。
 
-以下偏移均相对解密后的相应分段。指令字节按文件中的小端顺序列出。`program` 的静态链接基址为 `0x130000`，首条 ARM 指令从 `+0x78` 取跳转目标。`postboot3` 使用静态基址 `0x13F0000` 解码，跨段 BL 目标可落到 `program` 的尺寸和帧率读取函数。JSON 的 `anchors` 保存 binutils 反汇编结果。[解析器](../s1_video_tables.py) · [测试](../test_re_video_tables.py)
+以下偏移均相对解密后的相应分段。指令字节按文件中的小端顺序列出。`program` 的静态链接基址为 `0x130000`，首条 ARM 指令从 `+0x78` 取跳转目标。`postboot3` 使用静态基址 `0x13F0000` 解码，跨段 BL 目标可落到 `program` 的尺寸和帧率读取函数。JSON 的 `anchors` 保存 binutils 反汇编结果。[解析器](../research/probes/s1_video_tables.py) · [测试](../research/probes/test_re_video_tables.py)
 
 ## 从一个 QID 读到真实编码参数
 
