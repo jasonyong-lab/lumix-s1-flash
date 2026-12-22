@@ -20,6 +20,7 @@
 - `tools/usb_transport/tests/test_flash_timeline.py`
 - `tools/usb_transport/tests/test_flash_trace.py`
 - `tools/usb_transport/tests/test_flash_examples.py`
+- `tools/usb_transport/tests/test_flash_policy_properties.py`
 - `examples/flash/abcd.json`
 - `examples/flash/replay.c`
 - `sdk/runtime/mnt_lut_v2/flash_trace.c`
@@ -49,6 +50,7 @@ python -B ..\00-交接\alpha2_probe.py --strict
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
 - ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
 - SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
+- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`，18 项属性测试通过；CI 门禁清单已加入该文件。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
 - 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
 
