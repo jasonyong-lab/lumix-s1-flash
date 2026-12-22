@@ -1,0 +1,362 @@
+[
+  {
+    "synthetic": true,
+    "run_id": "demo-A",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "A",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "none",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "absent",
+      "send_mode": "off",
+      "groups": [],
+      "power": null,
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 40
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 220
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 400
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "synthetic": true,
+    "run_id": "demo-B",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "B",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "single-m",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "single",
+      "send_mode": "one-shoot",
+      "groups": [
+        "A"
+      ],
+      "power": "1/64",
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 50
+        },
+        "sync": {
+          "t": 51
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 54
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 250
+        },
+        "sync": {
+          "t": 251
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 254
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 450
+        },
+        "sync": {
+          "t": 451
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 454
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "synthetic": true,
+    "run_id": "demo-C",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "C",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "multi-m",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "multi",
+      "send_mode": "one-shoot",
+      "groups": [
+        "A"
+      ],
+      "power": "1/64",
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 70
+        },
+        "sync": {
+          "t": 71
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 76
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 330
+        },
+        "sync": {
+          "t": 331
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 336
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 590
+        },
+        "sync": {
+          "t": 591
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 596
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "synthetic": true,
+    "run_id": "demo-D",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "D",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "all-m",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "multi",
+      "send_mode": "all-shoot",
+      "groups": [
+        "A"
+      ],
+      "power": "1/64",
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 74
+        },
+        "sync": {
+          "t": 75
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 83
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 334
+        },
+        "sync": {
+          "t": 335
+        },
+        "lights": {
+          "main": {
+            "state": "lit",
+            "t": 343
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 594
+        },
+        "sync": {
+          "t": 595
+        },
+        "lights": {
+          "main": {
+            "state": "missed"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ]
+  }
+]

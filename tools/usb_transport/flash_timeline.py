@@ -1,0 +1,579 @@
+"""Independent offline flash-timeline analyzer (no camera control path).
+
+Input is a list of JSON run records. Times live on named device clocks; two
+clocks are only subtracted when a declared sync anchor connects them. Missing
+values stay None (never 0), and unmeasured / disabled / missed are distinct.
+Every record declares synthetic true/false; synthetic and real data may never
+be combined in one paired report.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+LIGHTS = ("main", "rim", "background")
+META_KEYS = ("profile", "camera_build", "single_contact_state", "send_mode",
+             "groups", "power", "focal_mm", "af_mode", "shutter", "lut")
+FLASH_METRICS = ("full_to_sync", "full_to_main", "sync_to_main", "sync_to_rim", "sync_to_background")
+
+
+def _number(value, what):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{what} must be a finite number")
+    return value
+
+
+def _name(value, label):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{label} must be a non-empty string")
+    return value
+
+
+def _clock_of(sig, default_clock):
+    return _name(sig.get("clock", default_clock), "clock")
+
+
+def _parse_anchors(raw):
+    edges = {}
+    for a in raw or []:
+        for key in ("from", "to", "from_t", "to_t"):
+            if key not in a:
+                raise ValueError(f"clock anchor missing {key}")
+        fa, tb = _number(a["from_t"], "anchor.from_t"), _number(a["to_t"], "anchor.to_t")
+        src, dst = _name(a["from"], "anchor.from"), _name(a["to"], "anchor.to")
+        expected = _convert(fa, src, dst, edges)
+        if expected is not None and not math.isclose(expected - fa, tb - fa, abs_tol=1e-9):
+            raise ValueError("inconsistent clock anchors")
+        edges.setdefault(a["from"], []).append((a["to"], tb - fa))
+        edges.setdefault(a["to"], []).append((a["from"], fa - tb))
+    return edges
+
+
+def _convert(t, src, dst, edges):
+    if src == dst:
+        return t
+    if src not in edges:
+        return None
+    seen, queue = {src}, [(src, t)]
+    while queue:
+        clock, value = queue.pop(0)
+        for nxt, offset in edges.get(clock, ()):
+            if nxt == dst:
+                return value + offset
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append((nxt, value + offset))
+    return None
+
+
+def _diff(later, earlier, edges, modulus, issues):
+    """Return later - earlier in a common clock, or None with a recorded reason."""
+    (lt, lc), (et, ec) = later, earlier
+    conv = _convert(lt, lc, ec, edges)
+    if conv is None:
+        issues.append("different_device_clocks_without_anchor")
+        return None
+    d = conv - et
+    if modulus is not None:
+        d %= modulus
+        if d >= modulus / 2:
+            issues.append("clock_delta_ambiguous_or_non_monotonic")
+            return None
+    elif d < 0:
+        issues.append("negative_clock_delta")
+        return None
+    return d
+
+
+def _time_signal(sig, default_clock, label, issues):
+    if sig is None:
+        return None
+    if not isinstance(sig, dict):
+        raise ValueError(f"{label} must be an object or null")
+    state = sig.get("state")
+    if state in ("missing", "unmeasured"):
+        return None
+    if state in ("disabled", "missed"):
+        issues.append(f"time_signal_state_invalid:{label}:{state}")
+        return None
+    if "t" not in sig:
+        raise ValueError(f"{label} has no timestamp")
+    return (_number(sig["t"], f"{label}.t"), _clock_of(sig, default_clock))
+
+
+def _light(entry, default_clock, label, issues):
+    """Classify one light into disabled / missed / unmeasured / lit(t, clock)."""
+    if entry is None:
+        return {"state": "unmeasured"}
+    if isinstance(entry, (int, float)) and not isinstance(entry, bool):
+        return {"state": "lit", "t": _number(entry, label), "clock": default_clock}
+    if not isinstance(entry, dict):
+        raise ValueError(f"{label} must be an object or null")
+    if "pulses" in entry:
+        pulses = entry["pulses"]
+        if not isinstance(pulses, list):
+            raise ValueError(f"{label}.pulses must be a list")
+        kinds = []
+        for i, p in enumerate(pulses):
+            if not isinstance(p, dict) or "t" not in p:
+                raise ValueError(f"{label}.pulses[{i}] needs t")
+            _number(p["t"], f"{label}.pulses[{i}].t")
+            kinds.append((p.get("kind", "main"), p))
+        mains = [p for k, p in kinds if k == "main"]
+        pres = [p for k, p in kinds if k == "preflash"]
+        if pres and any(p["t"] < m["t"] for m in mains for p in pres):
+            issues.append("preflash_before_main_ignored")
+        if not mains:
+            issues.append(f"preflash_only_without_main:{label}")
+            return {"state": "unmeasured"}
+        if len(mains) > 1:
+            issues.append(f"multiple_main_pulses_ambiguous:{label}")
+            return {"state": "unmeasured"}
+        m = mains[0]
+        t, clk = _number(m["t"], f"{label}.main.t"), _clock_of(m, default_clock)
+        return {"state": "lit", "t": t, "clock": clk}
+    state = entry.get("state")
+    if state in ("disabled", "missed", "unmeasured"):
+        return {"state": state}
+    if state in (None, "lit"):
+        if "t" not in entry:
+            if state == "lit":
+                raise ValueError(f"{label} state=lit needs t")
+            return {"state": "unmeasured"}
+        return {"state": "lit", "t": _number(entry["t"], f"{label}.t"),
+                "clock": _clock_of(entry, default_clock)}
+    raise ValueError(f"{label} has unknown state {state!r}")
+
+
+def _stats(values):
+    if not values:
+        return {"n": 0, "median": None, "p95": None, "min": None, "max": None, "range": None}
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    median = ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+    return {"n": len(ordered), "median": median,
+            "p95": ordered[math.ceil(len(ordered) * 0.95) - 1],
+            "min": ordered[0], "max": ordered[-1], "range": ordered[-1] - ordered[0]}
+
+
+def analyze_run(run):
+    """Analyze one burst. All deltas use the run's time unit; FPS is Hz."""
+    if not isinstance(run, dict):
+        raise ValueError("run must be an object")
+    if not isinstance(run.get("synthetic"), bool):
+        raise ValueError("run must declare synthetic true or false")
+    run_id = run.get("run_id")
+    if not isinstance(run_id, str) or not run_id:
+        raise ValueError("run_id is required")
+    unit = run.get("time_unit", "ms")
+    if unit not in ("ms", "s"):
+        raise ValueError("time_unit must be ms or s")
+    clock = _name(run.get("clock", "external"), "clock")
+    for key in ("pair_id", "arm", "condition_id"):
+        if run.get(key) is not None:
+            _name(run[key], key)
+    if run.get("pair_id") is not None and (
+            not run.get("condition_id") or run.get("arm") not in ARM_MODES):
+        raise ValueError("pair_id requires condition_id and arm A/B/C/D")
+    modulus = run.get("clock_modulus")
+    if modulus is not None:
+        if isinstance(modulus, bool) or not isinstance(modulus, int) or modulus < 2:
+            raise ValueError("clock_modulus must be an integer >= 2")
+    anchors = _parse_anchors(run.get("clock_anchors"))
+    meta = run.get("meta")
+    if not isinstance(meta, dict):
+        raise ValueError("meta object is required")
+    issues, caveats = [], []
+    for key in META_KEYS:
+        if key not in meta:
+            raise ValueError(f"meta missing required key: {key}")
+        if meta[key] is None:
+            caveats.append(f"meta_unknown:{key}")
+    frames = run.get("frames")
+    if not isinstance(frames, list) or not frames:
+        raise ValueError("frames must be a non-empty list")
+    ids = []
+    for f in frames:
+        if not isinstance(f, dict) or "frame_id" not in f:
+            raise ValueError("each frame needs frame_id")
+        fid = f["frame_id"]
+        if isinstance(fid, bool) or not isinstance(fid, int) or fid < 1:
+            raise ValueError("frame_id must be a positive integer")
+        ids.append(fid)
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate frame_id")
+    ordered = sorted(frames, key=lambda f: f["frame_id"])
+    light_names = list(LIGHTS)
+    for f in ordered:
+        lights = f.get("lights")
+        if not isinstance(lights, dict):
+            raise ValueError("each frame needs a lights object")
+        for name in lights:
+            if name not in light_names:
+                light_names.append(name)
+
+    parsed = []
+    for f in ordered:
+        fid = f["frame_id"]
+        fp = _time_signal(f.get("full_press"), clock, f"frame{fid}.full_press", issues)
+        ex = _time_signal(f.get("exposure"), clock, f"frame{fid}.exposure", issues)
+        sy = _time_signal(f.get("sync"), clock, f"frame{fid}.sync", issues)
+        if fp is None and fid == 1:
+            issues.append(f"missing_full_press:frame{fid}")
+        if ex is None:
+            issues.append(f"missing_exposure:frame{fid}")
+        lights = {}
+        for name in light_names:
+            label = f"frame{fid}.{name}"
+            lights[name] = _light(f["lights"].get(name), clock, label, issues)
+        parsed.append({"frame_id": fid, "full_press": fp, "exposure": ex, "sync": sy, "lights": lights})
+
+    frame_reports = []
+    for i, p in enumerate(parsed):
+        fid = p["frame_id"]
+        lights_out = {}
+        sync_to_light = {}
+        for name in light_names:
+            st = p["lights"][name]
+            if st["state"] == "lit":
+                lights_out[name] = {"state": "lit", "t": st["t"], "clock": st["clock"]}
+                if p["sync"] is None:
+                    sync_to_light[name] = None
+                    if st["state"] == "lit":
+                        issues.append(f"missing_sync:frame{fid}")
+                else:
+                    sync_to_light[name] = _diff((st["t"], st["clock"]), p["sync"],
+                                                anchors, modulus, issues)
+            else:
+                lights_out[name] = {"state": st["state"]}
+                sync_to_light[name] = None
+        fte = (_diff(p["exposure"], p["full_press"], anchors, modulus, issues)
+               if p["exposure"] is not None and p["full_press"] is not None else None)
+        main_lit = p["lights"].get("main", {"state": "unmeasured"})
+        ftm = None
+        if main_lit["state"] == "lit" and p["full_press"] is not None:
+            ftm = _diff((main_lit["t"], main_lit["clock"]), p["full_press"],
+                        anchors, modulus, issues)
+        gap = None
+        if i:
+            prev = parsed[i - 1]
+            if fid - prev["frame_id"] != 1:
+                issues.append(f"missing_frame_between:{prev['frame_id']}-{fid}")
+            elif prev["exposure"] is not None and p["exposure"] is not None:
+                gap = _diff(p["exposure"], prev["exposure"], anchors, modulus, issues)
+                if gap == 0:
+                    issues.append("zero_exposure_gap")
+                    gap = None
+        frame_reports.append({
+            "frame_id": fid,
+            "full_press": None if p["full_press"] is None else {"t": p["full_press"][0], "clock": p["full_press"][1]},
+            "exposure": None if p["exposure"] is None else {"t": p["exposure"][0], "clock": p["exposure"][1]},
+            "sync": None if p["sync"] is None else {"t": p["sync"][0], "clock": p["sync"][1]},
+            "lights": lights_out,
+            "full_to_exposure": fte,
+            "full_to_sync": (_diff(p["sync"], p["full_press"], anchors, modulus, issues)
+                             if p["sync"] is not None and p["full_press"] is not None else None),
+            "full_to_main": ftm,
+            "sync_to_light": sync_to_light,
+            "exposure_gap_before": gap,
+        })
+
+    gaps = [fr["exposure_gap_before"] for fr in frame_reports[1:]
+            if fr["exposure_gap_before"] is not None]
+
+    # FPS is defined only for three real exposures with contiguous frame ids.
+    exposure_span_s = None
+    actual_fps = None
+    ids_sorted = [p["frame_id"] for p in parsed]
+    contiguous = ids_sorted[0] == 1 and all(b - a == 1 for a, b in zip(ids_sorted, ids_sorted[1:]))
+    if len(parsed) != 3:
+        caveats.append("not_three_frame_burst_fps_not_defined")
+    elif not contiguous:
+        caveats.append("non_contiguous_frame_ids_fps_not_defined")
+    elif any(p["exposure"] is None for p in parsed):
+        caveats.append("missing_exposure_fps_not_defined")
+    else:
+        span = _diff(parsed[-1]["exposure"], parsed[0]["exposure"], anchors, modulus, issues)
+        if len(gaps) != 2 or span is None or not math.isclose(sum(gaps), span, abs_tol=1e-9):
+            issues.append("invalid_exposure_sequence")
+        else:
+            exposure_span_s = span / 1000.0 if unit == "ms" else span
+            if exposure_span_s > 0:
+                actual_fps = 2.0 / exposure_span_s
+            else:
+                issues.append("zero_exposure_span")
+
+    light_stats = {}
+    for name in light_names:
+        counts = {"lit": 0, "missed": 0, "disabled": 0, "unmeasured": 0}
+        for fr in frame_reports:
+            counts[fr["lights"][name]["state"]] += 1
+        denom = counts["lit"] + counts["missed"]
+        light_stats[name] = {**counts, "miss_rate": (counts["missed"] / denom) if denom else None}
+
+    # Three-frame completeness: True / False / None (unknown or not a 3-burst).
+    complete, reasons = None, []
+    if len(parsed) == 3 and contiguous:
+        if any(p["exposure"] is None for p in parsed):
+            complete = None
+            reasons.append("missing_exposure")
+        elif actual_fps is None:
+            reasons.append("invalid_exposure_sequence")
+        elif all(st["disabled"] == 3 for st in light_stats.values()):
+            reasons.append("no_enabled_lights")
+        else:
+            complete = True
+            for name in light_names:
+                states = [p["lights"][name]["state"] for p in parsed]
+                if all(s == "disabled" for s in states):
+                    continue
+                if "missed" in states:
+                    complete = False
+                    reasons.append(f"{name}_missed")
+                elif not all(s == "lit" for s in states):
+                    if complete is not False:
+                        complete = None
+                    reasons.append(f"{name}_unmeasured_or_disabled")
+            if complete is True:
+                reasons.append("all_enabled_lights_lit_three_frames")
+
+    jpeg = None
+    if "jpeg_callbacks" in run and run["jpeg_callbacks"] is not None:
+        cbs = run["jpeg_callbacks"]
+        if not isinstance(cbs, list):
+            raise ValueError("jpeg_callbacks must be a list")
+        by_status = {}
+        for i, cb in enumerate(cbs):
+            if not isinstance(cb, dict) or "t" not in cb:
+                raise ValueError(f"jpeg_callbacks[{i}] needs t")
+            _number(cb["t"], f"jpeg_callbacks[{i}].t")
+            st = cb.get("status", "unknown")
+            by_status[st] = by_status.get(st, 0) + 1
+        dup = by_status.get("duplicate", 0)
+        unique = len(cbs) - dup - by_status.get("prepass", 0)
+        if dup:
+            caveats.append("duplicate_jpeg_callback_not_a_frame")
+        jpeg = {"total": len(cbs), "by_status": by_status,
+                "duplicates": dup, "unique_non_prepass": unique}
+
+    if run.get("arm") == "A" and any(
+            st["state"] == "lit" for fr in frame_reports for st in fr["lights"].values()):
+        caveats.append("arm_A_should_have_no_flash")
+
+    return {
+        "synthetic": run["synthetic"],
+        "run_id": run_id,
+        "arm": run.get("arm"),
+        "pair_id": run.get("pair_id"),
+        "condition_id": run.get("condition_id"),
+        "unit": unit,
+        "meta": meta,
+        "issues": sorted(set(issues)),
+        "caveats": sorted(set(caveats)),
+        "frames": frame_reports,
+        "first_full_to_exposure": frame_reports[0]["full_to_exposure"] if ids_sorted[0] == 1 else None,
+        "first_full_to_main": frame_reports[0]["full_to_main"] if ids_sorted[0] == 1 else None,
+        "exposure_gaps": gaps,
+        "exposure_span_s": exposure_span_s,
+        "actual_fps": actual_fps,
+        "fps_formula": "2/(last_exposure-first_exposure)",
+        "lights": light_stats,
+        "three_frame_complete": complete,
+        "three_frame_complete_reasons": sorted(set(reasons)),
+        "jpeg_callbacks": jpeg,
+    }
+
+
+def _collect(rep, metric):
+    if metric == "exposure_gap":
+        if len(rep["frames"]) == 3 and rep["actual_fps"] is None:
+            return [None, None]
+        return [f["exposure_gap_before"] for f in rep["frames"][1:]]
+    if metric == "full_to_exposure":
+        return [rep["first_full_to_exposure"]]
+    if metric == "full_to_sync":
+        first = rep["frames"][0]
+        return [first["full_to_sync"] if first["frame_id"] == 1 else None]
+    if metric == "full_to_main":
+        return [rep["first_full_to_main"]]
+    light = metric.split("_", 2)[2]
+    return [fr["sync_to_light"].get(light) for fr in rep["frames"]]
+
+
+def _paired_metric(reports, metric):
+    values, missing, failed_runs = [], 0, []
+    for rep in reports:
+        row = _collect(rep, metric)
+        bad = [v for v in row if v is None]
+        missing += len(bad)
+        if bad:
+            failed_runs.append(rep["run_id"])
+        scale = 1000 if rep["unit"] == "s" else 1
+        values.extend(v * scale for v in row if v is not None)
+    return {"runs": len(reports), **_stats(values), "missing": missing,
+            "failed_runs": sorted(failed_runs)}
+
+
+ARM_MODES = {
+    "A": ("none", "absent", "off"),
+    "B": ("single-m", "single", "one-shoot"),
+    "C": ("multi-m", "multi", "one-shoot"),
+    "D": ("all-m", "multi", "all-shoot"),
+}
+
+
+def _mismatch(a, b):
+    for rep in (a, b):
+        m = rep["meta"]
+        if (m["profile"], m["single_contact_state"], m["send_mode"]) != ARM_MODES[rep["arm"]]:
+            return "unconfirmed_mode:" + rep["arm"]
+        if rep["arm"] == "A" and any(s["lit"] or s["missed"] for s in rep["lights"].values()):
+            return "unexpected_flash_baseline"
+    if len(a["frames"]) != len(b["frames"]):
+        return "different_burst_lengths"
+    controls = ["camera_build", "focal_mm", "af_mode", "shutter", "lut"]
+    if a["arm"] != "A":
+        controls.extend(["groups", "power"])
+    for k in controls:
+        v = a["meta"][k]
+        if v in (None, "", "unknown", [], {}) or v != b["meta"][k]:
+            return "check_control:" + k
+    return None
+
+
+def _burst_value(rep, metric):
+    # Equal weight per burst. Do not silently compare different subsets of lights.
+    if metric == "exposure_gap" and rep["actual_fps"] is None:
+        return None
+    values = _collect(rep, metric)
+    if not values or None in values:
+        return None
+    return _stats(values)["median"] * (1000 if rep["unit"] == "s" else 1)
+
+
+def _contrasts(arms):
+    pairs = {}
+    for arm, reports in arms.items():
+        for r in reports:
+            if r["pair_id"] is None:
+                continue
+            block = pairs.setdefault(r["pair_id"], {})
+            if arm in block:
+                raise ValueError("duplicate arm in pair_id: " + r["pair_id"])
+            block[arm] = r
+    result = {}
+    for left, right in ("AB", "BC", "CD"):
+        metrics = ["full_to_exposure", "exposure_gap"]
+        if left != "A":
+            metrics.extend(FLASH_METRICS)
+        rows, excluded = [], {}
+        for pid, block in sorted(pairs.items()):
+            if left not in block or right not in block:
+                if left in block or right in block:
+                    excluded[pid] = "missing_arm"
+                continue
+            a, b = block[left], block[right]
+            why = _mismatch(a, b)
+            if why:
+                excluded[pid] = why
+                continue
+            row = {"pair_id": pid, "runs": [a["run_id"], b["run_id"]]}
+            for metric in metrics:
+                x, y = _burst_value(a, metric), _burst_value(b, metric)
+                row[metric] = None if x is None or y is None else y - x
+            rows.append(row)
+        result[right + "-" + left] = {
+            "pairs": rows, "excluded": excluded,
+            "delta_ms": {k: {**_stats([r[k] for r in rows if r[k] is not None]),
+                             "missing": [r["pair_id"] for r in rows if r[k] is None]}
+                         for k in metrics}}
+    return result
+
+
+def paired_summary(runs):
+    """Group by condition_id and arm; A is compared with B on exposure only."""
+    if not runs:
+        return {"time_unit": "ms", "synthetic": None, "groups": []}
+    flags = {r.get("synthetic") for r in runs if isinstance(r, dict)}
+    if not flags <= {True, False}:
+        raise ValueError("each run must declare synthetic true or false")
+    if len({r.get("synthetic") for r in runs}) != 1:
+        raise ValueError("refusing to combine synthetic and real runs")
+    reports = [analyze_run(r) for r in runs]
+    if len({r["run_id"] for r in reports}) != len(reports):
+        raise ValueError("duplicate run_id")
+    groups = {}
+    for rep in reports:
+        gid = rep.get("condition_id") or "default"
+        arm = rep.get("arm") or "unspecified"
+        groups.setdefault(gid, {}).setdefault(arm, []).append(rep)
+    out_groups = []
+    light_names = list(LIGHTS)
+    for gid in sorted(groups):
+        arms_out = {}
+        for arm in sorted(groups[gid]):
+            reps = groups[gid][arm]
+            metrics = {}
+            for metric in ("full_to_exposure", "exposure_gap"):
+                metrics[metric] = _paired_metric(reps, metric)
+            for metric in FLASH_METRICS:
+                if arm == "A":
+                    metrics[metric] = {"excluded": "arm_A_has_no_flash", "n": 0}
+                else:
+                    metrics[metric] = _paired_metric(reps, metric)
+            counts = {n: {"lit": 0, "missed": 0, "disabled": 0, "unmeasured": 0}
+                      for n in light_names}
+            for rep in reps:
+                for n, st in rep["lights"].items():
+                    if n not in counts:
+                        counts[n] = {"lit": 0, "missed": 0, "disabled": 0, "unmeasured": 0}
+                        light_names.append(n)
+                    for k in ("lit", "missed", "disabled", "unmeasured"):
+                        counts[n][k] += st[k]
+            for n, c in counts.items():
+                denom = c["lit"] + c["missed"]
+                c["miss_rate"] = (c["missed"] / denom) if denom else None
+            complete = [rep["three_frame_complete"] for rep in reps]
+            arms_out[arm] = {
+                "metrics": metrics,
+                "lights": counts,
+                "runs": len(reps),
+                "three_frame_complete": {
+                    "true": complete.count(True), "false": complete.count(False),
+                    "unknown": complete.count(None),
+                    "rate_all_runs": (complete.count(True) / len(reps)) if reps else None,
+                },
+                "run_ids": sorted(rep["run_id"] for rep in reps),
+            }
+        base = arms_out.get("A", {}).get("metrics")
+        baseline = None
+        if base is not None:
+            baseline = {"arm": "A", "full_to_exposure": base["full_to_exposure"],
+                        "exposure_gap": base["exposure_gap"],
+                        "variation_rule": "max-min of valid baseline samples"}
+        out_groups.append({"condition_id": gid, "arms": arms_out,
+                           "baseline_variation": baseline,
+                           "contrasts": _contrasts(groups[gid]),
+                           "unpaired_runs": sorted(r["run_id"] for a in groups[gid].values()
+                                                   for r in a if r["pair_id"] is None)})
+    return {"time_unit": "ms", "synthetic": reports[0]["synthetic"], "groups": out_groups}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("files", type=Path, nargs="+")
+    p.add_argument("--paired", action="store_true", help="paired A/B/C/D summary")
+    args = p.parse_args(argv)
+    runs = []
+    for f in args.files:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        runs.extend(data if isinstance(data, list) else [data])
+    result = paired_summary(runs) if args.paired else [analyze_run(r) for r in runs]
+    print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

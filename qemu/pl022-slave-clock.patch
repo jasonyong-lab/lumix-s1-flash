@@ -1,0 +1,207 @@
+--- a/hw/ssi/pl022.c
++++ b/hw/ssi/pl022.c
+@@ -48,6 +48,11 @@
+ static const unsigned char pl022_id[8] =
+   { 0x22, 0x10, 0x04, 0x00, 0x0d, 0xf0, 0x05, 0xb1 };
+
++static unsigned pl022_rx_depth(const PL022State *s)
++{
++    return s->rx_fifo_extended ? 16 : 8;
++}
++
+ static void pl022_update(PL022State *s)
+ {
+     s->sr = 0;
+@@ -57,11 +62,11 @@
+         s->sr |= PL022_SR_TNF;
+     if (s->rx_fifo_len != 0)
+         s->sr |= PL022_SR_RNE;
+-    if (s->rx_fifo_len == 8)
++    if (s->rx_fifo_len == pl022_rx_depth(s))
+         s->sr |= PL022_SR_RFF;
+     if (s->tx_fifo_len)
+         s->sr |= PL022_SR_BSY;
+-    s->is = 0;
++    s->is &= PL022_INT_ROR | PL022_INT_RT;
+     if (s->rx_fifo_len >= 4)
+         s->is |= PL022_INT_RX;
+     if (s->tx_fifo_len <= 4)
+@@ -70,15 +75,40 @@
+     qemu_set_irq(s->irq, (s->is & s->im) != 0);
+ }
+
++bool pl022_clock_slave(PL022State *s, uint16_t mosi, uint16_t *miso)
++{
++    uint16_t outgoing = 0;
++
++    if ((s->cr1 & (PL022_CR1_SSE | PL022_CR1_MS)) !=
++        (PL022_CR1_SSE | PL022_CR1_MS)) {
++        return false;
++    }
++    if (s->tx_fifo_len) {
++        outgoing = s->tx_fifo[(s->tx_fifo_head - s->tx_fifo_len) & 7];
++        s->tx_fifo_len--;
++    }
++    if (s->rx_fifo_len == pl022_rx_depth(s)) {
++        s->is |= PL022_INT_ROR;
++    } else {
++        uint16_t incoming = s->cr1 & PL022_CR1_LBM ? outgoing : mosi;
++        s->rx_fifo[s->rx_fifo_head] = incoming & s->bitmask;
++        s->rx_fifo_head = (s->rx_fifo_head + 1) & (pl022_rx_depth(s) - 1);
++        s->rx_fifo_len++;
++    }
++    *miso = s->cr1 & PL022_CR1_SDO ? 0 : outgoing;
++    pl022_update(s);
++    return true;
++}
++
+ static void pl022_xfer(PL022State *s)
+ {
+     int i;
+     int o;
+     int val;
+
+-    if ((s->cr1 & PL022_CR1_SSE) == 0) {
++    if (!(s->cr1 & PL022_CR1_SSE) || (s->cr1 & PL022_CR1_MS)) {
++        /* Only the external master shifts words in peripheral mode. */
+         pl022_update(s);
+-        DPRINTF("Disabled\n");
+         return;
+     }
+
+@@ -97,7 +127,7 @@
+        cause the RX FIFO to overflow.  In practice much transmit-only code
+        falls into (a) because it flushes the RX FIFO to determine when
+        the transfer has completed.  */
+-    while (s->tx_fifo_len && s->rx_fifo_len < 8) {
++    while (s->tx_fifo_len && s->rx_fifo_len < pl022_rx_depth(s)) {
+         DPRINTF("xfer\n");
+         val = s->tx_fifo[i];
+         if (s->cr1 & PL022_CR1_LBM) {
+@@ -107,7 +137,7 @@
+         }
+         s->rx_fifo[o] = val & s->bitmask;
+         i = (i + 1) & 7;
+-        o = (o + 1) & 7;
++        o = (o + 1) & (pl022_rx_depth(s) - 1);
+         s->tx_fifo_len--;
+         s->rx_fifo_len++;
+     }
+@@ -131,7 +161,8 @@
+       return s->cr1;
+     case 0x08: /* DR */
+         if (s->rx_fifo_len) {
+-            val = s->rx_fifo[(s->rx_fifo_head - s->rx_fifo_len) & 7];
++            val = s->rx_fifo[(s->rx_fifo_head - s->rx_fifo_len) &
++                             (pl022_rx_depth(s) - 1)];
+             DPRINTF("RX %02x\n", val);
+             s->rx_fifo_len--;
+             pl022_xfer(s);
+@@ -172,10 +203,6 @@
+         break;
+     case 0x04: /* CR1 */
+         s->cr1 = value;
+-        if ((s->cr1 & (PL022_CR1_MS | PL022_CR1_SSE))
+-                   == (PL022_CR1_MS | PL022_CR1_SSE)) {
+-            BADF("SPI peripheral mode not implemented\n");
+-        }
+         pl022_xfer(s);
+         break;
+     case 0x08: /* DR */
+@@ -202,6 +229,7 @@
+          */
+         value &= PL022_INT_ROR | PL022_INT_RT;
+         s->is &= ~value;
++        pl022_update(s);
+         break;
+     case 0x24: /* DMACR */
+         if (value) {
+@@ -218,11 +246,15 @@
+ {
+     PL022State *s = PL022(dev);
+
+-    s->rx_fifo_len = 0;
+-    s->tx_fifo_len = 0;
++    s->cr0 = 0;
++    s->cr1 = 0;
++    s->bitmask = 0;
++    s->cpsr = 0;
++    s->rx_fifo_head = s->rx_fifo_len = 0;
++    s->tx_fifo_head = s->tx_fifo_len = 0;
+     s->im = 0;
+-    s->is = PL022_INT_TX;
+-    s->sr = PL022_SR_TFE | PL022_SR_TNF;
++    s->is = 0;
++    pl022_update(s);
+ }
+
+ static const MemoryRegionOps pl022_ops = {
+@@ -238,12 +270,29 @@
+     if (s->tx_fifo_head < 0 ||
+         s->tx_fifo_head >= ARRAY_SIZE(s->tx_fifo) ||
+         s->rx_fifo_head < 0 ||
+-        s->rx_fifo_head >= ARRAY_SIZE(s->rx_fifo)) {
++        s->rx_fifo_head >= pl022_rx_depth(s) ||
++        s->rx_fifo_len < 0 || s->rx_fifo_len > pl022_rx_depth(s)) {
+         return -1;
+     }
+     return 0;
+ }
+
++static bool pl022_rx_extended_needed(void *opaque)
++{
++    return PL022(opaque)->rx_fifo_extended;
++}
++
++static const VMStateDescription vmstate_pl022_rx_extended = {
++    .name = "pl022_ssp/rx-extended",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = pl022_rx_extended_needed,
++    .fields = (VMStateField[]) {
++        VMSTATE_UINT16_SUB_ARRAY(rx_fifo, PL022State, 8, 8),
++        VMSTATE_END_OF_LIST()
++    }
++};
++
+ static const VMStateDescription vmstate_pl022 = {
+     .name = "pl022_ssp",
+     .version_id = 1,
+@@ -278,6 +327,10 @@
+         VMSTATE_UINT16(tx_fifo[7], PL022State),
+         VMSTATE_UINT16(rx_fifo[7], PL022State),
+         VMSTATE_END_OF_LIST()
++    },
++    .subsections = (const VMStateDescription *[]) {
++        &vmstate_pl022_rx_extended,
++        NULL
+     }
+ };
+
+@@ -292,6 +345,7 @@
+     s->ssi = ssi_create_bus(dev, "ssi");
+ }
+
++
+ static void pl022_class_init(ObjectClass *klass, void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+--- a/include/hw/ssi/pl022.h
++++ b/include/hw/ssi/pl022.h
+@@ -45,9 +45,15 @@
+     int tx_fifo_len;
+     int rx_fifo_len;
+     uint16_t tx_fifo[8];
+-    uint16_t rx_fifo[8];
++    uint16_t rx_fifo[16];
++    bool rx_fifo_extended;
+     qemu_irq irq;
+     SSIBus *ssi;
+ };
+
++/* Clock one complete frame from an external, already selected SPI master.
++ * Return false when disabled or in master mode. An undriven MISO reads zero.
++ */
++bool pl022_clock_slave(PL022State *s, uint16_t mosi, uint16_t *miso);
++
+ #endif

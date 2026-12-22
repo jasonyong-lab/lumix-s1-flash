@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "target": {
+    "member_sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+    "registry_sha256": {
+      "mc892_v24.json": "b0dbedcffdbed637b662463a2f599c79d6f1fc2be2d61d21ff85a01265cbd6a8",
+      "mc892_rtos_abi.json": "6642fe65287591112c302b978486a3bb86e78212ec8669bb752540de3988a103"
+    }
+  },
+  "abi": {
+    "size": {
+      "ilp32": 32,
+      "lp64": 48
+    },
+    "major": 1,
+    "minor": 0
+  },
+  "plugins": {
+    "hud": {
+      "caps": 1,
+      "source_sha256": "2e97e51cc362cc53fc193513e3816ca32bc414499933a5c2642a7ff9e840b002",
+      "debugger_memory_writes": false,
+      "guest_code_injected": false
+    },
+    "lut": {
+      "caps": 2,
+      "source_sha256": "5ddf8c745c85cf6295a08312ad30ca991f5b4854e70ff9e179a149ec2f20b370",
+      "debugger_memory_writes": false,
+      "guest_code_injected": false
+    },
+    "ptp": {
+      "caps": 4,
+      "source_sha256": "15241b0ce28b9eb13ebba3cb92566ef0811c4a4bdf75a56d6b0778bf010b4b90",
+      "debugger_memory_writes": false,
+      "guest_code_injected": false
+    },
+    "video": {
+      "caps": 8,
+      "source_sha256": "649229ad52ea18ccb500fc869882d5fc83c909665277b71c8cf41b443e42eb1a",
+      "debugger_memory_writes": false,
+      "guest_code_injected": false
+    }
+  }
+}

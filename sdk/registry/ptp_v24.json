@@ -1,0 +1,284 @@
+{
+  "status": "DISASM_VERIFIED",
+  "hardware": "NOT_RUN",
+  "operations": [
+    {
+      "opcode": 37122,
+      "array_entry": 680816,
+      "branch_offset": 486634,
+      "case_offset": 487382,
+      "call_offset": 487382,
+      "handler_offset": 469650,
+      "command_fields": [
+        {
+          "name": "P1",
+          "offset": 12,
+          "width": 4,
+          "load_offset": 469660
+        }
+      ]
+    },
+    {
+      "opcode": 37123,
+      "array_entry": 680818,
+      "branch_offset": 486594,
+      "case_offset": 487388,
+      "call_offset": 487388,
+      "handler_offset": 469592,
+      "command_fields": []
+    },
+    {
+      "opcode": 37124,
+      "array_entry": 680820,
+      "branch_offset": 486644,
+      "case_offset": 487400,
+      "call_offset": 487402,
+      "handler_offset": 469330,
+      "command_fields": [
+        {
+          "name": "transaction_id",
+          "offset": 8,
+          "width": 4,
+          "load_offset": 469354
+        }
+      ]
+    },
+    {
+      "opcode": 38913,
+      "array_entry": 680654,
+      "branch_offset": 486774,
+      "case_offset": 487070,
+      "call_offset": 487072,
+      "handler_offset": 477768,
+      "command_fields": [
+        {
+          "name": "P1",
+          "offset": 12,
+          "width": 4,
+          "load_offset": 477852
+        }
+      ]
+    },
+    {
+      "opcode": 38914,
+      "array_entry": 680656,
+      "branch_offset": 486796,
+      "case_offset": 487078,
+      "call_offset": 487080,
+      "handler_offset": 477472,
+      "command_fields": [
+        {
+          "name": "P1",
+          "offset": 12,
+          "width": 4,
+          "load_offset": 477362
+        },
+        {
+          "name": "P2",
+          "offset": 16,
+          "width": 4,
+          "load_offset": 477486
+        }
+      ]
+    },
+    {
+      "opcode": 38915,
+      "array_entry": 680658,
+      "branch_offset": 486800,
+      "case_offset": 487086,
+      "call_offset": 487088,
+      "handler_offset": 474966,
+      "command_fields": [
+        {
+          "name": "P1",
+          "offset": 12,
+          "width": 4,
+          "load_offset": 474994
+        },
+        {
+          "name": "P2",
+          "offset": 16,
+          "width": 4,
+          "load_offset": 474998
+        }
+      ]
+    },
+    {
+      "opcode": 38917,
+      "array_entry": 680660,
+      "branch_offset": 486808,
+      "case_offset": 487094,
+      "call_offset": 487112,
+      "handler_offset": 474796,
+      "command_fields": [
+        {
+          "name": "P1",
+          "offset": 12,
+          "width": 4,
+          "load_offset": 474828
+        },
+        {
+          "name": "P2",
+          "offset": 16,
+          "width": 2,
+          "load_offset": 474832
+        },
+        {
+          "name": "P3",
+          "offset": 20,
+          "width": 4,
+          "load_offset": 474836
+        },
+        {
+          "name": "P4",
+          "offset": 24,
+          "width": 4,
+          "load_offset": 474840
+        },
+        {
+          "name": "P5",
+          "offset": 28,
+          "width": 4,
+          "load_offset": 474844
+        }
+      ]
+    }
+  ],
+  "open_response": {
+    "ok": 8193,
+    "invalid_parameter": 8221,
+    "parameter": 65537
+  },
+  "close_response": {
+    "ok": 8193,
+    "session_not_open": 8195
+  },
+  "vendor_data": {
+    "type": 2,
+    "header_bytes": 12,
+    "initializer_offset": 454504,
+    "serializer_offset": 361188,
+    "initialized_payload_words_le": [
+      65537,
+      132317186,
+      20,
+      0,
+      0,
+      0,
+      3,
+      4294963217
+    ],
+    "initialized_payload_bytes": 32,
+    "initialized_container_bytes": 44,
+    "vendor_field_meanings": "UNKNOWN"
+  },
+  "props_supported_example": {
+    "format": 14336,
+    "table_offset": 680760,
+    "properties": [
+      56321,
+      56322,
+      56323,
+      56324,
+      56327,
+      56331,
+      56385,
+      56388,
+      56455,
+      56456,
+      56531
+    ],
+    "data_container_bytes": 38
+  },
+  "default_9804": {
+    "opcode": 38916,
+    "case_offset": 486810,
+    "response": 8197,
+    "compare_base": 38660,
+    "compared_deltas": [
+      254,
+      255,
+      257
+    ],
+    "comparison_span_sha256": "ec10ce96fa7ce7dbaacf7ec11fe75c6e20a4569f08dd5b665a0301843e3f0aa7"
+  },
+  "capability_tables": [
+    {
+      "offset": 680576,
+      "standard_prefix": [
+        4097,
+        4098,
+        4099,
+        4100,
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4108,
+        4109,
+        4116,
+        4117,
+        4118,
+        4123
+      ],
+      "adjacent_extension_codes": []
+    },
+    {
+      "offset": 680620,
+      "standard_prefix": [
+        4097,
+        4098,
+        4099,
+        4100,
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4107,
+        4111,
+        4112,
+        4116,
+        4117,
+        4118,
+        4123
+      ],
+      "adjacent_extension_codes": [
+        38913,
+        38914,
+        38915,
+        38917
+      ]
+    },
+    {
+      "offset": 680784,
+      "standard_prefix": [
+        4097,
+        4098,
+        4099,
+        4100,
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4107,
+        4111,
+        4116,
+        4117,
+        4118,
+        4123
+      ],
+      "adjacent_extension_codes": [
+        37122,
+        37123,
+        37124
+      ]
+    }
+  ],
+  "postboot5_sha256": "8d54c74c4eaf5551aad10aa341bca756e1818899ae431e6ccde194d50c09b063"
+}

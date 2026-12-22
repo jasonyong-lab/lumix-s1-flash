@@ -1,0 +1,6409 @@
+{
+  "schema": "mc892.rtos_abi.v1",
+  "target": {
+    "model": "MC892",
+    "bcd": "0240",
+    "member_sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+    "outer_crc32": "48830b6a",
+    "payload_bytes": 90225664,
+    "first_offset": 5120,
+    "component_bytes": 90220544,
+    "component_count": 53
+  },
+  "verified_components": {
+    "loader3": {
+      "index": 2,
+      "size": 49152,
+      "p14": 43008,
+      "member_offset": 48640,
+      "sha256": "8f231a90a0e4d120b0ed6de4092bf1d2e8e70eb7916568588da2f82d03557fbf"
+    },
+    "program": {
+      "index": 3,
+      "size": 14811136,
+      "p14": 524288,
+      "member_offset": 97792,
+      "sha256": "1fd2db11a58b265755a019dd4df6f0183f6d59a61c16485408d589393cca0f06"
+    },
+    "postboot1": {
+      "index": 5,
+      "size": 4718592,
+      "p14": 19136512,
+      "member_offset": 14908928,
+      "sha256": "c1878db5c769bb21db449193d1758815fd21f050e253386ec5e33c1af68bcfe7"
+    },
+    "postboot2": {
+      "index": 6,
+      "size": 131072,
+      "p14": 23855104,
+      "member_offset": 19627520,
+      "sha256": "17e0410137d228d5f072d748b79ca1bce68e281910dbb4935f8ba6572fad80fa"
+    },
+    "postboot3": {
+      "index": 7,
+      "size": 8257536,
+      "p14": 23986176,
+      "member_offset": 19758592,
+      "sha256": "ab09130916a852fd88667911c69bf794d2d13929ff67ab8c19104224c99096b8"
+    },
+    "postboot4": {
+      "index": 8,
+      "size": 131072,
+      "p14": 32243712,
+      "member_offset": 28016128,
+      "sha256": "2a2fe4bd02ad0b58a3643e252b6e3eec513447be1f37178c5a09c51049a50c91"
+    },
+    "postboot5": {
+      "index": 9,
+      "size": 917504,
+      "p14": 32374784,
+      "member_offset": 28147200,
+      "sha256": "8d54c74c4eaf5551aad10aa341bca756e1818899ae431e6ccde194d50c09b063"
+    },
+    "eep_fix": {
+      "index": 14,
+      "size": 131072,
+      "p14": 33816576,
+      "member_offset": 29464064,
+      "sha256": "2604bad63d67d46e95e1093bf787e41ebee4c0eb0e81681ad3e60931acd9bef5"
+    },
+    "osdover": {
+      "index": 19,
+      "size": 9961472,
+      "p14": 38010880,
+      "member_offset": 33400320,
+      "sha256": "931b59ec0792d120e48cdaae3bd62e5e4bf2dbcc8db02f9d559919182f2ff11d"
+    },
+    "osddata": {
+      "index": 20,
+      "size": 10354688,
+      "p14": 47972352,
+      "member_offset": 43361792,
+      "sha256": "0610f1ab5ef3086fbd48aaf8c03470ae2c1e00e3e734b29f113d3f72a7d10f2b"
+    },
+    "dtb": {
+      "index": 28,
+      "size": 4096,
+      "p14": 60426240,
+      "member_offset": 55684608,
+      "sha256": "d70a6ba5647d982e006c342f5079a79b89375675bc633f4a17ded3803a9b59f2"
+    },
+    "rootfs1": {
+      "index": 30,
+      "size": 4194304,
+      "p14": 63176704,
+      "member_offset": 58310144,
+      "sha256": "96f849f84d4774a1e5c4c69f27125aab93829ec8fe9a06edb8688e43b29d08c7"
+    }
+  },
+  "coordinates": {
+    "instruction_offsets": "byte offsets from decrypted component start",
+    "intervals": "half-open byte ranges",
+    "link_va": "component link base plus offset",
+    "ordinary_calls": "resolved using caller link VA; disassembly spans use component origin zero"
+  },
+  "memory": {
+    "program_link_base": 1245184,
+    "normal_entry_link_va": 1245188,
+    "loader3": {
+      "section_bytes": 1048576,
+      "tables": [
+        {
+          "base": 1179648,
+          "runs": 17,
+          "writes": 4255,
+          "distinct_entries": 4096,
+          "identity_sections": 4096
+        },
+        {
+          "base": 1196032,
+          "runs": 17,
+          "writes": 4255,
+          "distinct_entries": 4096,
+          "identity_sections": 4096
+        },
+        {
+          "base": 1212416,
+          "runs": 17,
+          "writes": 4255,
+          "distinct_entries": 4096,
+          "identity_sections": 4096
+        },
+        {
+          "base": 1228800,
+          "runs": 17,
+          "writes": 4255,
+          "distinct_entries": 4096,
+          "identity_sections": 4096
+        }
+      ],
+      "scope": "loader3_initialization"
+    },
+    "cp15_encoding_counts": {
+      "program": {
+        "A32.ordinary.MPIDR.read": 19,
+        "A32.ordinary.TTBR0_64.write": 1,
+        "A32.ordinary.TTBR1_64.read": 1,
+        "A32.ordinary.TTBR1_64.write": 1,
+        "T32.extended.TTBR0.write": 2,
+        "T32.extended.TTBR0_64.read": 1,
+        "T32.extended.TTBR0_64.write": 1,
+        "T32.ordinary.MPIDR.read": 11
+      },
+      "loader3": {
+        "A32.ordinary.DACR.write": 1,
+        "A32.ordinary.MPIDR.read": 9,
+        "A32.ordinary.SCTLR.read": 8,
+        "A32.ordinary.SCTLR.write": 8,
+        "A32.ordinary.TTBR0.write": 1
+      },
+      "postboot1": {
+        "A32.extended.TTBR1_64.write": 1,
+        "A32.ordinary.TTBR0_64.write": 1
+      },
+      "postboot2": {},
+      "postboot3": {},
+      "postboot4": {},
+      "postboot5": {}
+    },
+    "runtime_ttbr": "UNKNOWN",
+    "scatter_table_program_offsets": [
+      252,
+      348
+    ],
+    "scatter": [
+      {
+        "row": 0,
+        "operation": "copy",
+        "argument_r0": 14373060,
+        "destination": [
+          40566784,
+          40832828
+        ],
+        "bytes": 266044
+      },
+      {
+        "row": 1,
+        "operation": "copy",
+        "argument_r0": 19470820,
+        "destination": [
+          75038720,
+          75587980
+        ],
+        "bytes": 549260
+      },
+      {
+        "row": 2,
+        "operation": "copy",
+        "argument_r0": 25756420,
+        "destination": [
+          77471744,
+          80754304
+        ],
+        "bytes": 3282560
+      },
+      {
+        "row": 3,
+        "operation": "copy",
+        "argument_r0": 29984468,
+        "destination": [
+          89276416,
+          89323276
+        ],
+        "bytes": 46860
+      },
+      {
+        "row": 4,
+        "operation": "zero",
+        "argument_r0": 131072,
+        "destination": [
+          131072,
+          133580
+        ],
+        "bytes": 2508
+      },
+      {
+        "row": 5,
+        "operation": "zero",
+        "argument_r0": 14639104,
+        "destination": [
+          40832828,
+          48758020
+        ],
+        "bytes": 7925192
+      }
+    ],
+    "modules": {
+      "postboot1": {
+        "link_interval": [
+          16056320,
+          20774912
+        ],
+        "header_words": [
+          75587980,
+          77161868,
+          75038720,
+          75587980,
+          19470820,
+          20020080
+        ],
+        "status": "DISASM_VERIFIED",
+        "copy_source": [
+          19470820,
+          20020080
+        ],
+        "copy_destination": [
+          75038720,
+          75587980
+        ],
+        "zero_destination": [
+          75587980,
+          77161868
+        ],
+        "matched_startup_copy_rows": 1
+      },
+      "postboot2": {
+        "link_interval": [
+          20774912,
+          20905984
+        ],
+        "header_words": [
+          77463552,
+          77463552,
+          77463552,
+          77463552,
+          20774940,
+          20774940
+        ],
+        "status": "DISASM_VERIFIED",
+        "copy_source": [
+          20774940,
+          20774940
+        ],
+        "copy_destination": [
+          77463552,
+          77463552
+        ],
+        "zero_destination": [
+          77463552,
+          77463552
+        ],
+        "matched_startup_copy_rows": 0
+      },
+      "postboot3": {
+        "link_interval": [
+          20905984,
+          29163520
+        ],
+        "header_words": [
+          80754304,
+          89262400,
+          77471744,
+          80754304,
+          25756420,
+          29038980
+        ],
+        "status": "DISASM_VERIFIED",
+        "copy_source": [
+          25756420,
+          29038980
+        ],
+        "copy_destination": [
+          77471744,
+          80754304
+        ],
+        "zero_destination": [
+          80754304,
+          89262400
+        ],
+        "matched_startup_copy_rows": 1
+      },
+      "postboot4": {
+        "link_interval": [
+          29163520,
+          29294592
+        ],
+        "header_words": [
+          89268224,
+          89268224,
+          89268224,
+          89268224,
+          29163548,
+          29163548
+        ],
+        "status": "DISASM_VERIFIED",
+        "copy_source": [
+          29163548,
+          29163548
+        ],
+        "copy_destination": [
+          89268224,
+          89268224
+        ],
+        "zero_destination": [
+          89268224,
+          89268224
+        ],
+        "matched_startup_copy_rows": 0
+      },
+      "postboot5": {
+        "link_interval": [
+          29294592,
+          30212096
+        ],
+        "header_words": [
+          89323276,
+          90374572,
+          89276416,
+          89323276,
+          29984468,
+          30031328
+        ],
+        "status": "DISASM_VERIFIED",
+        "copy_source": [
+          29984468,
+          30031328
+        ],
+        "copy_destination": [
+          89276416,
+          89323276
+        ],
+        "zero_destination": [
+          89323276,
+          90374572
+        ],
+        "matched_startup_copy_rows": 1
+      }
+    },
+    "scatter_copy": {
+      "status": "DISASM_VERIFIED",
+      "component": "program",
+      "isa": "T32",
+      "span": [
+        196,
+        222
+      ],
+      "sha256": "cf8c3641f962b35e6bee978b05cc3cf9908f9c1a125b2f609ac7eb22135ab7d3",
+      "instructions": [
+        {
+          "offset": 200,
+          "instruction": "ldmiacs r0!, {r3, r4, r5, r6}"
+        },
+        {
+          "offset": 202,
+          "instruction": "stmiacs r1!, {r3, r4, r5, r6}"
+        }
+      ]
+    },
+    "scatter_zero": {
+      "status": "DISASM_VERIFIED",
+      "component": "program",
+      "isa": "T32",
+      "span": [
+        224,
+        252
+      ],
+      "sha256": "35c9c9990fd6fca376959800dc4a120df626f42d01eb18e8fdfebc5487f091ec",
+      "instructions": [
+        {
+          "offset": 224,
+          "instruction": "movs r3, #0"
+        },
+        {
+          "offset": 236,
+          "instruction": "stmiacs r1!, {r3, r4, r5, r6}"
+        }
+      ]
+    },
+    "window_table_program_offset": 12485464,
+    "loader3_initial_data": {
+      "copy_source": [
+        39088,
+        39160
+      ],
+      "copy_destination": [
+        53248,
+        53320
+      ],
+      "zero_destination": [
+        53320,
+        57672
+      ],
+      "loop_evidence": {
+        "status": "DISASM_VERIFIED",
+        "component": "loader3",
+        "isa": "A32",
+        "span": [
+          276,
+          412
+        ],
+        "sha256": "770c189e5b23fba091d0ae835ca7375be57cb42bf9f75bc497af3c5287098a85",
+        "instructions": [
+          {
+            "offset": 292,
+            "instruction": "mov r3, #0"
+          },
+          {
+            "offset": 308,
+            "instruction": "str r3, [r1], #4"
+          },
+          {
+            "offset": 332,
+            "instruction": "strb r3, [r1], #1"
+          },
+          {
+            "offset": 372,
+            "instruction": "ldr r4, [r3], #4"
+          },
+          {
+            "offset": 376,
+            "instruction": "str r4, [r1], #4"
+          },
+          {
+            "offset": 404,
+            "instruction": "strb r4, [r1], #1"
+          }
+        ]
+      }
+    },
+    "homogeneous_image_bytes": {
+      "length_bin_lower_bounds": [
+        1,
+        16,
+        256,
+        4096
+      ],
+      "boundary_digest_input": "per value, ordered maximal [link_start, link_end) pairs as two LE uint64",
+      "loader3": {
+        "link_interval": [
+          0,
+          49152
+        ],
+        "runs": {
+          "00": {
+            "run_count": 2480,
+            "byte_count": 4721,
+            "counts_by_length": [
+              2448,
+              32,
+              0,
+              0
+            ],
+            "boundary_sha256": "e01f278f026832bf82706429028d94a0dd9ab02eed5fd3a0438f141c21a62a11"
+          },
+          "FF": {
+            "run_count": 1941,
+            "byte_count": 15071,
+            "counts_by_length": [
+              1922,
+              18,
+              0,
+              1
+            ],
+            "boundary_sha256": "6d5b0a6e83e3b29273f41392f0a65f711c5983caf3fd28ec358cb1b87326c852"
+          }
+        }
+      },
+      "program": {
+        "link_interval": [
+          1245184,
+          16056320
+        ],
+        "runs": {
+          "00": {
+            "run_count": 1197235,
+            "byte_count": 3656262,
+            "counts_by_length": [
+              1177604,
+              19018,
+              574,
+              39
+            ],
+            "boundary_sha256": "3c77cf903d4d311d7cc4d3f78049d3918effeb722349725ff7bb4a4b892427a9"
+          },
+          "FF": {
+            "run_count": 452999,
+            "byte_count": 2570171,
+            "counts_by_length": [
+              452309,
+              646,
+              41,
+              3
+            ],
+            "boundary_sha256": "509a43623a19f753b5a57dcc6454d950a3261bb23a9cd4acc20882899f8b25e6"
+          }
+        }
+      },
+      "occupied_data_field_runs": {
+        "loader3_copy_source": {
+          "00": [
+            [
+              39089,
+              39101
+            ],
+            [
+              39104,
+              39105
+            ],
+            [
+              39108,
+              39109
+            ],
+            [
+              39112,
+              39113
+            ],
+            [
+              39116,
+              39117
+            ],
+            [
+              39122,
+              39124
+            ],
+            [
+              39125,
+              39142
+            ],
+            [
+              39143,
+              39160
+            ]
+          ],
+          "FF": [
+            [
+              39124,
+              39125
+            ]
+          ]
+        },
+        "program_scatter": {
+          "00": [
+            [
+              1245439,
+              1245442
+            ],
+            [
+              1245447,
+              1245448
+            ],
+            [
+              1245449,
+              1245450
+            ],
+            [
+              1245451,
+              1245452
+            ],
+            [
+              1245456,
+              1245458
+            ],
+            [
+              1245463,
+              1245464
+            ],
+            [
+              1245465,
+              1245466
+            ],
+            [
+              1245467,
+              1245468
+            ],
+            [
+              1245472,
+              1245473
+            ],
+            [
+              1245479,
+              1245480
+            ],
+            [
+              1245481,
+              1245482
+            ],
+            [
+              1245483,
+              1245484
+            ],
+            [
+              1245488,
+              1245489
+            ],
+            [
+              1245494,
+              1245496
+            ],
+            [
+              1245497,
+              1245498
+            ],
+            [
+              1245499,
+              1245502
+            ],
+            [
+              1245503,
+              1245506
+            ],
+            [
+              1245507,
+              1245508
+            ],
+            [
+              1245510,
+              1245512
+            ],
+            [
+              1245513,
+              1245514
+            ],
+            [
+              1245515,
+              1245517
+            ],
+            [
+              1245519,
+              1245520
+            ],
+            [
+              1245527,
+              1245528
+            ],
+            [
+              1245529,
+              1245530
+            ],
+            [
+              1245531,
+              1245532
+            ]
+          ],
+          "FF": []
+        },
+        "program_window_table": {
+          "00": [
+            [
+              13730648,
+              13730651
+            ],
+            [
+              13730652,
+              13730656
+            ],
+            [
+              13730658,
+              13730663
+            ],
+            [
+              13730664,
+              13730666
+            ],
+            [
+              13730668,
+              13730671
+            ],
+            [
+              13730672,
+              13730676
+            ],
+            [
+              13730678,
+              13730682
+            ],
+            [
+              13730684,
+              13730686
+            ],
+            [
+              13730690,
+              13730694
+            ],
+            [
+              13730696,
+              13730700
+            ],
+            [
+              13730702,
+              13730704
+            ],
+            [
+              13730706,
+              13730708
+            ],
+            [
+              13730710,
+              13730712
+            ]
+          ],
+          "FF": []
+        }
+      }
+    },
+    "cache_c7_encoding_census": {
+      "loader3": {
+        "A32": {
+          "MCR": {
+            "candidates": 7,
+            "rt_15": 0,
+            "by_crm_opc2": [
+              [
+                5,
+                0,
+                3
+              ],
+              [
+                5,
+                4,
+                1
+              ],
+              [
+                6,
+                2,
+                2
+              ],
+              [
+                10,
+                2,
+                1
+              ]
+            ]
+          },
+          "MCR2": {
+            "candidates": 0,
+            "rt_15": 0,
+            "by_crm_opc2": []
+          }
+        },
+        "T32": {
+          "MCR": {
+            "candidates": 3,
+            "rt_15": 1,
+            "by_crm_opc2": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                14,
+                0,
+                1
+              ]
+            ]
+          },
+          "MCR2": {
+            "candidates": 0,
+            "rt_15": 0,
+            "by_crm_opc2": []
+          }
+        }
+      },
+      "program": {
+        "A32": {
+          "MCR": {
+            "candidates": 5,
+            "rt_15": 1,
+            "by_crm_opc2": [
+              [
+                5,
+                0,
+                1
+              ],
+              [
+                14,
+                7,
+                1
+              ],
+              [
+                15,
+                5,
+                1
+              ],
+              [
+                15,
+                7,
+                2
+              ]
+            ]
+          },
+          "MCR2": {
+            "candidates": 7,
+            "rt_15": 6,
+            "by_crm_opc2": [
+              [
+                6,
+                3,
+                1
+              ],
+              [
+                7,
+                4,
+                1
+              ],
+              [
+                9,
+                4,
+                1
+              ],
+              [
+                9,
+                6,
+                1
+              ],
+              [
+                10,
+                0,
+                1
+              ],
+              [
+                13,
+                4,
+                1
+              ],
+              [
+                14,
+                6,
+                1
+              ]
+            ]
+          }
+        },
+        "T32": {
+          "MCR": {
+            "candidates": 7,
+            "rt_15": 0,
+            "by_crm_opc2": [
+              [
+                5,
+                0,
+                1
+              ],
+              [
+                5,
+                6,
+                1
+              ],
+              [
+                10,
+                1,
+                1
+              ],
+              [
+                10,
+                2,
+                1
+              ],
+              [
+                14,
+                1,
+                1
+              ],
+              [
+                14,
+                2,
+                2
+              ]
+            ]
+          },
+          "MCR2": {
+            "candidates": 92,
+            "rt_15": 91,
+            "by_crm_opc2": [
+              [
+                0,
+                3,
+                1
+              ],
+              [
+                1,
+                5,
+                1
+              ],
+              [
+                6,
+                1,
+                1
+              ],
+              [
+                6,
+                2,
+                1
+              ],
+              [
+                9,
+                6,
+                1
+              ],
+              [
+                11,
+                5,
+                1
+              ],
+              [
+                13,
+                6,
+                1
+              ],
+              [
+                13,
+                7,
+                2
+              ],
+              [
+                15,
+                4,
+                1
+              ],
+              [
+                15,
+                7,
+                82
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "window_columns": [
+      "length",
+      "domain_1",
+      "domain_2",
+      "domain_3"
+    ],
+    "window_rows": [
+      [
+        2147483648,
+        0,
+        57005,
+        2147483648
+      ],
+      [
+        370147328,
+        2147483648,
+        0,
+        57005
+      ],
+      [
+        1508900864,
+        2517630976,
+        57005,
+        370147328
+      ],
+      [
+        0,
+        57005,
+        57005,
+        57005
+      ]
+    ],
+    "software_lookup_examples": [
+      {
+        "address": 1245184,
+        "from_column": 2,
+        "to_column": 1,
+        "output": 2148728832,
+        "return_code": 0
+      },
+      {
+        "address": 2148728832,
+        "from_column": 1,
+        "to_column": 2,
+        "output": 1245184,
+        "return_code": 0
+      },
+      {
+        "address": 3221225472,
+        "from_column": 1,
+        "to_column": 3,
+        "output": 1073741824,
+        "return_code": 0
+      },
+      {
+        "address": 1245184,
+        "from_column": 2,
+        "to_column": 3,
+        "output": 1245184,
+        "return_code": 3
+      }
+    ],
+    "window_lookup": {
+      "status": "DISASM_VERIFIED",
+      "component": "program",
+      "isa": "T32",
+      "span": [
+        2454540,
+        2454642
+      ],
+      "sha256": "1030b8f9a4c139437cb894478abdf5b92587e96aaedfa54a9b605c8c111176c3",
+      "instructions": [
+        {
+          "offset": 2454544,
+          "instruction": "ldr.w lr, [pc, #152]"
+        },
+        {
+          "offset": 2454552,
+          "instruction": "movw ip, #57005"
+        },
+        {
+          "offset": 2454556,
+          "instruction": "str r0, [r2, #0]"
+        },
+        {
+          "offset": 2454560,
+          "instruction": "add.w r7, lr, r2, lsl #4"
+        },
+        {
+          "offset": 2454564,
+          "instruction": "ldr.w r4, [r7, r1, lsl #2]"
+        },
+        {
+          "offset": 2454570,
+          "instruction": "ldr.w r7, [r7, r3, lsl #2]"
+        },
+        {
+          "offset": 2454614,
+          "instruction": "lsls r0, r5, #26"
+        },
+        {
+          "offset": 2454618,
+          "instruction": "str.w r2, [r8]"
+        },
+        {
+          "offset": 2454624,
+          "instruction": "movs r6, #2"
+        },
+        {
+          "offset": 2454628,
+          "instruction": "movs r6, #0"
+        },
+        {
+          "offset": 2454634,
+          "instruction": "cmp r2, #4"
+        }
+      ]
+    },
+    "load_consumer": {
+      "status": "DISASM_VERIFIED",
+      "component": "program",
+      "isa": "T32",
+      "span": [
+        1841596,
+        1841702
+      ],
+      "sha256": "057b12605c24589314ed82cdb5843778bbae501a8d90e763d36bf050261c225c",
+      "instructions": [
+        {
+          "offset": 1841600,
+          "instruction": "add.w r4, r1, r0, lsl #4"
+        },
+        {
+          "offset": 1841622,
+          "instruction": "lsrs r2, r0, #11"
+        },
+        {
+          "offset": 1841630,
+          "instruction": "bl 0x147b8c"
+        },
+        {
+          "offset": 1841644,
+          "instruction": "cmp r0, r1"
+        },
+        {
+          "offset": 1841656,
+          "instruction": "bl 0x39b898"
+        },
+        {
+          "offset": 1841672,
+          "instruction": "stmia r4!, {r1}"
+        },
+        {
+          "offset": 1841694,
+          "instruction": "ldmia r4!, {r1}"
+        },
+        {
+          "offset": 1841696,
+          "instruction": "stmia r0!, {r1}"
+        }
+      ]
+    },
+    "linux_dtb": {
+      "banks": {
+        "memory@82000000": {
+          "physical_address": 2181038080,
+          "size": 33554432
+        },
+        "memory@1F0000000": {
+          "physical_address": 8321499136,
+          "size": 134217728
+        }
+      }
+    },
+    "runtime_page_permissions": "UNKNOWN"
+  },
+  "kernel": {
+    "version_ascii": "ThreadX SMP/Cortex-A7/RVDS Version G5.6.1.5.1 / v2.0rel2.6",
+    "version_offset": 13364920,
+    "symbol_spellings": {
+      "tx_thread_create": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "_tx_thread_create": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "_txe_thread_create": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "tx_application_define": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "_tx_thread_created_count": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "_tx_thread_created_ptr": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "tx_thread_info_get": {
+        "ascii": 0,
+        "utf-16-le": 0
+      }
+    },
+    "object_ids": {
+      "THRD": {
+        "value": 1414025796,
+        "aligned_literal_count": 3
+      },
+      "TIMR": {
+        "value": 1414090066,
+        "aligned_literal_count": 0
+      },
+      "ATIM": {
+        "value": 1096042829,
+        "aligned_literal_count": 1
+      },
+      "QUEU": {
+        "value": 1364542805,
+        "aligned_literal_count": 3
+      },
+      "EVNT": {
+        "value": 1163284052,
+        "aligned_literal_count": 0
+      },
+      "DVDN": {
+        "value": 1146504270,
+        "aligned_literal_count": 0
+      },
+      "SEMA": {
+        "value": 1397050689,
+        "aligned_literal_count": 0
+      },
+      "MUTX": {
+        "value": 1297437784,
+        "aligned_literal_count": 0
+      },
+      "MUTE": {
+        "value": 1297437765,
+        "aligned_literal_count": 0
+      },
+      "BYTE": {
+        "value": 1113150533,
+        "aligned_literal_count": 5
+      },
+      "BLOC": {
+        "value": 1112297283,
+        "aligned_literal_count": 2
+      }
+    },
+    "initializer_id_literals": {
+      "thread": 1414025796,
+      "timer": 1096042829,
+      "queue": 1364542805
+    },
+    "object_initializers": {
+      "uiALM": {
+        "stride": 72,
+        "init_chain": {
+          "status": "DISASM_VERIFIED",
+          "component": "program",
+          "isa": "T32",
+          "span": [
+            979290,
+            979366
+          ],
+          "sha256": "f6e9c9f9508d736a925d5af81d1c15ceb57a1581beb1723fc7f092a9c229b843",
+          "instructions": [
+            {
+              "offset": 979318,
+              "instruction": "bl 0x1ffc98"
+            },
+            {
+              "offset": 979362,
+              "instruction": "bl 0x55e470"
+            }
+          ]
+        }
+      },
+      "uiCYC": {
+        "stride": 92,
+        "init_chain": {
+          "status": "DISASM_VERIFIED",
+          "component": "program",
+          "isa": "T32",
+          "span": [
+            979588,
+            979702
+          ],
+          "sha256": "a6534e437e1cffde7b6d9b615fc92af7750c9735f565aed76cdf7448a43ad9c9",
+          "instructions": [
+            {
+              "offset": 979620,
+              "instruction": "bl 0x1ffc98"
+            },
+            {
+              "offset": 979698,
+              "instruction": "bl 0x55e470"
+            }
+          ]
+        }
+      },
+      "uiMPL": {
+        "stride": 84,
+        "init_chain": {
+          "status": "DISASM_VERIFIED",
+          "component": "program",
+          "isa": "T32",
+          "span": [
+            979892,
+            979958
+          ],
+          "sha256": "bfbd7a43dfea918784cabb44804d7f3785d6c01370ec11e494e2714018536804",
+          "instructions": [
+            {
+              "offset": 979926,
+              "instruction": "bl 0x1ffc98"
+            },
+            {
+              "offset": 979954,
+              "instruction": "bl 0x55e3e8"
+            }
+          ]
+        }
+      },
+      "uiMPF": {
+        "stride": 84,
+        "init_chain": {
+          "status": "DISASM_VERIFIED",
+          "component": "program",
+          "isa": "T32",
+          "span": [
+            1451692,
+            1451774
+          ],
+          "sha256": "f2223e3acb1beb7d5fe7459e9330a2484b745b90f9bdc8bfb1f598357e635f6a",
+          "instructions": [
+            {
+              "offset": 1451724,
+              "instruction": "bl 0x1ffc98"
+            },
+            {
+              "offset": 1451770,
+              "instruction": "bl 0x10ff3c"
+            }
+          ]
+        }
+      },
+      "uiTSK": {
+        "stride": 324,
+        "init_chain": {
+          "status": "DISASM_VERIFIED",
+          "component": "program",
+          "isa": "T32",
+          "span": [
+            980168,
+            980372
+          ],
+          "sha256": "e328ee3797af88fa4030607923116733a39c50c443f5efd58254c5f0bc8da3af",
+          "instructions": [
+            {
+              "offset": 980210,
+              "instruction": "bl 0x1ffc98"
+            },
+            {
+              "offset": 980368,
+              "instruction": "bl 0x1240e0"
+            }
+          ]
+        }
+      }
+    },
+    "clock_writer_reader_same_word": true,
+    "clock_word_link_va": 40803928,
+    "tick_frequency_hz": "UNKNOWN",
+    "instruction_evidence": {
+      "numbered_name": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          2096280,
+          2096354
+        ],
+        "sha256": "d7d7bceaefc6c96dbc7c08c0692e5ee887f0619086e257af42866a9f421988d3",
+        "instructions": [
+          {
+            "offset": 2096290,
+            "instruction": "cmp r3, #9"
+          },
+          {
+            "offset": 2096304,
+            "instruction": "movs r1, #100"
+          },
+          {
+            "offset": 2096310,
+            "instruction": "movs r3, #10"
+          },
+          {
+            "offset": 2096320,
+            "instruction": "adds r1, #48"
+          },
+          {
+            "offset": 2096342,
+            "instruction": "strb r4, [r0, #1]"
+          },
+          {
+            "offset": 2096346,
+            "instruction": "strb r1, [r0, #2]"
+          },
+          {
+            "offset": 2096350,
+            "instruction": "strb r1, [r0, #3]"
+          }
+        ]
+      },
+      "create_checked": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          980400,
+          980614
+        ],
+        "sha256": "7418c56a90a768cf2ab8346607b2fbbfdd8be378188a1c65ddb535abcfc57894",
+        "instructions": [
+          {
+            "offset": 980438,
+            "instruction": "ldr r0, [r4, #8]"
+          },
+          {
+            "offset": 980444,
+            "instruction": "cmp r0, #200"
+          },
+          {
+            "offset": 980452,
+            "instruction": "cmp.w r0, #510"
+          },
+          {
+            "offset": 980564,
+            "instruction": "bl 0xef4c8"
+          }
+        ]
+      },
+      "uiTSK_init": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          980168,
+          980400
+        ],
+        "sha256": "f6b0e56ec8fde33162fe049e7d908f59b2037733fc3ce9be4748bd0b6f9d4c8d",
+        "instructions": [
+          {
+            "offset": 980194,
+            "instruction": "sub.w r4, r4, #324"
+          },
+          {
+            "offset": 980206,
+            "instruction": "str.w r7, [r4, #192]"
+          },
+          {
+            "offset": 980210,
+            "instruction": "bl 0x1ffc98"
+          },
+          {
+            "offset": 980332,
+            "instruction": "str.w r4, [r0, #-4]"
+          },
+          {
+            "offset": 980368,
+            "instruction": "bl 0x1240e0"
+          },
+          {
+            "offset": 980384,
+            "instruction": "bl 0x1ffdda"
+          }
+        ]
+      },
+      "thread_create_core": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1196256,
+          1196494
+        ],
+        "sha256": "d39ac0610660b2bef660a0bb4685dfe79f5a9a5d1ab532c14bae047eeeb815e7",
+        "instructions": [
+          {
+            "offset": 1196286,
+            "instruction": "movs r1, #192"
+          },
+          {
+            "offset": 1196296,
+            "instruction": "str r6, [r4, #20]"
+          },
+          {
+            "offset": 1196300,
+            "instruction": "str r0, [r4, #40]"
+          },
+          {
+            "offset": 1196358,
+            "instruction": "strd sl, fp, [r4, #68]"
+          },
+          {
+            "offset": 1196378,
+            "instruction": "str r0, [r4, #0]"
+          },
+          {
+            "offset": 1196384,
+            "instruction": "str r3, [r1, #0]"
+          },
+          {
+            "offset": 1196404,
+            "instruction": "strd r0, r1, [r4, #140]"
+          },
+          {
+            "offset": 1196480,
+            "instruction": "str.w r4, [r4, #144]"
+          }
+        ]
+      },
+      "task_entry_adapter": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          2135436,
+          2135460
+        ],
+        "sha256": "ad110bdb58f9420f60afd77809d94c2dd95f9d1737c0796535318a74b4aebea6",
+        "instructions": [
+          {
+            "offset": 2135442,
+            "instruction": "adds r4, #216"
+          },
+          {
+            "offset": 2135452,
+            "instruction": "ldr r0, [r4, #16]"
+          },
+          {
+            "offset": 2135454,
+            "instruction": "ldr.w r1, [r4], #-216"
+          },
+          {
+            "offset": 2135458,
+            "instruction": "blx r1"
+          }
+        ]
+      },
+      "sta_tsk_semantics": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1481856,
+          1481982
+        ],
+        "sha256": "cbf830d719e322968d633c9995135538b9afa32217e72b01b37adf594418ded9",
+        "instructions": [
+          {
+            "offset": 1481862,
+            "instruction": "mov r6, r1"
+          },
+          {
+            "offset": 1481914,
+            "instruction": "bl 0x1ffd0a"
+          },
+          {
+            "offset": 1481926,
+            "instruction": "cmp r0, #16"
+          },
+          {
+            "offset": 1481938,
+            "instruction": "strd r6, r0, [r4, #232]"
+          },
+          {
+            "offset": 1481950,
+            "instruction": "bl 0x169d04"
+          },
+          {
+            "offset": 1481956,
+            "instruction": "bl 0x19e2f0"
+          }
+        ]
+      },
+      "dly_tsk_semantics": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3783348,
+          3783502
+        ],
+        "sha256": "750aea645ec904475adae8463f8a1c45c4e1b519e560f61e9740ec957637ec49",
+        "instructions": [
+          {
+            "offset": 3783352,
+            "instruction": "mov r7, r0"
+          },
+          {
+            "offset": 3783440,
+            "instruction": "str.w r1, [r4, #256]"
+          },
+          {
+            "offset": 3783454,
+            "instruction": "adds r7, r7, #1"
+          },
+          {
+            "offset": 3783456,
+            "instruction": "str r7, [r4, #76]"
+          },
+          {
+            "offset": 3783474,
+            "instruction": "bl 0x234f48"
+          }
+        ]
+      },
+      "tslp_tsk_semantics": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4854448,
+          4854596
+        ],
+        "sha256": "7acc0fc08a74c375cf4c405e5e65adabd5bfdf8af02cd6ce6aadd4560594d27d",
+        "instructions": [
+          {
+            "offset": 4854504,
+            "instruction": "ldr.w r0, [r4, #248]"
+          },
+          {
+            "offset": 4854512,
+            "instruction": "str.w r0, [r4, #248]"
+          },
+          {
+            "offset": 4854522,
+            "instruction": "cbz r6, 0x4a1318"
+          },
+          {
+            "offset": 4854580,
+            "instruction": "str.w r1, [r4, #256]"
+          },
+          {
+            "offset": 4854590,
+            "instruction": "beq.n 0x4a1362"
+          },
+          {
+            "offset": 4854594,
+            "instruction": "str r6, [r4, #76]"
+          }
+        ]
+      },
+      "wup_tsk_semantics": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4226444,
+          4226618
+        ],
+        "sha256": "10ad16aa8555d403975ddd2beff80fae524d8e356c2ecc64fc4a171a35e1eead",
+        "instructions": [
+          {
+            "offset": 4226508,
+            "instruction": "bl 0x1ffdca"
+          },
+          {
+            "offset": 4226512,
+            "instruction": "cmp r0, #1"
+          },
+          {
+            "offset": 4226520,
+            "instruction": "cmp r0, #255"
+          },
+          {
+            "offset": 4226526,
+            "instruction": "str.w r0, [r4, #248]"
+          },
+          {
+            "offset": 4226584,
+            "instruction": "bl 0x3f954c"
+          }
+        ]
+      },
+      "system_queue_and_thread": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          2286440,
+          2286518
+        ],
+        "sha256": "638a607e80a484157582fc025f1e50785106c25714f7048ae7558ee4108209e5",
+        "instructions": [
+          {
+            "offset": 2286462,
+            "instruction": "bl 0x124908"
+          },
+          {
+            "offset": 2286496,
+            "instruction": "bl 0x1240e0"
+          }
+        ]
+      },
+      "queue_create_core": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1261236,
+          1261344
+        ],
+        "sha256": "eaef2586da74404cf446197a81be9442d7dd5bcb34ffc02949c14e8f1936b83c",
+        "instructions": [
+          {
+            "offset": 1261252,
+            "instruction": "movs r1, #60"
+          },
+          {
+            "offset": 1261258,
+            "instruction": "lsls r1, r6, #2"
+          },
+          {
+            "offset": 1261260,
+            "instruction": "udiv r0, r8, r1"
+          },
+          {
+            "offset": 1261298,
+            "instruction": "str r0, [r4, #0]"
+          }
+        ]
+      },
+      "queue_receive": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1197456,
+          1197524
+        ],
+        "sha256": "dd5d5d7b365519244f7a93a9fc3ca1c0481026ef976b3781cd694f7ddf379356",
+        "instructions": [
+          {
+            "offset": 1197480,
+            "instruction": "ldr r0, [r4, #32]"
+          },
+          {
+            "offset": 1197486,
+            "instruction": "ldmia r0!, {r2}"
+          },
+          {
+            "offset": 1197488,
+            "instruction": "stmia r7!, {r2}"
+          },
+          {
+            "offset": 1197510,
+            "instruction": "str r0, [r4, #32]"
+          },
+          {
+            "offset": 1197522,
+            "instruction": "str r0, [r4, #16]"
+          }
+        ]
+      },
+      "queue_send": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1197880,
+          1197976
+        ],
+        "sha256": "59b22057e61e8ad2da3341832d22cfee6abf0034990f91c3504c9a2e6de7d715",
+        "instructions": [
+          {
+            "offset": 1197886,
+            "instruction": "mov r6, r1"
+          },
+          {
+            "offset": 1197952,
+            "instruction": "ldmia r6!, {r3}"
+          },
+          {
+            "offset": 1197958,
+            "instruction": "stmia r0!, {r3}"
+          },
+          {
+            "offset": 1197966,
+            "instruction": "str r0, [r4, #20]"
+          },
+          {
+            "offset": 1197972,
+            "instruction": "str r0, [r4, #16]"
+          }
+        ]
+      },
+      "event_init": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          2402144,
+          2402182
+        ],
+        "sha256": "6bcfd3edcec71c9c616c6c22ca2ec9cfe3a9992fc7dec2637ef6d04ec0bd023e",
+        "instructions": [
+          {
+            "offset": 2402162,
+            "instruction": "str r1, [r2, #8]"
+          },
+          {
+            "offset": 2402174,
+            "instruction": "str.w r2, [r0, #-4]"
+          }
+        ]
+      },
+      "event_set": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3988056,
+          3988104
+        ],
+        "sha256": "5a4d85032fa7561534de7dec3b5b62afe71886b2d7a6ff43afdf9e8e190e0be9",
+        "instructions": [
+          {
+            "offset": 3988080,
+            "instruction": "ldr.w r2, [r0, #-4]"
+          },
+          {
+            "offset": 3988094,
+            "instruction": "orrs r0, r4"
+          },
+          {
+            "offset": 3988096,
+            "instruction": "str r0, [r2, #8]"
+          }
+        ]
+      },
+      "event_wait_modes": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3988580,
+          3988680
+        ],
+        "sha256": "1d5118fc80bf27d2f89c9b22953ed41978f149e35d18ba6d615d6139bbb640e7",
+        "instructions": [
+          {
+            "offset": 3988648,
+            "instruction": "bics.w r0, r7, r0"
+          },
+          {
+            "offset": 3988658,
+            "instruction": "tst r0, r7"
+          },
+          {
+            "offset": 3988664,
+            "instruction": "str.w r1, [r9]"
+          }
+        ]
+      },
+      "timer_create": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5629040,
+          5629150
+        ],
+        "sha256": "29e6975e74d16c1467a0058f9e4d6c976b06a7df681a1366caf75ad97c7454cd",
+        "instructions": [
+          {
+            "offset": 5629058,
+            "instruction": "movs r1, #48"
+          },
+          {
+            "offset": 5629074,
+            "instruction": "strd r7, r6, [r4, #16]"
+          },
+          {
+            "offset": 5629088,
+            "instruction": "str r0, [r4, #0]"
+          }
+        ]
+      },
+      "byte_pool_allocation": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          2096602,
+          2096632
+        ],
+        "sha256": "9c5584ccc53576b97f43d0de4e85993fec184498d3b02719b4decc43491bea07",
+        "instructions": [
+          {
+            "offset": 2096610,
+            "instruction": "movs r3, #0"
+          },
+          {
+            "offset": 2096612,
+            "instruction": "mov r2, r0"
+          },
+          {
+            "offset": 2096618,
+            "instruction": "bl 0x477a5c"
+          },
+          {
+            "offset": 2096628,
+            "instruction": "ldr r0, [sp, #0]"
+          }
+        ]
+      },
+      "byte_pool_initialize": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5628904,
+          5628956
+        ],
+        "sha256": "a622c463e6add93cfb51905c86b24876fca4749d8fc81f23cac1ab9d6537bbe1",
+        "instructions": [
+          {
+            "offset": 5628916,
+            "instruction": "movs r1, #52"
+          },
+          {
+            "offset": 5628922,
+            "instruction": "bic.w r0, r7, #3"
+          },
+          {
+            "offset": 5628926,
+            "instruction": "sub.w r1, r0, #8"
+          },
+          {
+            "offset": 5628930,
+            "instruction": "strd r5, r0, [r4, #24]"
+          }
+        ]
+      },
+      "irq_context_save": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "A32",
+        "span": [
+          5910240,
+          5910272
+        ],
+        "sha256": "dfb07f342892442b4f73765a879f1bb2473b88e343326dd5e0be345295a67a30",
+        "instructions": [
+          {
+            "offset": 5910244,
+            "instruction": "mrs r0, SPSR"
+          },
+          {
+            "offset": 5910248,
+            "instruction": "sub lr, lr, #4"
+          },
+          {
+            "offset": 5910256,
+            "instruction": "mrc 15, 0, sl, cr0, cr0, {5}"
+          },
+          {
+            "offset": 5910260,
+            "instruction": "and sl, sl, #3"
+          }
+        ]
+      },
+      "irq_entry": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "A32",
+        "span": [
+          5909712,
+          5909752
+        ],
+        "sha256": "c20a6b8a578a194ed4b945f3a6bb3f65115e21ad1bf5a05c901193f32fd5a324",
+        "instructions": [
+          {
+            "offset": 5909712,
+            "instruction": "b 0x5a2ee0"
+          },
+          {
+            "offset": 5909720,
+            "instruction": "vmrs r0, fpscr"
+          },
+          {
+            "offset": 5909728,
+            "instruction": "vpush {d16-d31}"
+          },
+          {
+            "offset": 5909736,
+            "instruction": "bl 0x595054"
+          }
+        ]
+      },
+      "tick_core0": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "A32",
+        "span": [
+          5856364,
+          5856552
+        ],
+        "sha256": "aa458dbf3e8b33a30dfcafd2019ab87432872ac117e4e7af5d6a29bd4cc3ff49",
+        "instructions": [
+          {
+            "offset": 5856364,
+            "instruction": "mrc 15, 0, r0, cr0, cr0, {5}"
+          },
+          {
+            "offset": 5856372,
+            "instruction": "cmp r0, #0"
+          },
+          {
+            "offset": 5856412,
+            "instruction": "ldr r1, [pc, #136]"
+          },
+          {
+            "offset": 5856420,
+            "instruction": "add r0, r0, #1"
+          },
+          {
+            "offset": 5856424,
+            "instruction": "str r0, [r1]"
+          },
+          {
+            "offset": 5856512,
+            "instruction": "blx 0x174890"
+          }
+        ]
+      }
+    },
+    "control_blocks": {
+      "vendor_stride": 324,
+      "kernel_prefix_size": 192,
+      "record_array_link_va": 44336128,
+      "slot_index_link_va": 44432356,
+      "id_at": 192,
+      "generated_name_at": 196,
+      "six_config_words_at": 208,
+      "application_entry_at": 216,
+      "start_argument_at": 232,
+      "state_at": 236,
+      "queued_wakeups_at": 248,
+      "wait_reason_at": 256,
+      "created_next_prev_at": [
+        140,
+        144
+      ]
+    },
+    "tasks": {
+      "scope": "static_success_path",
+      "initializer_span": [
+        917820,
+        959756
+      ],
+      "instructions_on_path": 12731,
+      "config_digest_le32_site_id_and_six_words": "0fd8608f86c4a52d893136c5c023ee8bc1f8d4c030b68d0f42f67da8efb09b5d",
+      "success_edges_establishing_zero": 1701,
+      "capacity": 297,
+      "direct_create_sites": 294,
+      "distinct_ids": 294,
+      "distinct_entries": 245,
+      "thumb_entries": 196,
+      "capacity_slots_absent_from_initializer": [
+        295,
+        296,
+        297
+      ],
+      "by_linked_component": {
+        "program": {
+          "task_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            236,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294
+          ],
+          "distinct_entries": 140,
+          "decoded_entry_starts": 140
+        },
+        "postboot1": {
+          "task_ids": [
+            128,
+            235,
+            237,
+            238,
+            239,
+            240,
+            241
+          ],
+          "distinct_entries": 7,
+          "decoded_entry_starts": 7
+        },
+        "postboot2": {
+          "task_ids": [],
+          "distinct_entries": 0,
+          "decoded_entry_starts": 0
+        },
+        "postboot3": {
+          "task_ids": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212
+          ],
+          "distinct_entries": 54,
+          "decoded_entry_starts": 54
+        },
+        "postboot4": {
+          "task_ids": [],
+          "distinct_entries": 0,
+          "decoded_entry_starts": 0
+        },
+        "postboot5": {
+          "task_ids": [
+            129,
+            130,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283
+          ],
+          "distinct_entries": 44,
+          "decoded_entry_starts": 44
+        }
+      },
+      "with_stack_supplied": 294,
+      "static_stack_sizes": {
+        "configured_tasks": 294,
+        "minimum_bytes": 1024,
+        "middle_pair_bytes": [
+          8192,
+          8192
+        ],
+        "median_bytes": 8192,
+        "maximum_bytes": 131072,
+        "sum_configured_bytes": 4310784,
+        "by_size": [
+          {
+            "bytes": 1024,
+            "count": 7,
+            "task_ids": [
+              2,
+              3,
+              4,
+              22,
+              23,
+              46,
+              146
+            ]
+          },
+          {
+            "bytes": 2048,
+            "count": 36,
+            "task_ids": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              21,
+              25,
+              26,
+              27,
+              28,
+              49,
+              50,
+              52,
+              53,
+              54,
+              55,
+              56,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              180,
+              213,
+              226,
+              235,
+              236,
+              284,
+              285,
+              286,
+              287,
+              288
+            ]
+          },
+          {
+            "bytes": 2560,
+            "count": 4,
+            "task_ids": [
+              14,
+              16,
+              289,
+              290
+            ]
+          },
+          {
+            "bytes": 3072,
+            "count": 8,
+            "task_ids": [
+              10,
+              15,
+              17,
+              18,
+              19,
+              20,
+              51,
+              66
+            ]
+          },
+          {
+            "bytes": 3584,
+            "count": 1,
+            "task_ids": [
+              57
+            ]
+          },
+          {
+            "bytes": 4096,
+            "count": 61,
+            "task_ids": [
+              11,
+              12,
+              67,
+              68,
+              95,
+              98,
+              100,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              149,
+              150,
+              152,
+              154,
+              157,
+              158,
+              159,
+              160,
+              162,
+              163,
+              164,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              221,
+              223,
+              224,
+              225,
+              238,
+              241,
+              291
+            ]
+          },
+          {
+            "bytes": 5120,
+            "count": 1,
+            "task_ids": [
+              240
+            ]
+          },
+          {
+            "bytes": 7168,
+            "count": 1,
+            "task_ids": [
+              234
+            ]
+          },
+          {
+            "bytes": 8192,
+            "count": 50,
+            "task_ids": [
+              64,
+              65,
+              96,
+              97,
+              99,
+              101,
+              115,
+              116,
+              117,
+              131,
+              132,
+              133,
+              134,
+              135,
+              151,
+              153,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260
+            ]
+          },
+          {
+            "bytes": 9216,
+            "count": 1,
+            "task_ids": [
+              13
+            ]
+          },
+          {
+            "bytes": 9728,
+            "count": 2,
+            "task_ids": [
+              59,
+              61
+            ]
+          },
+          {
+            "bytes": 10240,
+            "count": 3,
+            "task_ids": [
+              45,
+              47,
+              48
+            ]
+          },
+          {
+            "bytes": 11776,
+            "count": 1,
+            "task_ids": [
+              63
+            ]
+          },
+          {
+            "bytes": 14336,
+            "count": 1,
+            "task_ids": [
+              155
+            ]
+          },
+          {
+            "bytes": 15872,
+            "count": 1,
+            "task_ids": [
+              40
+            ]
+          },
+          {
+            "bytes": 16384,
+            "count": 46,
+            "task_ids": [
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              145,
+              214,
+              215,
+              216,
+              217,
+              237,
+              239,
+              243,
+              244,
+              261,
+              262,
+              263,
+              264,
+              265,
+              266,
+              267,
+              268,
+              269,
+              270,
+              271
+            ]
+          },
+          {
+            "bytes": 16896,
+            "count": 1,
+            "task_ids": [
+              130
+            ]
+          },
+          {
+            "bytes": 17408,
+            "count": 5,
+            "task_ids": [
+              24,
+              156,
+              161,
+              165,
+              166
+            ]
+          },
+          {
+            "bytes": 18432,
+            "count": 1,
+            "task_ids": [
+              62
+            ]
+          },
+          {
+            "bytes": 18944,
+            "count": 1,
+            "task_ids": [
+              1
+            ]
+          },
+          {
+            "bytes": 20480,
+            "count": 7,
+            "task_ids": [
+              171,
+              218,
+              219,
+              220,
+              231,
+              232,
+              233
+            ]
+          },
+          {
+            "bytes": 21504,
+            "count": 4,
+            "task_ids": [
+              42,
+              43,
+              44,
+              206
+            ]
+          },
+          {
+            "bytes": 22528,
+            "count": 2,
+            "task_ids": [
+              293,
+              294
+            ]
+          },
+          {
+            "bytes": 23552,
+            "count": 1,
+            "task_ids": [
+              60
+            ]
+          },
+          {
+            "bytes": 25088,
+            "count": 1,
+            "task_ids": [
+              41
+            ]
+          },
+          {
+            "bytes": 25856,
+            "count": 1,
+            "task_ids": [
+              242
+            ]
+          },
+          {
+            "bytes": 26112,
+            "count": 1,
+            "task_ids": [
+              128
+            ]
+          },
+          {
+            "bytes": 26624,
+            "count": 1,
+            "task_ids": [
+              222
+            ]
+          },
+          {
+            "bytes": 27136,
+            "count": 1,
+            "task_ids": [
+              29
+            ]
+          },
+          {
+            "bytes": 31232,
+            "count": 1,
+            "task_ids": [
+              129
+            ]
+          },
+          {
+            "bytes": 32768,
+            "count": 12,
+            "task_ids": [
+              179,
+              227,
+              228,
+              229,
+              230,
+              272,
+              273,
+              274,
+              275,
+              276,
+              277,
+              278
+            ]
+          },
+          {
+            "bytes": 36864,
+            "count": 10,
+            "task_ids": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          {
+            "bytes": 37888,
+            "count": 3,
+            "task_ids": [
+              168,
+              169,
+              170
+            ]
+          },
+          {
+            "bytes": 39936,
+            "count": 1,
+            "task_ids": [
+              292
+            ]
+          },
+          {
+            "bytes": 40960,
+            "count": 9,
+            "task_ids": [
+              147,
+              148,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178
+            ]
+          },
+          {
+            "bytes": 49152,
+            "count": 1,
+            "task_ids": [
+              58
+            ]
+          },
+          {
+            "bytes": 74752,
+            "count": 1,
+            "task_ids": [
+              167
+            ]
+          },
+          {
+            "bytes": 131072,
+            "count": 5,
+            "task_ids": [
+              279,
+              280,
+              281,
+              282,
+              283
+            ]
+          }
+        ]
+      },
+      "task_1": {
+        "id": 1,
+        "generated_name": "uiTSK001",
+        "component": "program",
+        "isa": "T32",
+        "entry_offset": 1001034,
+        "entry_link_va": 2246218,
+        "configured_stack_bytes": 18944,
+        "frame_sha256": "beb08d16e374021efc666cdcaac494f8e13114ed2723c5df4611a082a2345be5",
+        "reachable_instructions": 213,
+        "reachable_instruction_bytes": 648,
+        "direct_call_sites": 86,
+        "distinct_direct_callees": 79,
+        "indirect_call_sites": 0,
+        "direct_sta_tsk_calls": 0,
+        "comparison_input": {
+          "3": "loaded halfword also tested against 2",
+          "4": "return value from a direct call masked with 5"
+        },
+        "key_value_service_mode_or_channel_dispatch": "UNKNOWN",
+        "scope": "reachable instructions in the ID 1 task body; callees are not expanded"
+      },
+      "create_with_autostart_bit": 4,
+      "other_named_constructors": {
+        "uiALM": 41,
+        "uiCYC": 10,
+        "uiMPL": 18,
+        "uiMPF": 93
+      },
+      "runtime_active_count": "UNKNOWN"
+    },
+    "channel_3_4_key_dispatch": "UNKNOWN"
+  },
+  "postboot1_freertos": {
+    "utf16_version_occurrences": [
+      {
+        "offset": 2492976,
+        "even_offset": true,
+        "copyright_in_same_heading": true,
+        "publisher_in_passage": true,
+        "license_url_in_passage": true,
+        "preceding_xlr_label": true
+      }
+    ],
+    "ascii_version_count": 0,
+    "kernel_name_counts": {
+      "vTaskStartScheduler": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "xTaskCreate": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "vTaskDelay": {
+        "ascii": 0,
+        "utf-16-le": 0
+      },
+      "xQueueGenericCreate": {
+        "ascii": 0,
+        "utf-16-le": 0
+      }
+    },
+    "scheduler_execution": "UNKNOWN",
+    "kernel_call_chain": "UNKNOWN"
+  },
+  "media_abi": {
+    "instruction_evidence": {
+      "fs_parse_path": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4685596,
+          4685702
+        ],
+        "sha256": "f9dc235355a55070383782ada86fe0931ea3bd25eb69cce0c9e479bce1930af9",
+        "instructions": [
+          {
+            "offset": 4685614,
+            "instruction": "cmp r2, #58"
+          },
+          {
+            "offset": 4685620,
+            "instruction": "cmp r2, #92"
+          },
+          {
+            "offset": 4685664,
+            "instruction": "cmp r2, #25"
+          },
+          {
+            "offset": 4685674,
+            "instruction": "adds r0, r0, #2"
+          },
+          {
+            "offset": 4685688,
+            "instruction": "str r7, [r6, #0]"
+          }
+        ]
+      },
+      "fs_open_dispatch": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5538528,
+          5538632
+        ],
+        "sha256": "068ad87700818458b6b38f408d90c515acf2c091cc8e68287bd85be37c8f5eae",
+        "instructions": [
+          {
+            "offset": 5538546,
+            "instruction": "ldrh.w r0, [r0, #3828]"
+          },
+          {
+            "offset": 5538550,
+            "instruction": "cmp r0, #7"
+          },
+          {
+            "offset": 5538554,
+            "instruction": "cmp r0, #16"
+          },
+          {
+            "offset": 5538568,
+            "instruction": "bl 0x5480d8"
+          },
+          {
+            "offset": 5538628,
+            "instruction": "bl 0x54742a"
+          }
+        ]
+      },
+      "fat_short_name": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3770348,
+          3770508
+        ],
+        "sha256": "e5b5937a98ac0e2e954618ac566f8ab3a89bc964a82fef49e0071f10fcd6070b",
+        "instructions": [
+          {
+            "offset": 3770360,
+            "instruction": "movw r6, #41986"
+          },
+          {
+            "offset": 3770420,
+            "instruction": "cmp r5, #46"
+          },
+          {
+            "offset": 3770492,
+            "instruction": "cmp r4, #8"
+          },
+          {
+            "offset": 3770496,
+            "instruction": "cmp r3, #4"
+          },
+          {
+            "offset": 3770500,
+            "instruction": "mov r0, r6"
+          }
+        ]
+      },
+      "open_short_name_caller": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5538268,
+          5538292
+        ],
+        "sha256": "8a851a3255bbcb4bac2682906de25ab26bb328a920ed008fd3e76b30ea527b06",
+        "instructions": [
+          {
+            "offset": 5538284,
+            "instruction": "bl 0x3987ec"
+          }
+        ]
+      },
+      "open_mode_7": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5537846,
+          5537986
+        ],
+        "sha256": "fd19913084c4154902ddc99c4343df4a1c56a7ce28223a531fd4663efd072622",
+        "instructions": [
+          {
+            "offset": 5537878,
+            "instruction": "movw r0, #41987"
+          },
+          {
+            "offset": 5537962,
+            "instruction": "lsls r3, r2, #31"
+          },
+          {
+            "offset": 5537966,
+            "instruction": "tst.w r2, #3328"
+          },
+          {
+            "offset": 5537970,
+            "instruction": "bne.n 0x5480c0"
+          }
+        ]
+      },
+      "open_mode_16": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5534628,
+          5534710
+        ],
+        "sha256": "ff1d8c4f48e8377255d57201c54401fba10a4e606d4136a6ff173a1998acdb84",
+        "instructions": [
+          {
+            "offset": 5534630,
+            "instruction": "movw r2, #41987"
+          },
+          {
+            "offset": 5534696,
+            "instruction": "lsls r3, r1, #31"
+          },
+          {
+            "offset": 5534700,
+            "instruction": "tst.w r1, #3328"
+          },
+          {
+            "offset": 5534706,
+            "instruction": "mov r0, r2"
+          }
+        ]
+      },
+      "stock_file_transaction": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5498216,
+          5498388
+        ],
+        "sha256": "7797b13c1561ef016fecb75429b104a123d8d1dcf5e90d26f9fab90504073d5e",
+        "instructions": [
+          {
+            "offset": 5498234,
+            "instruction": "bl 0x477f1c"
+          },
+          {
+            "offset": 5498270,
+            "instruction": "bl 0x548274"
+          },
+          {
+            "offset": 5498294,
+            "instruction": "bl 0x548274"
+          },
+          {
+            "offset": 5498312,
+            "instruction": "bl 0x553114"
+          },
+          {
+            "offset": 5498330,
+            "instruction": "bl 0x561abc"
+          },
+          {
+            "offset": 5498340,
+            "instruction": "cmp r0, r1"
+          },
+          {
+            "offset": 5498350,
+            "instruction": "bl 0x54e8e2"
+          },
+          {
+            "offset": 5498376,
+            "instruction": "bl 0x54e8e2"
+          }
+        ]
+      },
+      "seek_backend": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5581726,
+          5581744
+        ],
+        "sha256": "f6741a97df693bc53210e28b48b97a1b56a0ddd7c2e37bc67dd2c84c96a04706",
+        "instructions": [
+          {
+            "offset": 5581728,
+            "instruction": "cmp r4, #1"
+          },
+          {
+            "offset": 5581734,
+            "instruction": "cmp r4, #2"
+          },
+          {
+            "offset": 5581738,
+            "instruction": "cmp r4, #4"
+          }
+        ]
+      },
+      "read_transfer_dispatch": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5527692,
+          5527768
+        ],
+        "sha256": "023402f23185690ae3d95267f350ecfddc5f13ed9a012d55d180e193d3e15479",
+        "instructions": [
+          {
+            "offset": 5527696,
+            "instruction": "cmp r0, #7"
+          },
+          {
+            "offset": 5527700,
+            "instruction": "cmp r0, #16"
+          },
+          {
+            "offset": 5527744,
+            "instruction": "bl 0x545330"
+          },
+          {
+            "offset": 5527764,
+            "instruction": "bl 0x544dca"
+          }
+        ]
+      },
+      "read_io_to_caller": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5524834,
+          5524934
+        ],
+        "sha256": "a87ec54448532e50acb6d0c98115df8602b79eff4508fc0b4af4be36089efba3",
+        "instructions": [
+          {
+            "offset": 5524840,
+            "instruction": "mov r6, r2"
+          },
+          {
+            "offset": 5524844,
+            "instruction": "mov r5, r3"
+          },
+          {
+            "offset": 5524894,
+            "instruction": "bl 0x56c0e0"
+          },
+          {
+            "offset": 5524922,
+            "instruction": "add.w r1, r5, r8"
+          },
+          {
+            "offset": 5524928,
+            "instruction": "mov r0, r6"
+          },
+          {
+            "offset": 5524930,
+            "instruction": "bl 0x544cf4"
+          }
+        ]
+      },
+      "read_copy": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5524724,
+          5524728
+        ],
+        "sha256": "0eb8ef4756a62058af65d2124a410b1f6a9a2c152505e859fddef6d432cf91f4",
+        "instructions": [
+          {
+            "offset": 5524724,
+            "instruction": "b.w 0x39b4a4"
+          }
+        ]
+      },
+      "read_copy_interworking": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3781796,
+          3781798
+        ],
+        "sha256": "aa1170db7a37e96c7cd2677a368bc6541819794ef3984f1d91b8b27914201f6e",
+        "instructions": [
+          {
+            "offset": 3781796,
+            "instruction": "bx pc"
+          }
+        ]
+      },
+      "read_copy_direction": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "A32",
+        "span": [
+          3781800,
+          3781836
+        ],
+        "sha256": "adfbef411889242c0e58e60a47c544ae64aba08f70fd975aa8d1587666fcdac4",
+        "instructions": [
+          {
+            "offset": 3781816,
+            "instruction": "ldrb r3, [r1], #1"
+          },
+          {
+            "offset": 3781832,
+            "instruction": "strb r3, [r0], #1"
+          }
+        ]
+      },
+      "read_branch_7": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5526844,
+          5526848
+        ],
+        "sha256": "0073be2e3555ca13f8cb622e5de387d57c7fa37fcbd5a8a4d335a57cc0e54e0a",
+        "instructions": [
+          {
+            "offset": 5526844,
+            "instruction": "bl 0x544d62"
+          }
+        ]
+      },
+      "read_branch_16": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5525574,
+          5525578
+        ],
+        "sha256": "0361b5e8f24ac12248815d9d0b0741ef5151e25f9cbe78ce973c79e80d25fc3e",
+        "instructions": [
+          {
+            "offset": 5525574,
+            "instruction": "bl 0x544d62"
+          }
+        ]
+      },
+      "write_backend": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5643212,
+          5643216
+        ],
+        "sha256": "6dbdec7fe02deb371cefd50875512642fafbe860a3387ab2afad33d81f84e0e6",
+        "instructions": [
+          {
+            "offset": 5643212,
+            "instruction": "bl 0x561990"
+          }
+        ]
+      },
+      "write_transfer": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5642856,
+          5642860
+        ],
+        "sha256": "ee08e78fa3671d42f50f3c3622ed99bba0f01b7cb6ae43339ef1e2807e89f416",
+        "instructions": [
+          {
+            "offset": 5642856,
+            "instruction": "bl 0x5616da"
+          }
+        ]
+      },
+      "write_partial": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5642128,
+          5642132
+        ],
+        "sha256": "69e5a5cdd886255d87873ea0ffb179f7458e29b2cf09dc4c8b3b260896284ecd",
+        "instructions": [
+          {
+            "offset": 5642128,
+            "instruction": "bl 0x561472"
+          }
+        ]
+      },
+      "write_full_blocks": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5642176,
+          5642180
+        ],
+        "sha256": "983a168dadc0afb027755a8f472e65c435672b6f1047cccf39aeb5776e290e02",
+        "instructions": [
+          {
+            "offset": 5642176,
+            "instruction": "bl 0x5615d0"
+          }
+        ]
+      },
+      "write_caller_to_io": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5641774,
+          5641818
+        ],
+        "sha256": "520160221b253d58ab2567c33d0855e2fd13974313c09714a5a544eb4e13401a",
+        "instructions": [
+          {
+            "offset": 5641774,
+            "instruction": "ldr r0, [sp, #20]"
+          },
+          {
+            "offset": 5641776,
+            "instruction": "add.w r1, sl, r4, lsl #17"
+          },
+          {
+            "offset": 5641780,
+            "instruction": "mov.w r2, #131072"
+          },
+          {
+            "offset": 5641784,
+            "instruction": "bl 0x39ac0a"
+          },
+          {
+            "offset": 5641814,
+            "instruction": "bl 0x39a8e0"
+          }
+        ]
+      },
+      "write_copy_direction": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3779594,
+          3779626
+        ],
+        "sha256": "2d934dc57235f32bc4cf3d1ae4548af5e122789c98c28531ea29989bab128dd7",
+        "instructions": [
+          {
+            "offset": 3779612,
+            "instruction": "ldrb.w r4, [r1], #1"
+          },
+          {
+            "offset": 3779618,
+            "instruction": "strb.w r4, [r0], #1"
+          }
+        ]
+      },
+      "write_staging_selection": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5641680,
+          5641716
+        ],
+        "sha256": "c878b8a3fc35f9cde0f334cd66c7e71bc77630ae9704ff839969fd88798e9759",
+        "instructions": [
+          {
+            "offset": 5641686,
+            "instruction": "mov sl, r1"
+          },
+          {
+            "offset": 5641712,
+            "instruction": "adds r0, #64"
+          },
+          {
+            "offset": 5641714,
+            "instruction": "str r0, [sp, #20]"
+          }
+        ]
+      },
+      "mkdir_normal_dispatch": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5650510,
+          5650540
+        ],
+        "sha256": "4d50c4ad72c49607ec4165164670e3b5d2dbef017bafe4431dc68b7e66498627",
+        "instructions": [
+          {
+            "offset": 5650514,
+            "instruction": "bl 0x563598"
+          },
+          {
+            "offset": 5650534,
+            "instruction": "bl 0x563150"
+          }
+        ]
+      },
+      "mkdir_fat_backend": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5650026,
+          5650038
+        ],
+        "sha256": "48007531d6fb99730edec671fb7bb1c155e1dbea165b119772aa5b4649b03429",
+        "instructions": [
+          {
+            "offset": 5650034,
+            "instruction": "bl 0x5634e0"
+          }
+        ]
+      },
+      "mkdir_dot_entries": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          5649664,
+          5649746
+        ],
+        "sha256": "05b5e7eb55c4ea8dd680fbc7822ad8dbdf5f40543951b1c347a33828f1559f73",
+        "instructions": [
+          {
+            "offset": 5649670,
+            "instruction": "movs r2, #11"
+          },
+          {
+            "offset": 5649680,
+            "instruction": "mov.w r8, #16"
+          },
+          {
+            "offset": 5649688,
+            "instruction": "strb.w r8, [r4, #11]"
+          },
+          {
+            "offset": 5649726,
+            "instruction": "adds r4, #32"
+          },
+          {
+            "offset": 5649742,
+            "instruction": "strb.w r8, [r4, #11]"
+          }
+        ]
+      },
+      "lut_parse_store": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4441732,
+          4441758
+        ],
+        "sha256": "7cb50d947092af19b126208f522bf2be771721785dee668ed56eaffd3011eca5",
+        "instructions": [
+          {
+            "offset": 4441736,
+            "instruction": "movw r1, #48879"
+          },
+          {
+            "offset": 4441742,
+            "instruction": "ldr.w r0, [r0, r5, lsl #2]"
+          },
+          {
+            "offset": 4441746,
+            "instruction": "strh r1, [r0, #0]"
+          },
+          {
+            "offset": 4441750,
+            "instruction": "strh r1, [r0, #2]"
+          }
+        ]
+      },
+      "lut_dimensions": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4441668,
+          4441688
+        ],
+        "sha256": "334f5030ef6259dcc5a0f9fa1eaddccda2b14252e64a4700919a6ed47ab9bfac",
+        "instructions": [
+          {
+            "offset": 4441670,
+            "instruction": "cmp r3, #17"
+          },
+          {
+            "offset": 4441674,
+            "instruction": "cmp r3, #9"
+          }
+        ]
+      },
+      "lut_even_coordinates": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4441768,
+          4441816
+        ],
+        "sha256": "19265e6d0d697589b394864b5a08c96e8b6940042ccfaadaa5cd6ff5f8171038",
+        "instructions": [
+          {
+            "offset": 4441768,
+            "instruction": "cmp r0, #17"
+          },
+          {
+            "offset": 4441772,
+            "instruction": "orr.w r0, r5, r7"
+          },
+          {
+            "offset": 4441776,
+            "instruction": "orrs r0, r6"
+          },
+          {
+            "offset": 4441778,
+            "instruction": "lsls r0, r0, #31"
+          }
+        ]
+      },
+      "view_assist_set": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          4442328,
+          4442374
+        ],
+        "sha256": "71e663aa9ea69eedfa5e66c7b179805cd6b56e514a6e0ad49ae54ac27cc7ff73",
+        "instructions": [
+          {
+            "offset": 4442350,
+            "instruction": "cbz r4, 0x43c8f4"
+          },
+          {
+            "offset": 4442352,
+            "instruction": "cmp r4, #1"
+          },
+          {
+            "offset": 4442370,
+            "instruction": "b.n 0x43c3ae"
+          }
+        ]
+      },
+      "view_assist_gate": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3623246,
+          3623360
+        ],
+        "sha256": "c8cfd03906e7919312b0bb7c09df89da63555bbc6864d689cd8f2e4c3be5ab1d",
+        "instructions": [
+          {
+            "offset": 3623276,
+            "instruction": "bl 0x391fc8"
+          },
+          {
+            "offset": 3623282,
+            "instruction": "bne.n 0x374986"
+          },
+          {
+            "offset": 3623290,
+            "instruction": "bl 0x43c8d8"
+          },
+          {
+            "offset": 3623334,
+            "instruction": "bl 0x391fc8"
+          },
+          {
+            "offset": 3623340,
+            "instruction": "bne.n 0x3749be"
+          },
+          {
+            "offset": 3623346,
+            "instruction": "bl 0x43c8d8"
+          }
+        ]
+      },
+      "view_assist_style_selection": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          3623752,
+          3623802
+        ],
+        "sha256": "26578b81bdf544993c42abb54e7de3f43c45b9203d037805f5bc2e0451da1d84",
+        "instructions": [
+          {
+            "offset": 3623752,
+            "instruction": "ldr r0, [r4, #76]"
+          },
+          {
+            "offset": 3623766,
+            "instruction": "ldrh.w r0, [r4, #952]"
+          },
+          {
+            "offset": 3623770,
+            "instruction": "cmp r0, #13"
+          },
+          {
+            "offset": 3623772,
+            "instruction": "beq.n 0x374bc6"
+          },
+          {
+            "offset": 3623774,
+            "instruction": "ldr.w r0, [r4, #920]"
+          },
+          {
+            "offset": 3623778,
+            "instruction": "cmp r0, #11"
+          },
+          {
+            "offset": 3623780,
+            "instruction": "beq.n 0x374bc6"
+          },
+          {
+            "offset": 3623786,
+            "instruction": "bl 0x2e1ee0"
+          }
+        ]
+      },
+      "sound_play": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1672350,
+          1672378
+        ],
+        "sha256": "d27373e19fa3f6d59ce04638368ab1f44f22a36090841c60f8bcddc5d147d24d",
+        "instructions": [
+          {
+            "offset": 1672362,
+            "instruction": "add r1, pc, #76"
+          },
+          {
+            "offset": 1672368,
+            "instruction": "mov r1, r4"
+          },
+          {
+            "offset": 1672370,
+            "instruction": "mov r0, r5"
+          },
+          {
+            "offset": 1672376,
+            "instruction": "b.n 0x19840c"
+          }
+        ]
+      },
+      "sound_index": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1681976,
+          1681994
+        ],
+        "sha256": "027282eb4818a881b6d5b95fc04bf8247247087ba63bad892d5247bf4dbdd617",
+        "instructions": [
+          {
+            "offset": 1681976,
+            "instruction": "cmp r0, #27"
+          },
+          {
+            "offset": 1681978,
+            "instruction": "bcc.n 0x19aa40"
+          },
+          {
+            "offset": 1681986,
+            "instruction": "add.w r0, r1, r0, lsl #5"
+          },
+          {
+            "offset": 1681990,
+            "instruction": "ldr r0, [r0, #28]"
+          }
+        ]
+      },
+      "sound_get_data": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1681934,
+          1681962
+        ],
+        "sha256": "d7537b73dc26b2dc70c7b29c3eb356793e503c886b29df5def6f598e084c2200",
+        "instructions": [
+          {
+            "offset": 1681940,
+            "instruction": "add.w r0, r0, r5, lsl #5"
+          },
+          {
+            "offset": 1681948,
+            "instruction": "ldr r1, [r1, #4]"
+          },
+          {
+            "offset": 1681952,
+            "instruction": "ldr r0, [r0, #20]"
+          }
+        ]
+      },
+      "sound_second_bound": {
+        "status": "DISASM_VERIFIED",
+        "component": "program",
+        "isa": "T32",
+        "span": [
+          1681918,
+          1681934
+        ],
+        "sha256": "67e735271e8fc193e21b51b1da8309ced9625ef0c9393be898bf64b38301f0ef",
+        "instructions": [
+          {
+            "offset": 1681918,
+            "instruction": "cmp r5, #27"
+          },
+          {
+            "offset": 1681920,
+            "instruction": "bcc.n 0x19aa0e"
+          }
+        ]
+      },
+      "fdl_identify": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          214010,
+          214076
+        ],
+        "sha256": "fc127be383164d735cae3aaa737aafdbacfb176181f9c94b7770b4d21c74d573",
+        "instructions": [
+          {
+            "offset": 214022,
+            "instruction": "movs r2, #8"
+          },
+          {
+            "offset": 214026,
+            "instruction": "bl 0x3e820"
+          },
+          {
+            "offset": 214032,
+            "instruction": "beq.n 0x34438"
+          }
+        ]
+      },
+      "font_descriptor_init": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          103632,
+          103664
+        ],
+        "sha256": "9f2c98750b9e9da4283d468661ea852242bb18a433646087e86f4998e94b5064",
+        "instructions": [
+          {
+            "offset": 103638,
+            "instruction": "str r0, [r5, #0]"
+          },
+          {
+            "offset": 103642,
+            "instruction": "str r0, [r5, #4]"
+          },
+          {
+            "offset": 103650,
+            "instruction": "str r0, [r5, #8]"
+          }
+        ]
+      },
+      "font_consumers": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          103740,
+          103800
+        ],
+        "sha256": "853387f701980d4bd60af2c88a9fd0fd24fdd63cf57acba43c0c7b1e63427ad7",
+        "instructions": [
+          {
+            "offset": 103750,
+            "instruction": "bl 0x348f4"
+          },
+          {
+            "offset": 103772,
+            "instruction": "bl 0x2e222"
+          },
+          {
+            "offset": 103778,
+            "instruction": "str r0, [r6, #4]"
+          },
+          {
+            "offset": 103794,
+            "instruction": "bl 0x2e222"
+          },
+          {
+            "offset": 103798,
+            "instruction": "str r0, [r6, #8]"
+          }
+        ]
+      },
+      "font_context_reader": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          104600,
+          104648
+        ],
+        "sha256": "d92940952320389cb9bbd89a7d3c3d1aa70f2151c8347ca73dd20a48385d49b6",
+        "instructions": [
+          {
+            "offset": 104620,
+            "instruction": "ldr r0, [r6, #0]"
+          },
+          {
+            "offset": 104644,
+            "instruction": "ldr r0, [r6, #4]"
+          },
+          {
+            "offset": 104646,
+            "instruction": "str r0, [sp, #16]"
+          }
+        ]
+      },
+      "font_text_submit": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          104902,
+          104982
+        ],
+        "sha256": "18caadd75ed7b70ebcb1fd6578233b1af759e671f935fbee933bf8d3d19c9891",
+        "instructions": [
+          {
+            "offset": 104912,
+            "instruction": "mov.w r2, #1"
+          },
+          {
+            "offset": 104922,
+            "instruction": "ldr r0, [sp, #16]"
+          },
+          {
+            "offset": 104924,
+            "instruction": "bl 0x2f34e"
+          },
+          {
+            "offset": 104956,
+            "instruction": "bl 0x192b4"
+          },
+          {
+            "offset": 104978,
+            "instruction": "bl 0x2f34e"
+          }
+        ]
+      },
+      "font_glyph_iteration": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot1",
+        "isa": "T32",
+        "span": [
+          193572,
+          193592
+        ],
+        "sha256": "0d0659bbbf4a8bcffbfcadf68222903bae9a379d9ddcfcdff23f143f0698954b",
+        "instructions": [
+          {
+            "offset": 193574,
+            "instruction": "ldrh.w r1, [r0, r5, lsl #1]"
+          },
+          {
+            "offset": 193582,
+            "instruction": "blx ip"
+          },
+          {
+            "offset": 193584,
+            "instruction": "adds r5, r5, #1"
+          },
+          {
+            "offset": 193588,
+            "instruction": "cmp r5, r0"
+          },
+          {
+            "offset": 193590,
+            "instruction": "blt.n 0x2f3e0"
+          }
+        ]
+      },
+      "jpu_start": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot3",
+        "isa": "A32",
+        "span": [
+          1121440,
+          1121724
+        ],
+        "sha256": "107618d084e1a89b5a2add1f75d458048a991b5f65ee7bb909401761e2ed5a48",
+        "instructions": [
+          {
+            "offset": 1121556,
+            "instruction": "ldr r3, [pc, #160]"
+          },
+          {
+            "offset": 1121648,
+            "instruction": "bl 0x111448"
+          },
+          {
+            "offset": 1121660,
+            "instruction": "bl 0x111bd0"
+          },
+          {
+            "offset": 1121708,
+            "instruction": "bl 0x147e40"
+          }
+        ]
+      },
+      "jpu_prepare": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot3",
+        "isa": "A32",
+        "span": [
+          1121232,
+          1121436
+        ],
+        "sha256": "618522fa05c6acd6fc353fe2ab9f48e3f23ddcddfafe50fa601230f9c7f99119",
+        "instructions": [
+          {
+            "offset": 1121268,
+            "instruction": "ldr r3, [pc, #160]"
+          },
+          {
+            "offset": 1121388,
+            "instruction": "bl 0x1111f4"
+          },
+          {
+            "offset": 1121400,
+            "instruction": "bl 0x147f88"
+          }
+        ]
+      },
+      "jpu_driver": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot3",
+        "isa": "A32",
+        "span": [
+          1343040,
+          1343092
+        ],
+        "sha256": "2b1c3979bd9e72531fcb8041c902d28c63425a9e6735b5ae286ac5749005aab9",
+        "instructions": [
+          {
+            "offset": 1343052,
+            "instruction": "bl 0x147994"
+          },
+          {
+            "offset": 1343076,
+            "instruction": "bl 0x147cdc"
+          },
+          {
+            "offset": 1343084,
+            "instruction": "bl 0x1471f8"
+          }
+        ]
+      },
+      "jpu_register_store": {
+        "status": "DISASM_VERIFIED",
+        "component": "postboot3",
+        "isa": "A32",
+        "span": [
+          1341844,
+          1341864
+        ],
+        "sha256": "27524c598fe0662de5790f507986d78b6f8daed9d1a5bb8818c91ca364042b50",
+        "instructions": [
+          {
+            "offset": 1341844,
+            "instruction": "movw r3, #32767"
+          },
+          {
+            "offset": 1341848,
+            "instruction": "movt r3, #31765"
+          },
+          {
+            "offset": 1341856,
+            "instruction": "str r2, [r3, #-4043]"
+          }
+        ]
+      }
+    },
+    "diagnostic_offsets_in_program": {
+      "sound": 1672440,
+      "lut_parser": 4441984,
+      "view_assist": 4442456,
+      "lut_getter": 4442508
+    },
+    "sound": {
+      "table_offset": 10747520,
+      "record_bytes": 32,
+      "count": 27,
+      "ids": [
+        0,
+        26
+      ],
+      "lengths": [
+        24064,
+        14464,
+        14464,
+        14464,
+        41216,
+        95104,
+        152704,
+        200704,
+        18304,
+        20736,
+        8064,
+        8064,
+        8064,
+        19200,
+        19200,
+        14464,
+        19200,
+        24064,
+        24064,
+        19328,
+        25088,
+        28928,
+        3072,
+        18304,
+        18048,
+        102400,
+        22400
+      ],
+      "table_sha256": "2839ba7d61bb5a0fc7a7f8bfd87edc6a606da10a5e47d6a8b3cefc19bca149c2"
+    },
+    "font": {
+      "signature_literal": 214936,
+      "embedded_header": 1466748,
+      "descriptor_length": 371585,
+      "text_submit": 193358,
+      "glyph_to_openvg_call_chain": "UNKNOWN"
+    },
+    "fs_dispatch": {
+      "open": 5538420,
+      "parse_path": 4685596,
+      "mkdir": 5650322,
+      "seek": 5583124,
+      "close": 5564642,
+      "read": 5527584,
+      "write": 5642940
+    },
+    "monitor_lut": {
+      "reader": 4441486,
+      "output_set": 4442328,
+      "get": 4442374,
+      "slot_table_link_va": 40689916,
+      "gate_value_to_named_style": "UNKNOWN"
+    }
+  },
+  "resources_and_modules": {
+    "osd": {
+      "osdover": {
+        "program_descriptor_offset": 11855392,
+        "logical_storage_range": [
+          1092616192,
+          1102577664
+        ],
+        "fdl_markers": [
+          0,
+          105152,
+          904720,
+          1194868,
+          1225964,
+          2265040,
+          2499072
+        ],
+        "whole_component_resident_ram": "UNKNOWN",
+        "resource_pointer_base": 251658240,
+        "languages": {
+          "language_count": 29,
+          "ids_per_language": 12358,
+          "entries": 358382,
+          "index_region": [
+            3088980,
+            4522508
+          ],
+          "postboot1_pointers": 260159,
+          "osdover_pointers": 98223,
+          "osdover_pointers_outside_selected_text_copy": 1,
+          "outside_text_copy_entries": [
+            {
+              "language": 28,
+              "id": 3437,
+              "resource_offset": 5328644
+            }
+          ],
+          "xlr_license": {
+            "heading_id": 5762,
+            "version_copyright_id": 5763,
+            "language_tables_with_both": 29,
+            "notice_postboot1_offset": 2492976
+          },
+          "text_table_pairs_verified": 29,
+          "english_examples": [
+            {
+              "id": 16,
+              "resource_offset": 5329358,
+              "text": "Image Stabilizer"
+            },
+            {
+              "id": 2127,
+              "resource_offset": 5442836,
+              "text": "Online Manual"
+            },
+            {
+              "id": 2392,
+              "resource_offset": 5458014,
+              "text": "Read LUT File"
+            }
+          ],
+          "text_stage": [
+            95389696,
+            262144
+          ],
+          "index_stage": [
+            95651840,
+            102400
+          ],
+          "switch": {
+            "status": "DISASM_VERIFIED",
+            "component": "postboot1",
+            "isa": "T32",
+            "span": [
+              928012,
+              928046
+            ],
+            "sha256": "8300e4d5982ca5f1862e65e9967d247971dfd9b38ad26154f97b32f1331f960f",
+            "instructions": [
+              {
+                "offset": 928038,
+                "instruction": "cmp r5, #29"
+              },
+              {
+                "offset": 928042,
+                "instruction": "tbb [pc, r5]"
+              }
+            ]
+          },
+          "copies": {
+            "status": "DISASM_VERIFIED",
+            "component": "postboot1",
+            "isa": "T32",
+            "span": [
+              928242,
+              928272
+            ],
+            "sha256": "f6983ee7bc1423d4d2391e53859c3a237ab9f5a406a6ae392acfc2cffaf4a359",
+            "instructions": [
+              {
+                "offset": 928242,
+                "instruction": "mov.w r2, #262144"
+              },
+              {
+                "offset": 928252,
+                "instruction": "bl 0xff327b8c"
+              },
+              {
+                "offset": 928260,
+                "instruction": "mov.w r2, #102400"
+              },
+              {
+                "offset": 928264,
+                "instruction": "bl 0xff327b8c"
+              }
+            ]
+          },
+          "readers": {
+            "language_index": {
+              "status": "DISASM_VERIFIED",
+              "component": "postboot1",
+              "isa": "T32",
+              "span": [
+                928520,
+                928526
+              ],
+              "sha256": "65cce68e67278eaf11adc29c04e71a07d337f9cd133650f832d0598b13389867",
+              "instructions": [
+                {
+                  "offset": 928522,
+                  "instruction": "ldrb r0, [r0, #0]"
+                }
+              ]
+            },
+            "code_unit": {
+              "status": "DISASM_VERIFIED",
+              "component": "postboot1",
+              "isa": "T32",
+              "span": [
+                928526,
+                928576
+              ],
+              "sha256": "e99c96cda27d5ad58d5472321c46477500e62cd8eb69d02e2d42e1a9553aaf9a",
+              "instructions": [
+                {
+                  "offset": 928526,
+                  "instruction": "movw r2, #12357"
+                },
+                {
+                  "offset": 928546,
+                  "instruction": "ldr.w r0, [r3, r0, lsl #2]"
+                },
+                {
+                  "offset": 928550,
+                  "instruction": "cmp.w r0, #251658240"
+                },
+                {
+                  "offset": 928570,
+                  "instruction": "ldrh.w r0, [r0, r1, lsl #1]"
+                }
+              ]
+            },
+            "string_pointer": {
+              "status": "DISASM_VERIFIED",
+              "component": "postboot1",
+              "isa": "T32",
+              "span": [
+                928576,
+                928622
+              ],
+              "sha256": "eadf35c97515e1a00dc806e143dc4a0e0642835c01547d744de8c9d8fa146d72",
+              "instructions": [
+                {
+                  "offset": 928576,
+                  "instruction": "movw r1, #12357"
+                },
+                {
+                  "offset": 928596,
+                  "instruction": "ldr.w r0, [r2, r0, lsl #2]"
+                },
+                {
+                  "offset": 928600,
+                  "instruction": "cmp.w r0, #251658240"
+                },
+                {
+                  "offset": 928614,
+                  "instruction": "subs r0, r0, r1"
+                },
+                {
+                  "offset": 928618,
+                  "instruction": "add r0, r1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "osddata": {
+        "program_descriptor_offset": 11855400,
+        "logical_storage_range": [
+          1102577664,
+          1112932352
+        ],
+        "fdl_markers": [],
+        "whole_component_resident_ram": "UNKNOWN"
+      }
+    },
+    "font_work_buffer": {
+      "address_operand": 2243237888,
+      "as_domain_2": 95754240,
+      "status_domain_1_to_2": 0
+    },
+    "ordinary_calls": [
+      {
+        "from": "postboot1",
+        "to": "program",
+        "isa": "T32",
+        "kind": "bl",
+        "call_offset": 103646,
+        "target_component_offset": 3782940
+      },
+      {
+        "from": "postboot1",
+        "to": "program",
+        "isa": "T32",
+        "kind": "bl",
+        "call_offset": 155222,
+        "target_component_offset": 3132840
+      },
+      {
+        "from": "postboot1",
+        "to": "program",
+        "isa": "T32",
+        "kind": "bl",
+        "call_offset": 928252,
+        "target_component_offset": 1342348
+      },
+      {
+        "from": "postboot1",
+        "to": "program",
+        "isa": "T32",
+        "kind": "bl",
+        "call_offset": 928264,
+        "target_component_offset": 1342348
+      },
+      {
+        "from": "postboot3",
+        "to": "program",
+        "isa": "A32",
+        "kind": "bl",
+        "call_offset": 1121620,
+        "target_component_offset": 5896912
+      }
+    ],
+    "interworking_encoding_census": {
+      "postboot1": {
+        "aligned_complete_literal_forms": 0,
+        "targets_in_program_link_range": 0
+      },
+      "postboot3": {
+        "aligned_complete_literal_forms": 3,
+        "targets_in_program_link_range": 3
+      },
+      "postboot5": {
+        "aligned_complete_literal_forms": 1,
+        "targets_in_program_link_range": 1
+      }
+    },
+    "named_dynamic_import_table": "UNKNOWN"
+  },
+  "address_domains": {
+    "table_offset": 12485464,
+    "table_sha256": "c3fa58c50b89d365eca35f60f7c6cab3a2d09df2fd16dd5fc300f8cd7261d58b",
+    "views": {
+      "1": {
+        "name": "内存资源描述符视图",
+        "vendor_physical_bus_name": "UNKNOWN"
+      },
+      "2": {
+        "name": "CPU 缓存视图",
+        "loader_attribute": 89094,
+        "cache_path": [
+          {
+            "component": "program",
+            "site_va": 4777358,
+            "target_va": 5028324,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 4777364,
+            "target_va": 5994098,
+            "kind": "bl"
+          }
+        ]
+      },
+      "3": {
+        "name": "CPU 非缓存/共享视图",
+        "loader_attribute": 72706,
+        "dsb_path": [
+          {
+            "component": "program",
+            "site_va": 4777372,
+            "target_va": 5028346,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 4777380,
+            "target_va": 5994220,
+            "kind": "bl"
+          }
+        ],
+        "dsb": [
+          {
+            "offset": 4749036,
+            "instruction": "dsb sy"
+          }
+        ]
+      }
+    },
+    "loader_l1_attribute_ranges": [
+      [
+        0,
+        370147328,
+        89094
+      ],
+      [
+        370147328,
+        1879048192,
+        72706
+      ],
+      [
+        1879048192,
+        2147483648,
+        8194
+      ],
+      [
+        2147483648,
+        4294967296,
+        72706
+      ]
+    ],
+    "core": 3699724,
+    "wrapper_by_direction": {
+      "2→3": 3699826,
+      "3→2": 3699834,
+      "2→1": 3699842,
+      "1→2": 3699850,
+      "3→1": 3699858,
+      "1→3": 3699866
+    },
+    "core_wrapper_edges": [
+      [
+        3699832,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3699840,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3699848,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3699856,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3699864,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3699872,
+        3699724,
+        "T16",
+        "B.n"
+      ],
+      [
+        3887542,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        3887580,
+        3699866,
+        "T32",
+        "BL"
+      ],
+      [
+        3887594,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        3968568,
+        3699866,
+        "T32",
+        "BL"
+      ],
+      [
+        3968580,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        5028000,
+        3699826,
+        "T32",
+        "BL"
+      ],
+      [
+        5028042,
+        3699834,
+        "T32",
+        "BL"
+      ],
+      [
+        5028082,
+        3699842,
+        "T32",
+        "BL"
+      ],
+      [
+        5028096,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        5028132,
+        3699850,
+        "T32",
+        "BL"
+      ],
+      [
+        5028146,
+        3699866,
+        "T32",
+        "BL"
+      ],
+      [
+        5028182,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        5028196,
+        3699842,
+        "T32",
+        "BL"
+      ],
+      [
+        5028232,
+        3699866,
+        "T32",
+        "BL"
+      ],
+      [
+        5028246,
+        3699850,
+        "T32",
+        "BL"
+      ],
+      [
+        5028282,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        5028296,
+        3699842,
+        "T32",
+        "BL"
+      ],
+      [
+        5028328,
+        3699842,
+        "T32",
+        "BL"
+      ],
+      [
+        5028350,
+        3699858,
+        "T32",
+        "BL"
+      ],
+      [
+        5028398,
+        3699866,
+        "T32",
+        "BL"
+      ],
+      [
+        5028412,
+        3699850,
+        "T32",
+        "BL"
+      ]
+    ],
+    "expansion_target_vas": [
+      3699724,
+      3699826,
+      3699834,
+      3699842,
+      3699850,
+      3699858,
+      3699866,
+      3737972,
+      3887520,
+      3887564,
+      3887588,
+      3968564,
+      3968576,
+      4018082,
+      4018116,
+      4019636,
+      5026064,
+      5026072,
+      5026076,
+      5027992,
+      5028034,
+      5028074,
+      5028124,
+      5028174,
+      5028224,
+      5028274,
+      5028324,
+      5028346,
+      5028368,
+      5028392,
+      6120300,
+      6120304,
+      16756084,
+      16756088,
+      16756112,
+      21357080,
+      21357084,
+      21357088,
+      21903608,
+      23046212,
+      23046216
+    ],
+    "edge_count": 1235,
+    "edge_counts_by_component": {
+      "program": 443,
+      "postboot1": 128,
+      "postboot2": 0,
+      "postboot3": 422,
+      "postboot4": 0,
+      "postboot5": 242
+    },
+    "edge_sha256": "79d8b88a4a8303da44f7b6d74244abbfe3280d90c9323d20fb2f9d572cabdcae",
+    "edge_digest_order": "sorted <IIBB site, target, A32/Thumb=0/1, B.n/B.w/BL/BLX/CBZ-CBNZ=0/1/2/3/4",
+    "excluded": [
+      {
+        "site_va": 5027198,
+        "reason": "A32 NOP second halfword"
+      },
+      {
+        "site_va": 2446520,
+        "reason": "A32 BL preserves ARM state for a Thumb target"
+      }
+    ],
+    "absolute_pointer_candidates_by_component": {
+      "program": 0,
+      "postboot1": 0,
+      "postboot2": 0,
+      "postboot3": 0,
+      "postboot4": 0,
+      "postboot5": 0
+    },
+    "dynamic_indirect_targets": "UNKNOWN",
+    "consumers": {
+      "pl330": {
+        "choose_cpu_view": [
+          {
+            "component": "program",
+            "site_va": 5026712,
+            "target_va": 3391640,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 5026724,
+            "target_va": 3391640,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 5026740,
+            "target_va": 3425660,
+            "kind": "bl"
+          }
+        ],
+        "normalize_resource_view": [
+          {
+            "component": "program",
+            "site_va": 2758004,
+            "target_va": 5028274,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 2758022,
+            "target_va": 5028274,
+            "kind": "bl"
+          }
+        ],
+        "reenter_cpu_view": [
+          {
+            "component": "program",
+            "site_va": 3391642,
+            "target_va": 5028224,
+            "kind": "b.w"
+          },
+          {
+            "component": "program",
+            "site_va": 5028232,
+            "target_va": 3699866,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 5028246,
+            "target_va": 3699850,
+            "kind": "bl"
+          }
+        ],
+        "second_submit": [
+          {
+            "component": "program",
+            "site_va": 2758088,
+            "target_va": 3425660,
+            "kind": "bl"
+          }
+        ],
+        "backend_submit": [
+          {
+            "component": "program",
+            "site_va": 3425728,
+            "target_va": 3296342,
+            "kind": "b.w"
+          }
+        ],
+        "request_reads": [
+          {
+            "offset": 2051742,
+            "instruction": "ldr r1, [r4, #8]"
+          },
+          {
+            "offset": 2051784,
+            "instruction": "ldr r1, [r4, #12]"
+          }
+        ],
+        "register_selectors": [
+          {
+            "offset": 2051726,
+            "instruction": "movs r7, #0"
+          },
+          {
+            "offset": 2051740,
+            "instruction": "str r7, [sp, #80]"
+          },
+          {
+            "offset": 2051764,
+            "instruction": "mov.w ip, #2"
+          },
+          {
+            "offset": 2051780,
+            "instruction": "str.w ip, [sp, #80]"
+          }
+        ],
+        "dmamov": [
+          {
+            "offset": 2046312,
+            "instruction": "movs r2, #188"
+          },
+          {
+            "offset": 2046314,
+            "instruction": "strb r2, [r3, #0]"
+          },
+          {
+            "offset": 2046318,
+            "instruction": "ldrb r2, [r0, #4]"
+          },
+          {
+            "offset": 2046320,
+            "instruction": "strb r2, [r3, #1]"
+          }
+        ],
+        "backend_encoder_edges": [
+          {
+            "component": "program",
+            "site_va": 3296940,
+            "target_va": 3291494,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 3296982,
+            "target_va": 3291494,
+            "kind": "bl"
+          }
+        ],
+        "commands": [
+          {
+            "register": "SAR",
+            "request_word_offset": 8,
+            "prefix": [
+              188,
+              0
+            ]
+          },
+          {
+            "register": "DAR",
+            "request_word_offset": 12,
+            "prefix": [
+              188,
+              2
+            ]
+          }
+        ]
+      },
+      "image": [
+        {
+          "component": "postboot1",
+          "site_va": 16168838,
+          "target_va": 3887564,
+          "kind": "bl"
+        },
+        {
+          "component": "postboot1",
+          "site_va": 16168872,
+          "target_va": 4378294,
+          "kind": "bl"
+        },
+        {
+          "component": "postboot1",
+          "site_va": 16168906,
+          "target_va": 3887588,
+          "kind": "bl"
+        }
+      ],
+      "image_clear_va": 16168856,
+      "fdl_address_conversion": [
+        {
+          "component": "postboot1",
+          "site_va": 16159966,
+          "target_va": 5028124,
+          "kind": "bl"
+        }
+      ],
+      "coprocessor_buffer_bounds_va": [
+        2587560,
+        2587570
+      ],
+      "coprocessor_sram_view": "UNKNOWN",
+      "load": {
+        "calls": [
+          {
+            "component": "program",
+            "site_va": 3086840,
+            "target_va": 5027992,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 3086848,
+            "target_va": 5027992,
+            "kind": "bl"
+          },
+          {
+            "component": "program",
+            "site_va": 3086872,
+            "target_va": 5027992,
+            "kind": "bl"
+          }
+        ],
+        "modules": [
+          {
+            "component": "postboot1",
+            "arguments": [
+              75038720,
+              75587980,
+              77161868
+            ],
+            "results": [
+              {
+                "address": 75038720,
+                "status": 3
+              },
+              {
+                "address": 75587980,
+                "status": 3
+              },
+              {
+                "address": 77161868,
+                "status": 3
+              }
+            ]
+          },
+          {
+            "component": "postboot2",
+            "arguments": [
+              77463552,
+              77463552,
+              77463552
+            ],
+            "results": [
+              {
+                "address": 77463552,
+                "status": 3
+              },
+              {
+                "address": 77463552,
+                "status": 3
+              },
+              {
+                "address": 77463552,
+                "status": 3
+              }
+            ]
+          },
+          {
+            "component": "postboot3",
+            "arguments": [
+              77471744,
+              80754304,
+              89262400
+            ],
+            "results": [
+              {
+                "address": 77471744,
+                "status": 3
+              },
+              {
+                "address": 80754304,
+                "status": 3
+              },
+              {
+                "address": 89262400,
+                "status": 3
+              }
+            ]
+          },
+          {
+            "component": "postboot4",
+            "arguments": [
+              89268224,
+              89268224,
+              89268224
+            ],
+            "results": [
+              {
+                "address": 89268224,
+                "status": 3
+              },
+              {
+                "address": 89268224,
+                "status": 3
+              },
+              {
+                "address": 89268224,
+                "status": 3
+              }
+            ]
+          },
+          {
+            "component": "postboot5",
+            "arguments": [
+              89276416,
+              89323276,
+              90374572
+            ],
+            "results": [
+              {
+                "address": 89276416,
+                "status": 3
+              },
+              {
+                "address": 89323276,
+                "status": 3
+              },
+              {
+                "address": 90374572,
+                "status": 3
+              }
+            ]
+          }
+        ]
+      },
+      "linux_rtos_shared": [
+        {
+          "module": "/lib/modules/3.18.18/extra/cpu_iccdrv.ko",
+          "init_text_call_offset": 312,
+          "ioremap_file_offset": 7916,
+          "address": 2147487744,
+          "mapping_bytes": 4096,
+          "data_section_offset": 4,
+          "descriptor_relocation_init_offset": 916,
+          "argument_instruction_offsets": [
+            280,
+            296,
+            308
+          ],
+          "rtos_literal_site_va": 3646624,
+          "file_word_offsets": [
+            5604,
+            5888,
+            8528,
+            8824,
+            9812
+          ],
+          "rtos_writer_checks": [
+            {
+              "offset": 2401450,
+              "instruction": "strb r1, [r2, #4]"
+            }
+          ],
+          "domain": 3,
+          "domain_1_projection": 4096,
+          "lookup_status": 0
+        },
+        {
+          "module": "/lib/modules/3.18.18/extra/cpu_icsmdrv.ko",
+          "init_text_call_offset": 224,
+          "ioremap_file_offset": 1772,
+          "address": 2147491840,
+          "mapping_bytes": 8192,
+          "data_section_offset": 8,
+          "descriptor_relocation_init_offset": 608,
+          "argument_instruction_offsets": [
+            8,
+            184,
+            200,
+            220
+          ],
+          "rtos_literal_site_va": 3646892,
+          "file_word_offsets": [
+            2180,
+            2984
+          ],
+          "rtos_writer_checks": [
+            {
+              "offset": 2401734,
+              "instruction": "str r4, [r2, #0]"
+            }
+          ],
+          "domain": 3,
+          "domain_1_projection": 8192,
+          "lookup_status": 0
+        }
+      ]
+    }
+  },
+  "key_channels": {
+    "state_va": 40727132,
+    "state_initial_program_offset": 13288224,
+    "previous_sample_offset": 132,
+    "initial_previous_sample": 512,
+    "thresholds": {
+      "eep_fix_offset": 102400,
+      "ram_va": 44477682,
+      "rows": [
+        [
+          0,
+          148,
+          188,
+          224,
+          264,
+          300
+        ],
+        [
+          0,
+          168,
+          204,
+          244,
+          280,
+          320
+        ],
+        [
+          528,
+          568,
+          604,
+          644,
+          680,
+          1023
+        ],
+        [
+          512,
+          548,
+          588,
+          624,
+          664,
+          1023
+        ]
+      ],
+      "sha256_le16": "c7aede4426343d5dfe232367c0186abb3919dc502ab1dc975ab6516552fe0111",
+      "builder_vas": [
+        3026190,
+        3021012
+      ]
+    },
+    "adc_comparator": {
+      "function_va": 3028040,
+      "callsite_va": 3025620,
+      "argument_address": 44477654,
+      "scan_record_activation_field": 19,
+      "scan_record_active_values": [
+        9,
+        10,
+        11
+      ],
+      "output_offset": 31,
+      "downstream_va": 3022232,
+      "codes_high_order": [
+        4,
+        1,
+        3,
+        2,
+        5
+      ]
+    },
+    "pads": {
+      "table_va": 12650560,
+      "rows": [
+        [
+          0,
+          2131230720
+        ],
+        [
+          1,
+          2131230724
+        ],
+        [
+          2,
+          2131230728
+        ],
+        [
+          3,
+          2131230732
+        ],
+        [
+          4,
+          2131230736
+        ],
+        [
+          5,
+          2131230740
+        ],
+        [
+          6,
+          2131230744
+        ],
+        [
+          7,
+          2131230748
+        ],
+        [
+          8,
+          2131230752
+        ],
+        [
+          9,
+          2131230756
+        ],
+        [
+          10,
+          2131230760
+        ],
+        [
+          11,
+          2131230764
+        ],
+        [
+          12,
+          2131230768
+        ],
+        [
+          13,
+          2131230772
+        ],
+        [
+          14,
+          2131230776
+        ],
+        [
+          15,
+          2131230780
+        ],
+        [
+          16,
+          2131230784
+        ],
+        [
+          17,
+          2131230788
+        ],
+        [
+          18,
+          2131230792
+        ],
+        [
+          19,
+          2131230796
+        ],
+        [
+          20,
+          2131230800
+        ],
+        [
+          21,
+          2131230804
+        ],
+        [
+          22,
+          2131230808
+        ],
+        [
+          23,
+          2131230812
+        ],
+        [
+          24,
+          2131230816
+        ],
+        [
+          25,
+          2131230820
+        ],
+        [
+          26,
+          2131230824
+        ],
+        [
+          27,
+          2131230828
+        ],
+        [
+          28,
+          2131230832
+        ],
+        [
+          29,
+          2131230836
+        ],
+        [
+          30,
+          2131230840
+        ],
+        [
+          31,
+          2131230844
+        ],
+        [
+          32,
+          2131230848
+        ],
+        [
+          33,
+          2131230852
+        ],
+        [
+          34,
+          2131230856
+        ],
+        [
+          35,
+          2131230860
+        ],
+        [
+          36,
+          2131230864
+        ],
+        [
+          37,
+          2131230868
+        ],
+        [
+          38,
+          2131230872
+        ],
+        [
+          39,
+          2131230876
+        ],
+        [
+          40,
+          2131230880
+        ],
+        [
+          41,
+          2131230884
+        ],
+        [
+          42,
+          2131230888
+        ],
+        [
+          50,
+          2131231744
+        ],
+        [
+          51,
+          2131231748
+        ],
+        [
+          52,
+          2131231752
+        ],
+        [
+          53,
+          2131231756
+        ],
+        [
+          54,
+          2131231760
+        ],
+        [
+          55,
+          2131231764
+        ],
+        [
+          56,
+          2131231768
+        ],
+        [
+          57,
+          2131231772
+        ],
+        [
+          58,
+          2131231776
+        ],
+        [
+          100,
+          2131232768
+        ],
+        [
+          101,
+          2131232772
+        ],
+        [
+          102,
+          2131232776
+        ],
+        [
+          103,
+          2131232780
+        ],
+        [
+          104,
+          2131232784
+        ],
+        [
+          105,
+          2131232788
+        ],
+        [
+          106,
+          2131232792
+        ],
+        [
+          107,
+          2131232796
+        ],
+        [
+          108,
+          2131232800
+        ],
+        [
+          109,
+          2131232804
+        ],
+        [
+          110,
+          2131232808
+        ],
+        [
+          150,
+          2131233792
+        ],
+        [
+          151,
+          2131233796
+        ],
+        [
+          152,
+          2131233800
+        ],
+        [
+          153,
+          2131233804
+        ],
+        [
+          154,
+          2131233808
+        ],
+        [
+          155,
+          2131233812
+        ],
+        [
+          156,
+          2131233816
+        ],
+        [
+          157,
+          2131233820
+        ],
+        [
+          158,
+          2131233824
+        ],
+        [
+          159,
+          2131233828
+        ],
+        [
+          160,
+          2131233832
+        ],
+        [
+          161,
+          2131233836
+        ],
+        [
+          162,
+          2131233840
+        ],
+        [
+          163,
+          2131233844
+        ],
+        [
+          164,
+          2131233848
+        ],
+        [
+          165,
+          2131233852
+        ],
+        [
+          166,
+          2131233856
+        ],
+        [
+          167,
+          2131233860
+        ],
+        [
+          200,
+          2131234816
+        ],
+        [
+          201,
+          2131234820
+        ],
+        [
+          202,
+          2131234824
+        ],
+        [
+          203,
+          2131234828
+        ],
+        [
+          204,
+          2131234832
+        ],
+        [
+          205,
+          2131234836
+        ],
+        [
+          206,
+          2131234840
+        ],
+        [
+          207,
+          2131234844
+        ],
+        [
+          208,
+          2131234848
+        ],
+        [
+          209,
+          2131234852
+        ],
+        [
+          210,
+          2131234856
+        ],
+        [
+          211,
+          2131234860
+        ],
+        [
+          212,
+          2131234864
+        ],
+        [
+          213,
+          2131234868
+        ],
+        [
+          214,
+          2131234872
+        ],
+        [
+          215,
+          2131234876
+        ],
+        [
+          216,
+          2131234880
+        ],
+        [
+          217,
+          2131234884
+        ],
+        [
+          218,
+          2131234888
+        ],
+        [
+          219,
+          2131234892
+        ],
+        [
+          220,
+          2131234896
+        ],
+        [
+          221,
+          2131234900
+        ],
+        [
+          222,
+          2131234904
+        ],
+        [
+          223,
+          2131234908
+        ],
+        [
+          224,
+          2131234912
+        ],
+        [
+          225,
+          2131234916
+        ],
+        [
+          226,
+          2131234920
+        ],
+        [
+          227,
+          2131234924
+        ],
+        [
+          228,
+          2131234928
+        ],
+        [
+          229,
+          2131234932
+        ],
+        [
+          230,
+          2131234936
+        ],
+        [
+          231,
+          2131234940
+        ],
+        [
+          232,
+          2131234944
+        ],
+        [
+          233,
+          2131234948
+        ],
+        [
+          234,
+          2131234952
+        ],
+        [
+          250,
+          2131235840
+        ],
+        [
+          251,
+          2131235844
+        ],
+        [
+          252,
+          2131235848
+        ],
+        [
+          253,
+          2131235852
+        ],
+        [
+          254,
+          2131235856
+        ],
+        [
+          255,
+          2131235860
+        ],
+        [
+          300,
+          2131236864
+        ],
+        [
+          301,
+          2131236868
+        ],
+        [
+          302,
+          2131236872
+        ],
+        [
+          303,
+          2131236876
+        ],
+        [
+          304,
+          2131236880
+        ],
+        [
+          305,
+          2131236884
+        ],
+        [
+          350,
+          2131237888
+        ],
+        [
+          351,
+          2131237892
+        ],
+        [
+          352,
+          2131237896
+        ],
+        [
+          353,
+          2131237900
+        ],
+        [
+          354,
+          2131237904
+        ],
+        [
+          355,
+          2131237908
+        ],
+        [
+          356,
+          2131237912
+        ],
+        [
+          357,
+          2131237916
+        ],
+        [
+          358,
+          2131237920
+        ],
+        [
+          359,
+          2131237924
+        ],
+        [
+          360,
+          2131237928
+        ],
+        [
+          361,
+          2131237932
+        ],
+        [
+          362,
+          2131237936
+        ],
+        [
+          363,
+          2131237940
+        ],
+        [
+          364,
+          2131237944
+        ],
+        [
+          365,
+          2131237948
+        ],
+        [
+          366,
+          2131237952
+        ],
+        [
+          367,
+          2131237956
+        ],
+        [
+          368,
+          2131237960
+        ],
+        [
+          369,
+          2131237964
+        ],
+        [
+          370,
+          2131237968
+        ],
+        [
+          371,
+          2131237972
+        ],
+        [
+          372,
+          2131237976
+        ],
+        [
+          373,
+          2131237980
+        ],
+        [
+          400,
+          2131238912
+        ],
+        [
+          401,
+          2131238916
+        ],
+        [
+          402,
+          2131238920
+        ],
+        [
+          403,
+          2131238924
+        ],
+        [
+          404,
+          2131238928
+        ],
+        [
+          405,
+          2131238932
+        ],
+        [
+          406,
+          2131238936
+        ],
+        [
+          407,
+          2131238940
+        ],
+        [
+          408,
+          2131238944
+        ],
+        [
+          409,
+          2131238948
+        ],
+        [
+          410,
+          2131238952
+        ],
+        [
+          411,
+          2131238956
+        ],
+        [
+          412,
+          2131238960
+        ],
+        [
+          413,
+          2131238964
+        ],
+        [
+          414,
+          2131238968
+        ],
+        [
+          415,
+          2131238972
+        ],
+        [
+          416,
+          2131238976
+        ],
+        [
+          417,
+          2131238980
+        ],
+        [
+          418,
+          2131238984
+        ],
+        [
+          419,
+          2131238988
+        ],
+        [
+          420,
+          2131238992
+        ],
+        [
+          450,
+          2131239936
+        ],
+        [
+          451,
+          2131239940
+        ],
+        [
+          452,
+          2131239944
+        ],
+        [
+          453,
+          2131239948
+        ],
+        [
+          454,
+          2131239952
+        ],
+        [
+          455,
+          2131239956
+        ],
+        [
+          456,
+          2131239960
+        ],
+        [
+          457,
+          2131239964
+        ],
+        [
+          458,
+          2131239968
+        ],
+        [
+          459,
+          2131239972
+        ],
+        [
+          460,
+          2131239976
+        ],
+        [
+          461,
+          2131239980
+        ],
+        [
+          462,
+          2131239984
+        ],
+        [
+          463,
+          2131239988
+        ],
+        [
+          464,
+          2131239992
+        ],
+        [
+          465,
+          2131239996
+        ],
+        [
+          466,
+          2131240000
+        ],
+        [
+          467,
+          2131240004
+        ],
+        [
+          468,
+          2131240008
+        ],
+        [
+          469,
+          2131240012
+        ],
+        [
+          470,
+          2131240016
+        ],
+        [
+          471,
+          2131240020
+        ],
+        [
+          472,
+          2131240024
+        ],
+        [
+          473,
+          2131240028
+        ],
+        [
+          500,
+          2131240960
+        ],
+        [
+          501,
+          2131240964
+        ],
+        [
+          502,
+          2131240968
+        ],
+        [
+          503,
+          2131240972
+        ],
+        [
+          504,
+          2131240976
+        ],
+        [
+          505,
+          2131240980
+        ],
+        [
+          506,
+          2131240984
+        ],
+        [
+          507,
+          2131240988
+        ],
+        [
+          550,
+          2131241984
+        ],
+        [
+          551,
+          2131241988
+        ],
+        [
+          552,
+          2131241992
+        ],
+        [
+          553,
+          2131241996
+        ],
+        [
+          554,
+          2131242000
+        ],
+        [
+          555,
+          2131242004
+        ],
+        [
+          556,
+          2131242008
+        ],
+        [
+          557,
+          2131242012
+        ],
+        [
+          558,
+          2131242016
+        ],
+        [
+          559,
+          2131242020
+        ],
+        [
+          560,
+          2131242024
+        ],
+        [
+          561,
+          2131242028
+        ],
+        [
+          562,
+          2131242032
+        ],
+        [
+          563,
+          2131242036
+        ],
+        [
+          564,
+          2131242040
+        ],
+        [
+          565,
+          2131242044
+        ],
+        [
+          566,
+          2131242048
+        ],
+        [
+          600,
+          2131243008
+        ],
+        [
+          601,
+          2131243012
+        ],
+        [
+          602,
+          2131243016
+        ],
+        [
+          603,
+          2131243020
+        ],
+        [
+          604,
+          2131243024
+        ],
+        [
+          605,
+          2131243028
+        ],
+        [
+          606,
+          2131243032
+        ],
+        [
+          607,
+          2131243036
+        ],
+        [
+          608,
+          2131243040
+        ],
+        [
+          609,
+          2131243044
+        ]
+      ],
+      "sha256": "b46180dec59baab90d7f96179f91ceefba3fb673cd38d8bad8bb8502ca788b4f",
+      "used_index": 139,
+      "register_value": 2131237932,
+      "bit": 4,
+      "scan_record_field": 40,
+      "read_va": 3025456,
+      "checks": [
+        {
+          "offset": 1780272,
+          "instruction": "ldrh r0, [r0, #0]"
+        },
+        {
+          "offset": 1780276,
+          "instruction": "ubfx r0, r0, #4, #1"
+        }
+      ]
+    },
+    "ui_task": {
+      "entry_va": 2246218,
+      "route_vas": [
+        2246912,
+        2247788,
+        2248168
+      ],
+      "tbb_va": 2248188,
+      "first_message": 98305,
+      "target_vas": [
+        2248214,
+        2248220,
+        2248228,
+        2248236,
+        2248244,
+        2248254,
+        2248212,
+        2248266,
+        2248274,
+        2248212,
+        2248212,
+        2248212,
+        2248212,
+        2248212,
+        2248212,
+        2248212,
+        2248260,
+        2248212,
+        2248282
+      ],
+      "table_sha256": "c2d330ff7ec3c8d43907c8844a270c9d662111521260a55f523bb1f8e4a18c4e",
+      "dispatch_checks": [
+        {
+          "offset": 1003046,
+          "instruction": "bl 0xf4e60"
+        },
+        {
+          "offset": 1003054,
+          "instruction": "bl 0x1b3024"
+        }
+      ]
+    },
+    "channel_3": {
+      "message": 98307,
+      "receiver_va": 2248228,
+      "dispatch_va": 2248288,
+      "selector_payload_offset": 1,
+      "routes": [
+        {
+          "code": 1,
+          "target_va": 5450080,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        },
+        {
+          "code": 118,
+          "target_va": 2391606,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        },
+        {
+          "code": 169,
+          "target_va": 5449464,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        },
+        {
+          "code": 170,
+          "target_va": 5449474,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        },
+        {
+          "code": 171,
+          "target_va": 5450000,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        },
+        {
+          "code": 175,
+          "target_va": 3035908,
+          "passes_pointer": true,
+          "scalar_payload_offset": null
+        },
+        {
+          "code": 228,
+          "target_va": 3563652,
+          "passes_pointer": true,
+          "scalar_payload_offset": null
+        },
+        {
+          "code": 239,
+          "target_va": 5450096,
+          "passes_pointer": false,
+          "scalar_payload_offset": 3
+        }
+      ]
+    },
+    "channel_4": {
+      "message": 98308,
+      "receiver_va": 2248236,
+      "handler_va": 3026980,
+      "sender_va": 5585812,
+      "mask_table_va": 13059452,
+      "mask_table_sha256": "c7e4bd8cd3ae9f89973f54667dd6d6e729fb2a59d402a498ceeb7b8b2d4f71e3",
+      "checks": [
+        {
+          "offset": 1781800,
+          "instruction": "cmp r0, #44"
+        },
+        {
+          "offset": 1781804,
+          "instruction": "cmp r0, #255"
+        },
+        {
+          "offset": 1781822,
+          "instruction": "ldrb.w r3, [r2, r1, lsl #3]"
+        },
+        {
+          "offset": 1781834,
+          "instruction": "ldr r0, [r0, #4]"
+        },
+        {
+          "offset": 1781846,
+          "instruction": "cmp r1, #19"
+        },
+        {
+          "offset": 1781852,
+          "instruction": "b.w 0x1b360e"
+        }
+      ],
+      "mask_rows": [
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          10,
+          32
+        ],
+        [
+          13,
+          64
+        ],
+        [
+          113,
+          512
+        ],
+        [
+          114,
+          256
+        ],
+        [
+          115,
+          1024
+        ],
+        [
+          116,
+          2048
+        ],
+        [
+          44,
+          64
+        ],
+        [
+          68,
+          4096
+        ],
+        [
+          70,
+          8192
+        ],
+        [
+          69,
+          16384
+        ],
+        [
+          73,
+          32768
+        ],
+        [
+          72,
+          65536
+        ],
+        [
+          75,
+          131072
+        ],
+        [
+          76,
+          262144
+        ]
+      ],
+      "clear_code": 255,
+      "one_shot_code": 44,
+      "publisher_va": 3028494
+    },
+    "physical_key_labels": "UNKNOWN",
+    "resistor_calibration": "NOT_RUN"
+  },
+  "runtime_evidence": {
+    "hardware_trace": "NOT_RUN",
+    "guest_execution_this_probe": "NOT_RUN",
+    "minimum_free_stack": "UNKNOWN",
+    "warm_restart_retention": "UNKNOWN",
+    "cross_core_cache_coherence": "UNKNOWN",
+    "resident_postboot_set": "UNKNOWN"
+  }
+}

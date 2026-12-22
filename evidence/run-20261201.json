@@ -1,0 +1,2953 @@
+{
+  "observed_at": "2026-12-01T18:06:02+08:00",
+  "environment": {
+    "os": "Linux",
+    "release": "7.3.5-arch1-1",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "qemu": "QEMU emulator version 11.1.3",
+    "assembler": "GNU assembler (GNU Binutils) 2.47.20260726",
+    "ffprobe": "ffprobe version n9.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "curl": "curl 8.23.0 (x86_64-pc-linux-gnu) libcurl/8.23.0 OpenSSL/4.1.0 zlib/1.4 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.2",
+    "unzip": "UnZip 6.00 of 20 April 2009, by Info-ZIP.  Maintained by C. Spieler.  Send"
+  },
+  "working_directory": "/home/user/github-project/lumix/s1/lumix-s1",
+  "body_tests": "NOT_RUN",
+  "runs": {
+    "firmware": {
+      "status": "OFFLINE_VERIFIED",
+      "model": "DC-S1",
+      "firmware": "2.4",
+      "sample": "Panasonic official distribution",
+      "command": "\"$py\" inspect_firmware.py firmware/S1___V24.zip",
+      "exit": 0,
+      "result": {
+        "filename": "S1___V24.zip",
+        "size_bytes": 88129170,
+        "sha256": "a4bb56afe92ce767b5d12b9a03d29482106ff9ee84106811a7d84a6b303d0883",
+        "entries": [
+          {
+            "name": "S1___V24.bin",
+            "size_bytes": 90226176,
+            "sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd"
+          }
+        ]
+      },
+      "source": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/ff/dl/s1.html",
+      "vendor_signature": "NOT_RUN"
+    },
+    "qemu": {
+      "status": "QEMU_VERIFIED",
+      "model": "generic ARM virt-11.1",
+      "firmware": null,
+      "sample": "project qemu/serial.S, Cortex-A15, TCG, 1 vCPU, 128 MiB",
+      "command": "\"$py\" qemu/smoke.py",
+      "exit": 0,
+      "result": "S1LAB_ARM_VIRT_OK"
+    },
+    "qemu_timeout": {
+      "status": "QEMU_VERIFIED",
+      "model": "generic ARM virt-11.1",
+      "firmware": null,
+      "sample": "same serial.S, host timeout exercised",
+      "command": "\"$py\" qemu/smoke.py --timeout 0.000001",
+      "exit": 124,
+      "result": "",
+      "stderr": "QEMU timeout after 1e-06 s"
+    },
+    "modes": {
+      "status": "OFFICIAL",
+      "model": "DC-S1",
+      "mode_families": 35,
+      "recording_on_body": "NOT_RUN",
+      "examples": [
+        {
+          "status": "OFFICIAL",
+          "model": "DC-S1",
+          "firmware": "2.4",
+          "sample": "Panasonic regional manuals",
+          "command": "\"$py\" shooting_modes.py --firmware 2.4 --mode mov-6k --sfu2 --fps 24",
+          "exit": 0,
+          "result": {
+            "model": "DC-S1",
+            "region": "NA",
+            "firmware": "2.4",
+            "sfu2_active": true,
+            "system": "NTSC",
+            "status": "OFFICIAL",
+            "modes": [
+              {
+                "id": "mov-6k",
+                "since": "2.0",
+                "sfu2": "是",
+                "path": "card",
+                "area": "FULL",
+                "resolution": "5952×3968",
+                "aspect": "3:2",
+                "sampling": "4:2:0",
+                "bits": "10",
+                "mbps": "200",
+                "codec": "MOV HEVC",
+                "reason": "全幅 3:2、可留上下裁切余量，单次 15 分钟",
+                "fps": [
+                  {
+                    "capture": "24",
+                    "output": "24"
+                  }
+                ],
+                "sources": [
+                  "https://help.na.panasonic.com/wp-content/uploads/2024/02/DCS1_DVQP1869ZA_V09.00_ENG.pdf#page=576",
+                  "https://help.na.panasonic.com/wp-content/uploads/2024/02/DCS1_DVQP1869ZA_V09.00_ENG.pdf#page=577",
+                  "https://help.na.panasonic.com/wp-content/uploads/2024/02/DCS1_DVQP1869ZA_V09.00_ENG.pdf#page=578"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "status": "OFFICIAL",
+          "model": "DC-S1",
+          "firmware": "2.4",
+          "sample": "Panasonic regional manuals",
+          "command": "\"$py\" shooting_modes.py --firmware 2.4 --mode mov-6k",
+          "exit": 1,
+          "result": {
+            "model": "DC-S1",
+            "region": "NA",
+            "firmware": "2.4",
+            "sfu2_active": false,
+            "system": "NTSC",
+            "status": "OFFICIAL",
+            "modes": []
+          },
+          "stderr": "No documented mode matches these firmware, activation and recording conditions"
+        },
+        {
+          "status": "OFFICIAL",
+          "model": "DC-S1",
+          "firmware": "1.2",
+          "sample": "Panasonic regional manuals",
+          "command": "\"$py\" shooting_modes.py --firmware 1.2 --region EU --mode mov-4k8 --sfu2 --fps 50",
+          "exit": 0,
+          "result": {
+            "model": "DC-S1",
+            "region": "EU",
+            "firmware": "1.2",
+            "sfu2_active": true,
+            "system": null,
+            "status": "OFFICIAL",
+            "modes": [
+              {
+                "id": "mov-4k8",
+                "since": "1.2",
+                "sfu2": "是",
+                "path": "card",
+                "area": "APS-C",
+                "resolution": "3840×2160",
+                "aspect": "16:9",
+                "sampling": "4:2:0",
+                "bits": "8",
+                "mbps": "150",
+                "codec": "MOV AVC",
+                "reason": "LPCM，高帧率下 8-bit，单次 29分59秒",
+                "fps": [
+                  {
+                    "capture": "50",
+                    "output": "50"
+                  }
+                ],
+                "sources": [
+                  "https://tda.panasonic-europe-service.com/docs/1524932804-6011-C7F19B7195C945BD2DF58F09956583F4563558C9/tsn3/data/ALL/DCS1E/OI/1001495/dvqp1874za.pdf#page=528",
+                  "https://tda.panasonic-europe-service.com/docs/1524932804-6011-C7F19B7195C945BD2DF58F09956583F4563558C9/tsn3/data/ALL/DCS1E/OI/1001495/dvqp1874za.pdf#page=529",
+                  "https://tda.panasonic-europe-service.com/docs/1524932804-6011-C7F19B7195C945BD2DF58F09956583F4563558C9/tsn3/data/ALL/DCS1E/OI/1001495/dvqp1874za.pdf#page=235"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "status": "OFFICIAL",
+          "model": "DC-S1",
+          "firmware": "2.1",
+          "sample": "Panasonic regional manuals",
+          "command": "\"$py\" shooting_modes.py --firmware 2.1 --path assist --sfu2 --mode assist-4k --fps 60",
+          "exit": 0,
+          "result": {
+            "model": "DC-S1",
+            "region": "NA",
+            "firmware": "2.1",
+            "sfu2_active": true,
+            "system": "NTSC",
+            "status": "OFFICIAL",
+            "modes": [
+              {
+                "id": "assist-4k",
+                "since": "2.1",
+                "sfu2": "是",
+                "path": "assist",
+                "area": "APS-C",
+                "resolution": "4128×2176",
+                "aspect": "17:9",
+                "sampling": "RAW",
+                "bits": "12",
+                "mbps": "外录决定",
+                "codec": "HDMI RAW → Blackmagic RAW",
+                "reason": "Video Assist 12G HDR，与录机确认所选模式",
+                "fps": [
+                  {
+                    "capture": "60",
+                    "output": "60"
+                  }
+                ],
+                "sources": [
+                  "https://help.na.panasonic.com/wp-content/uploads/2024/02/DCS1_DVQP1869ZA_V09.00_ENG.pdf#page=588",
+                  "https://help.na.panasonic.com/wp-content/uploads/2024/02/DCS1_DVQP1869ZA_V09.00_ENG.pdf#page=601"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "vlt": {
+      "status": "OFFLINE_VERIFIED",
+      "model": "Panasonic VariCam library file; DC-S1 naming rules",
+      "firmware": "DC-S1 1.2+ with SFU2, body NOT_RUN",
+      "sample": "Nicest 709 E-L.vlt",
+      "command": "\"$py\" inspect_vlt.py ../.cache/dc-s1/NICE709.vlt --probe 256 0 0 --cube ../build/nice709.cube --chart ../build/nice709.ppm",
+      "exit": 0,
+      "result": {
+        "filename": "NICE709.vlt",
+        "s1_filename_ok": true,
+        "grid_size": 17,
+        "rgb_rows": 4913,
+        "min_value": 256,
+        "max_value": 3763,
+        "input_rgb": [
+          256,
+          0,
+          0
+        ],
+        "output_rgb": [
+          295.0,
+          256.0,
+          256.0
+        ],
+        "chart": "/home/user/github-project/lumix/s1/build/nice709.ppm",
+        "cube": "/home/user/github-project/lumix/s1/build/nice709.cube"
+      },
+      "sha256": "b7f2a7ee8f1afbee3c41da4f74dc890beebab65d469fcbd5d493a984b1931524",
+      "source": "https://pro-av.panasonic.net/en/cinema_camera_varicam_eva/support/lut/index.html",
+      "batch": {
+        "count": 35,
+        "valid_grids_original_names": 35,
+        "valid_camera_names_original": 0,
+        "valid_with_short_names": 35,
+        "test": "test_offline.OfflineTests.test_panasonic_vlt_library"
+      },
+      "ffmpeg_cube_probes": [
+        {
+          "rgb16": [
+            0,
+            0,
+            0
+          ],
+          "output_rgb16": [
+            4096,
+            4096,
+            4096
+          ],
+          "max_error_codes": 1
+        },
+        {
+          "rgb16": [
+            65535,
+            0,
+            0
+          ],
+          "output_rgb16": [
+            60221,
+            4096,
+            10258
+          ],
+          "max_error_codes": 1
+        },
+        {
+          "rgb16": [
+            0,
+            65535,
+            0
+          ],
+          "output_rgb16": [
+            4096,
+            60221,
+            46314
+          ],
+          "max_error_codes": 1
+        },
+        {
+          "rgb16": [
+            0,
+            0,
+            65535
+          ],
+          "output_rgb16": [
+            4096,
+            51211,
+            60221
+          ],
+          "max_error_codes": 1
+        },
+        {
+          "rgb16": [
+            65535,
+            65535,
+            65535
+          ],
+          "output_rgb16": [
+            59645,
+            59661,
+            59677
+          ],
+          "max_error_codes": 1
+        },
+        {
+          "rgb16": [
+            12345,
+            32768,
+            50123
+          ],
+          "output_rgb16": [
+            4096,
+            28832,
+            55691
+          ],
+          "max_error_codes": 6
+        }
+      ]
+    },
+    "flash": [
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "M",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/200",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": true,
+          "reasons": [],
+          "reduced_gn_at_320": false,
+          "effective_gn_m": 16.0,
+          "nominal_distance_m": 4.0,
+          "flash_exposure_ev": 0.0
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --seconds 1/500",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "M",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/500",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": false,
+          "reasons": [
+            "above_normal_sync"
+          ],
+          "reduced_gn_at_320": false,
+          "effective_gn_m": null,
+          "nominal_distance_m": null,
+          "flash_exposure_ev": null
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --shutter electronic",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "M",
+          "shutter": "electronic",
+          "inputs": {
+            "seconds": "1/200",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": false,
+          "reasons": [
+            "electronic_shutter"
+          ],
+          "reduced_gn_at_320": false,
+          "effective_gn_m": null,
+          "nominal_distance_m": null,
+          "flash_exposure_ev": null
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --since 1 --recycle 2",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "M",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/200",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 1.0,
+            "recycle_s": 2.0,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": false,
+          "reasons": [
+            "recycling"
+          ],
+          "reduced_gn_at_320": false,
+          "effective_gn_m": null,
+          "nominal_distance_m": null,
+          "flash_exposure_ev": null
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --mode P --seconds 1/320",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "P",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/320",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/250",
+          "fires": false,
+          "reasons": [
+            "above_normal_sync"
+          ],
+          "reduced_gn_at_320": false,
+          "effective_gn_m": null,
+          "nominal_distance_m": null,
+          "flash_exposure_ev": null
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --mode S --seconds 1/320",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "S",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/320",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": null
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": true,
+          "reasons": [],
+          "reduced_gn_at_320": true,
+          "effective_gn_m": null,
+          "nominal_distance_m": null,
+          "flash_exposure_ev": null
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "model": "DC-S1 normal single-pulse model",
+        "firmware": "base manual",
+        "sample": "assumed flash, default ISO100 GN32, quarter power",
+        "command": "\"$py\" flash_sim.py --seconds 1/320 --gn-at-320 24",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "model": "DC-S1",
+          "mode": "M",
+          "shutter": "mechanical",
+          "inputs": {
+            "seconds": "1/320",
+            "gn_iso100_m": 32,
+            "aperture": 4,
+            "iso": 100,
+            "power": "1/4",
+            "distance_m": 4,
+            "since_s": 3,
+            "recycle_s": 2,
+            "gn_at_320_iso100_m": 24.0
+          },
+          "normal_sync_limit_s": "1/320",
+          "fires": true,
+          "reasons": [],
+          "reduced_gn_at_320": true,
+          "effective_gn_m": 12.0,
+          "nominal_distance_m": 3.0,
+          "flash_exposure_ev": -0.83
+        }
+      }
+    ],
+    "synthetic_wedge": {
+      "status": "SIMULATED",
+      "model": "host synthetic linear wedge",
+      "firmware": null,
+      "sample": "14 one-stop patches, balanced +/-4 codes, black=64, white=4095",
+      "command": "\"$py\" image_analysis.py demo ../build/step-wedge.png",
+      "exit": 0,
+      "result": {
+        "file": "step-wedge.png",
+        "black": 64,
+        "white": 4095,
+        "snr_threshold": 2,
+        "first_clipped_ev": 0,
+        "usable_centres_ev": [
+          -9,
+          -1
+        ],
+        "span_ev": 8,
+        "patches": [
+          {
+            "ev": -12,
+            "mean": 65.0,
+            "noise_sd": 4.0,
+            "snr": 0.25,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -11,
+            "mean": 66.0,
+            "noise_sd": 4.0,
+            "snr": 0.5,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -10,
+            "mean": 68.0,
+            "noise_sd": 4.0,
+            "snr": 1.0,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -9,
+            "mean": 72.0,
+            "noise_sd": 4.0,
+            "snr": 2.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -8,
+            "mean": 80.0,
+            "noise_sd": 4.0,
+            "snr": 4.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -7,
+            "mean": 96.0,
+            "noise_sd": 4.0,
+            "snr": 8.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -6,
+            "mean": 128.0,
+            "noise_sd": 4.0,
+            "snr": 16.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -5,
+            "mean": 192.0,
+            "noise_sd": 4.0,
+            "snr": 32.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -4,
+            "mean": 320.0,
+            "noise_sd": 4.0,
+            "snr": 64.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -3,
+            "mean": 576.0,
+            "noise_sd": 4.0,
+            "snr": 128.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -2,
+            "mean": 1088.0,
+            "noise_sd": 4.0,
+            "snr": 256.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -1,
+            "mean": 2112.0,
+            "noise_sd": 4.0,
+            "snr": 512.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": 0,
+            "mean": 4095.0,
+            "noise_sd": 0.0,
+            "snr": null,
+            "clipped_fraction": 1.0,
+            "usable": false
+          },
+          {
+            "ev": 1,
+            "mean": 4095.0,
+            "noise_sd": 0.0,
+            "snr": null,
+            "clipped_fraction": 1.0,
+            "usable": false
+          }
+        ],
+        "status": "SIMULATED"
+      }
+    },
+    "wedge_snr4": {
+      "status": "SIMULATED",
+      "model": "host synthetic linear wedge",
+      "firmware": null,
+      "sample": "same PNG, SNR threshold=4",
+      "command": "\"$py\" image_analysis.py wedge ../build/step-wedge.png --patches 14 --first-ev -12 --step-ev 1 --black 64 --white 4095 --snr 4",
+      "exit": 0,
+      "result": {
+        "file": "step-wedge.png",
+        "black": 64.0,
+        "white": 4095.0,
+        "snr_threshold": 4.0,
+        "first_clipped_ev": 0.0,
+        "usable_centres_ev": [
+          -8.0,
+          -1.0
+        ],
+        "span_ev": 7.0,
+        "patches": [
+          {
+            "ev": -12.0,
+            "mean": 65.0,
+            "noise_sd": 4.0,
+            "snr": 0.25,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -11.0,
+            "mean": 66.0,
+            "noise_sd": 4.0,
+            "snr": 0.5,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -10.0,
+            "mean": 68.0,
+            "noise_sd": 4.0,
+            "snr": 1.0,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -9.0,
+            "mean": 72.0,
+            "noise_sd": 4.0,
+            "snr": 2.0,
+            "clipped_fraction": 0.0,
+            "usable": false
+          },
+          {
+            "ev": -8.0,
+            "mean": 80.0,
+            "noise_sd": 4.0,
+            "snr": 4.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -7.0,
+            "mean": 96.0,
+            "noise_sd": 4.0,
+            "snr": 8.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -6.0,
+            "mean": 128.0,
+            "noise_sd": 4.0,
+            "snr": 16.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -5.0,
+            "mean": 192.0,
+            "noise_sd": 4.0,
+            "snr": 32.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -4.0,
+            "mean": 320.0,
+            "noise_sd": 4.0,
+            "snr": 64.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -3.0,
+            "mean": 576.0,
+            "noise_sd": 4.0,
+            "snr": 128.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -2.0,
+            "mean": 1088.0,
+            "noise_sd": 4.0,
+            "snr": 256.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": -1.0,
+            "mean": 2112.0,
+            "noise_sd": 4.0,
+            "snr": 512.0,
+            "clipped_fraction": 0.0,
+            "usable": true
+          },
+          {
+            "ev": 0.0,
+            "mean": 4095.0,
+            "noise_sd": 0.0,
+            "snr": null,
+            "clipped_fraction": 1.0,
+            "usable": false
+          },
+          {
+            "ev": 1.0,
+            "mean": 4095.0,
+            "noise_sd": 0.0,
+            "snr": null,
+            "clipped_fraction": 1.0,
+            "usable": false
+          }
+        ]
+      }
+    },
+    "real_photo": {
+      "status": "OFFLINE_VERIFIED",
+      "model": "DC-S1 (EXIF)",
+      "firmware": "UNKNOWN",
+      "sample": "Squeegee Unger 2, -stk, re-exported by author, CC BY-SA 4.0",
+      "command": "\"$py\" image_analysis.py scopes ../.cache/dc-s1/Squeegee_Unger_2.jpg --out ../build/s1-photo-scopes.png",
+      "exit": 0,
+      "result": {
+        "file": "Squeegee_Unger_2.jpg",
+        "model": "DC-S1",
+        "iso": 400,
+        "exposure_s": "0.002",
+        "aperture": "3.5",
+        "focal_mm": "27.0",
+        "roi": null,
+        "size": [
+          6022,
+          4016
+        ],
+        "rgb_zero": [
+          49041,
+          633,
+          1711
+        ],
+        "rgb_255": [
+          6935074,
+          7407754,
+          7940984
+        ],
+        "luma_le_12": 4663,
+        "luma_ge_242": 17727294,
+        "preview": "/home/user/github-project/lumix/s1/build/s1-photo-scopes.png"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Squeegee_Unger_2.jpg",
+      "sha256": "ad51aa2361b42339072ab5c9af55959bc77231e9b1ac86d5f941eef7fedb4a88"
+    },
+    "media": {
+      "status": "SIMULATED",
+      "model": "FFmpeg testsrc2 + sine",
+      "firmware": null,
+      "sample": "1 second MOV; creation command in README",
+      "command": "\"$py\" inspect_media.py ../build/probe.mov --expect-size 320x180 --expect-fps 25 --expect-codec h264 --expect-transfer bt709 --expect-timecode 01:00:00:00 --expect-audio pcm_s16le",
+      "exit": 0,
+      "result": {
+        "file": "probe.mov",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": "1.000000",
+        "video": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "width": 320,
+            "height": 180,
+            "avg_frame_rate": "25/1",
+            "r_frame_rate": "25/1",
+            "pix_fmt": "yuv420p",
+            "bits_per_raw_sample": "8",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "bit_rate": "240416"
+          }
+        ],
+        "audio": [
+          {
+            "index": 1,
+            "codec_name": "pcm_s16le",
+            "channels": 1,
+            "channel_layout": "mono",
+            "sample_rate": "48000",
+            "bits_per_sample": 16
+          }
+        ],
+        "timecodes": [
+          "01:00:00:00"
+        ],
+        "mismatches": []
+      }
+    },
+    "media_mismatch": {
+      "status": "SIMULATED",
+      "model": "FFmpeg testsrc2 + sine",
+      "firmware": null,
+      "sample": "1 second MOV; creation command in README",
+      "command": "\"$py\" inspect_media.py ../build/probe.mov --expect-fps 24000/1001 --expect-codec hevc",
+      "exit": 1,
+      "result": {
+        "file": "probe.mov",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": "1.000000",
+        "video": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "width": 320,
+            "height": 180,
+            "avg_frame_rate": "25/1",
+            "r_frame_rate": "25/1",
+            "pix_fmt": "yuv420p",
+            "bits_per_raw_sample": "8",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "bit_rate": "240416"
+          }
+        ],
+        "audio": [
+          {
+            "index": 1,
+            "codec_name": "pcm_s16le",
+            "channels": 1,
+            "channel_layout": "mono",
+            "sample_rate": "48000",
+            "bits_per_sample": 16
+          }
+        ],
+        "timecodes": [
+          "01:00:00:00"
+        ],
+        "mismatches": [
+          {
+            "field": "codec",
+            "expected": "hevc",
+            "actual": "h264"
+          },
+          {
+            "field": "avg_frame_rate",
+            "expected": "24000/1001",
+            "actual": "25/1"
+          }
+        ]
+      },
+      "stderr": "2 metadata mismatch(es)"
+    },
+    "container_without_key": {
+      "status": "PARTIALLY_VERIFIED",
+      "sample": "MC892 V2.4",
+      "command": "\"$py\" -B inspect_container.py firmware/S1___V24.zip --summary-only",
+      "exit": 0,
+      "result": {
+        "status": "PARTIALLY_VERIFIED",
+        "container_id": "MC892",
+        "version": "2.4.0",
+        "header_size": 512,
+        "header_format": 512,
+        "headers_match": true,
+        "vendor": "panasonic",
+        "size": 90226176,
+        "sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+        "payload_base": 512,
+        "payload_length": 90225664,
+        "outer_crc32": "48830b6a",
+        "digest_region": {
+          "sha256": "0c6b2c5f5352924fe2335fb364717796b6b97adc7a2e406900ae7de539c35bb0",
+          "nonzero": true
+        },
+        "first_offset": 5120,
+        "component_length": 90220544,
+        "verified_entries": 7,
+        "skipped_entries": 46,
+        "total_entries": 53
+      }
+    },
+    "container": {
+      "status": "OFFLINE_VERIFIED",
+      "sample": "MC892 V2.4",
+      "command": "\"$py\" -B inspect_container.py firmware/S1___V24.zip --key-file \"$work/../S1/S1-key.txt\"",
+      "exit": 0,
+      "result": {
+        "status": "OFFLINE_VERIFIED",
+        "container_id": "MC892",
+        "version": "2.4.0",
+        "header_size": 512,
+        "header_format": 512,
+        "headers_match": true,
+        "vendor": "panasonic",
+        "size": 90226176,
+        "sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+        "payload_base": 512,
+        "payload_length": 90225664,
+        "outer_crc32": "48830b6a",
+        "digest_region": {
+          "sha256": "0c6b2c5f5352924fe2335fb364717796b6b97adc7a2e406900ae7de539c35bb0",
+          "nonzero": true
+        },
+        "first_offset": 5120,
+        "component_length": 90220544,
+        "verified_entries": 53,
+        "skipped_entries": 0,
+        "total_entries": 53,
+        "entries": [
+          {
+            "name": "loader1",
+            "offset": 5120,
+            "size": 4096,
+            "flash_addr": 0,
+            "flag": 3,
+            "sha256": "4913f493636ed435d185ca3e5bea7a49eec28195606c99845d38ec68d91ccc5b",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "loader2",
+            "offset": 9216,
+            "size": 38912,
+            "flash_addr": 4096,
+            "flag": 3,
+            "sha256": "e07145ab4ed2b74447ea461b19ce2a7febb664473cdf2337034ff3baeb694e70",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "loader3",
+            "offset": 48128,
+            "size": 49152,
+            "flash_addr": 43008,
+            "flag": 3,
+            "sha256": "8f231a90a0e4d120b0ed6de4092bf1d2e8e70eb7916568588da2f82d03557fbf",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "program",
+            "offset": 97280,
+            "size": 14811136,
+            "flash_addr": 524288,
+            "flag": 3,
+            "sha256": "1fd2db11a58b265755a019dd4df6f0183f6d59a61c16485408d589393cca0f06",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown",
+            "hints": [
+              "ThreadX"
+            ]
+          },
+          {
+            "name": "storage",
+            "offset": 14908416,
+            "size": 0,
+            "flash_addr": 19136512,
+            "flag": 2,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "empty"
+          },
+          {
+            "name": "postboot1",
+            "offset": 14908416,
+            "size": 4718592,
+            "flash_addr": 19136512,
+            "flag": 3,
+            "sha256": "c1878db5c769bb21db449193d1758815fd21f050e253386ec5e33c1af68bcfe7",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "LOAD"
+          },
+          {
+            "name": "postboot2",
+            "offset": 19627008,
+            "size": 131072,
+            "flash_addr": 23855104,
+            "flag": 3,
+            "sha256": "17e0410137d228d5f072d748b79ca1bce68e281910dbb4935f8ba6572fad80fa",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "LOAD"
+          },
+          {
+            "name": "postboot3",
+            "offset": 19758080,
+            "size": 8257536,
+            "flash_addr": 23986176,
+            "flag": 3,
+            "sha256": "ab09130916a852fd88667911c69bf794d2d13929ff67ab8c19104224c99096b8",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "LOAD"
+          },
+          {
+            "name": "postboot4",
+            "offset": 28015616,
+            "size": 131072,
+            "flash_addr": 32243712,
+            "flag": 3,
+            "sha256": "2a2fe4bd02ad0b58a3643e252b6e3eec513447be1f37178c5a09c51049a50c91",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "LOAD"
+          },
+          {
+            "name": "postboot5",
+            "offset": 28146688,
+            "size": 917504,
+            "flash_addr": 32374784,
+            "flag": 3,
+            "sha256": "8d54c74c4eaf5551aad10aa341bca756e1818899ae431e6ccde194d50c09b063",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "LOAD"
+          },
+          {
+            "name": "dram_sleep",
+            "offset": 29064192,
+            "size": 6144,
+            "flash_addr": 33292288,
+            "flag": 3,
+            "sha256": "d5c37c55ea995f6d41cab827990e87196b90954451d4b81ccb2f70cc711a8c2b",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_ow_a",
+            "offset": 29070336,
+            "size": 131072,
+            "flash_addr": 33423360,
+            "flag": 3,
+            "sha256": "b02b48369ab0b316dd2f614e2e68f52002aebcddc7ae22b37f38b794470873f8",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_ow_b",
+            "offset": 29201408,
+            "size": 131072,
+            "flash_addr": 33554432,
+            "flag": 3,
+            "sha256": "b02b48369ab0b316dd2f614e2e68f52002aebcddc7ae22b37f38b794470873f8",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_adj",
+            "offset": 29332480,
+            "size": 131072,
+            "flash_addr": 33685504,
+            "flag": 3,
+            "sha256": "875a5e0429a04c6af4f55f468d3fe04bc3c340bb23832374d72c763100e95da6",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_fix",
+            "offset": 29463552,
+            "size": 131072,
+            "flash_addr": 33816576,
+            "flag": 3,
+            "sha256": "2604bad63d67d46e95e1093bf787e41ebee4c0eb0e81681ad3e60931acd9bef5",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_act_a",
+            "offset": 29594624,
+            "size": 2048,
+            "flash_addr": 33947648,
+            "flag": 3,
+            "sha256": "59aa79d1fdaa9ed58e3eb53b3bad24ca7301ad21fd2f967af4ec8a7c518ecf4a",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "eep_act_b",
+            "offset": 29596672,
+            "size": 2048,
+            "flash_addr": 34078720,
+            "flag": 3,
+            "sha256": "59aa79d1fdaa9ed58e3eb53b3bad24ca7301ad21fd2f967af4ec8a7c518ecf4a",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "history",
+            "offset": 29598720,
+            "size": 262144,
+            "flash_addr": 34209792,
+            "flag": 2,
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "all_zero"
+          },
+          {
+            "name": "music",
+            "offset": 29860864,
+            "size": 3538944,
+            "flash_addr": 34471936,
+            "flag": 3,
+            "sha256": "5dcc34ae10f9d7be2150752d7fbf4e7bae58d585ea3b3eeff93e985cf557c723",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "osdover",
+            "offset": 33399808,
+            "size": 9961472,
+            "flash_addr": 38010880,
+            "flag": 3,
+            "sha256": "931b59ec0792d120e48cdaae3bd62e5e4bf2dbcc8db02f9d559919182f2ff11d",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "FDL Font"
+          },
+          {
+            "name": "osddata",
+            "offset": 43361280,
+            "size": 10354688,
+            "flash_addr": 47972352,
+            "flag": 3,
+            "sha256": "0610f1ab5ef3086fbd48aaf8c03470ae2c1e00e3e734b29f113d3f72a7d10f2b",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "fileinfo",
+            "offset": 53715968,
+            "size": 917504,
+            "flash_addr": 58327040,
+            "flag": 2,
+            "sha256": "03cdeacb6a286652f8b3a2e4a6d6a3f81d4952762eb12b1659338722c7ab4a5b",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "ninsho_db",
+            "offset": 54633472,
+            "size": 655360,
+            "flash_addr": 59244544,
+            "flag": 2,
+            "sha256": "ff6335069b6e140eb47149d847aea80bf7e2b06bd80ae9708aa382efb3ae21ee",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "all_zero"
+          },
+          {
+            "name": "koutei_kao",
+            "offset": 55288832,
+            "size": 114688,
+            "flash_addr": 59899904,
+            "flag": 3,
+            "sha256": "0fb19aef2e26fbb568abce93c300cb41b2754c6e309726c880fd11c2a1f7776d",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "avchd_info",
+            "offset": 55403520,
+            "size": 16384,
+            "flash_addr": 60030976,
+            "flag": 2,
+            "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "all_zero"
+          },
+          {
+            "name": "wifi_info",
+            "offset": 55419904,
+            "size": 131072,
+            "flash_addr": 60162048,
+            "flag": 2,
+            "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "all_zero"
+          },
+          {
+            "name": "menu_save",
+            "offset": 55550976,
+            "size": 131072,
+            "flash_addr": 60293120,
+            "flag": 2,
+            "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+            "iv_nonzero": false,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "zboot",
+            "offset": 55682048,
+            "size": 2048,
+            "flash_addr": 60424192,
+            "flag": 3,
+            "sha256": "e1115337f32801d64072065a30b5fdb9f876f6263f2e0c0f2b9aac8d3f7c4352",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "dtb",
+            "offset": 55684096,
+            "size": 4096,
+            "flash_addr": 60426240,
+            "flag": 3,
+            "sha256": "d70a6ba5647d982e006c342f5079a79b89375675bc633f4a17ded3803a9b59f2",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "FDT",
+            "compatible": [
+              "panasonic,pvc03v"
+            ]
+          },
+          {
+            "name": "zimage",
+            "offset": 55688192,
+            "size": 2621440,
+            "flash_addr": 60555264,
+            "flag": 3,
+            "sha256": "33bcd3d059f1344a545a35d324b33f8be083a6b12f6b0df02b0f41d0387ac529",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "ARM zImage",
+            "linux_version": "3.18.18"
+          },
+          {
+            "name": "rootfs1",
+            "offset": 58309632,
+            "size": 4194304,
+            "flash_addr": 63176704,
+            "flag": 3,
+            "sha256": "96f849f84d4774a1e5c4c69f27125aab93829ec8fe9a06edb8688e43b29d08c7",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "SquashFS 4.0"
+          },
+          {
+            "name": "rootfs2",
+            "offset": 62503936,
+            "size": 12582912,
+            "flash_addr": 67371008,
+            "flag": 3,
+            "sha256": "8a34bbf275711ee531d03c8a879150378bec950e8b2859e6147163cbc4edbdb1",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "SquashFS 4.0"
+          },
+          {
+            "name": "apu0_data_i",
+            "offset": 75086848,
+            "size": 131072,
+            "flash_addr": 79953920,
+            "flag": 3,
+            "sha256": "81fa123c11a1a79594af02181d45e988e10aa1aa4297e8cd65bdcbaecff7b324",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "apu0_data_e",
+            "offset": 75217920,
+            "size": 131072,
+            "flash_addr": 80084992,
+            "flag": 3,
+            "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "apu0_code_i",
+            "offset": 75348992,
+            "size": 65536,
+            "flash_addr": 80216064,
+            "flag": 3,
+            "sha256": "14320a9f0d89a641788055d6bdbdc2a944561f96219ba02fa6e6b9cb99a6ea99",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "apu0_code_e",
+            "offset": 75414528,
+            "size": 65536,
+            "flash_addr": 80281600,
+            "flag": 3,
+            "sha256": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "lns_fpga",
+            "offset": 75480064,
+            "size": 131072,
+            "flash_addr": 80347136,
+            "flag": 3,
+            "sha256": "22e28ecefb9c0f3671f225ac593a9d55b0db01b4b5bf480a325232e54d801191",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "usbcharge",
+            "offset": 75611136,
+            "size": 131072,
+            "flash_addr": 80478208,
+            "flag": 3,
+            "sha256": "03ef6315ba2b981032d1b63d2d8746d53af87f37042bbac4f09a8274b34ba4ac",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "ipu_data",
+            "offset": 75742208,
+            "size": 262144,
+            "flash_addr": 80609280,
+            "flag": 3,
+            "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "all_zero"
+          },
+          {
+            "name": "ipu_code",
+            "offset": 76004352,
+            "size": 65536,
+            "flash_addr": 80871424,
+            "flag": 3,
+            "sha256": "c8958782feff19752e0b81122b79f742d06d102343f08a2101fa4e8b1e2f572c",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "rc_data",
+            "offset": 76069888,
+            "size": 262144,
+            "flash_addr": 81002496,
+            "flag": 3,
+            "sha256": "736424438c98bbe9fde213cc237c09aff94003fa1b62bf39d80bf7a854eda718",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "rc_code",
+            "offset": 76332032,
+            "size": 65536,
+            "flash_addr": 81264640,
+            "flag": 3,
+            "sha256": "fc306a4463c9784a2f8f7f16f473bacc6f75ae0f49a69357c8d6c2cd805918c2",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "nr_data",
+            "offset": 76397568,
+            "size": 262144,
+            "flash_addr": 81395712,
+            "flag": 3,
+            "sha256": "e235e38856489970ba0cff0a6128391b7e56aa0f13f65ca06d2f2ce9b96ac76a",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "nr_code",
+            "offset": 76659712,
+            "size": 65536,
+            "flash_addr": 81657856,
+            "flag": 3,
+            "sha256": "2553aa1d7cc21e0750d81b0c671abbf361acd35d69d96b9d2f6ba47c52c434cf",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hm_c_prog",
+            "offset": 76725248,
+            "size": 65536,
+            "flash_addr": 81788928,
+            "flag": 3,
+            "sha256": "06e44fbb2c38f7b389ff71a85dd66ebf06ad1138e2fd8f4aebf3bfc6a97a0d47",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hm_d_prog",
+            "offset": 76790784,
+            "size": 262144,
+            "flash_addr": 81920000,
+            "flag": 3,
+            "sha256": "dc4064303a8eab1bd7f374aa8d8df52834ace9873dce1f1087458ff2ff75beaf",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hm_c_ddr",
+            "offset": 77052928,
+            "size": 3145728,
+            "flash_addr": 82182144,
+            "flag": 3,
+            "sha256": "b26f3b3d07c411f1b7e641b03aec415f8ae2068edd8746b8ac71d50db143415f",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hm_d_ddr",
+            "offset": 80198656,
+            "size": 1048576,
+            "flash_addr": 85327872,
+            "flag": 3,
+            "sha256": "e9688a52f4371814874321f244516d809d36d8fa16f1895b26a6e0224de734e2",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hm_d_nw",
+            "offset": 81247232,
+            "size": 4194304,
+            "flash_addr": 86376448,
+            "flag": 3,
+            "sha256": "d74e1f38fa7ce7a40ed49e6ffc3fd65bae70ae77eb9d37add2f896abc52897d6",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "CDNN"
+          },
+          {
+            "name": "hm_d_nw_sng",
+            "offset": 85441536,
+            "size": 4194304,
+            "flash_addr": 90570752,
+            "flag": 3,
+            "sha256": "b510989f1e12fd1e6a2efbc5306b125289cb796c48e5ffefe7e4d4ce26390a50",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "CDNN"
+          },
+          {
+            "name": "hr_c_prog",
+            "offset": 89635840,
+            "size": 65536,
+            "flash_addr": 94765056,
+            "flag": 3,
+            "sha256": "780d317dc3b04aef90b89b0b83db4e7df6cf82e1a59a76d6bcedae654958b780",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hr_d_prog",
+            "offset": 89701376,
+            "size": 262144,
+            "flash_addr": 94896128,
+            "flag": 3,
+            "sha256": "0471b300bb0c1cb634e92cf36b315c4f8456d14fef98a0d014cf9acab61bb3a4",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          },
+          {
+            "name": "hr_c_ddr",
+            "offset": 89963520,
+            "size": 262144,
+            "flash_addr": 95158272,
+            "flag": 3,
+            "sha256": "dda4ddd09b98d6f8d7d87181fcbb2d7694deedab6ec51ef9f0e4a82744dddc20",
+            "iv_nonzero": true,
+            "status": "OFFLINE_VERIFIED",
+            "format": "unknown"
+          }
+        ]
+      },
+      "verified_by_flag": {
+        "3": 46,
+        "2": 7
+      },
+      "s1_equals_s5": false,
+      "static_inspection": "docs/firmware-container.md",
+      "vendor_signature": "NOT_RUN"
+    },
+    "mode_media": {
+      "status": "SIMULATED",
+      "sample": "FFmpeg slow-fhd.mp4, 3 synthetic 1920x1080 frames",
+      "command": "\"$py\" inspect_media.py \"$build/slow-fhd.mp4\" --s1-mode slow-fhd180 --s1-fps 180 --s1-area FULL缩窄 --s1-tb exact",
+      "exit": 0,
+      "result": {
+        "file": "slow-fhd.mp4",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration_s": "0.100000",
+        "video": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "30/1",
+            "r_frame_rate": "30/1",
+            "pix_fmt": "yuv420p",
+            "bits_per_raw_sample": "8",
+            "color_range": null,
+            "color_space": null,
+            "color_transfer": null,
+            "color_primaries": null,
+            "bit_rate": "100080"
+          }
+        ],
+        "audio": [],
+        "timecodes": [],
+        "mismatches": [],
+        "expected_mode": {
+          "id": "slow-fhd180",
+          "path": "card",
+          "capture_fps": "180",
+          "output_fps": "30",
+          "area": "FULL缩窄",
+          "sampling": "4:2:0",
+          "bits": "8",
+          "mbps": "20",
+          "note": "Silent high-speed recording: captures 180 fps, plays at 30 fps"
+        }
+      }
+    },
+    "audio_sync": [
+      {
+        "status": "SIMULATED",
+        "sample": "generated 48 kHz stereo pulse",
+        "command": "\"$py\" audio_sync.py demo-pulse \"$build/pulse.wav\" --delay-ms 25 --clip-ch left",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/pulse.wav",
+          "sample_rate_hz": 48000,
+          "channel_delay_ms": 25.0,
+          "impulse_times_ms": {
+            "left": 100.0,
+            "right": 125.0
+          },
+          "clip_channel": "left"
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated 48 kHz stereo pulse",
+        "command": "\"$py\" audio_sync.py analyze \"$build/pulse.wav\" --video-flash-ms 100 --simulated",
+        "exit": 0,
+        "result": {
+          "sample_rate_hz": 48000,
+          "sample_frames": 10800,
+          "channels": {
+            "left": {
+              "peak_dbfs": -0.00026507636037961915,
+              "rms_dbfs": -37.32420267459006,
+              "clipped_samples": 2,
+              "clipped_fraction": 0.00018518518518518518,
+              "impulse_time_ms": 100.0
+            },
+            "right": {
+              "peak_dbfs": -2.7047738649622377,
+              "rms_dbfs": -41.44200299115661,
+              "clipped_samples": 0,
+              "clipped_fraction": 0.0,
+              "impulse_time_ms": 125.0
+            }
+          },
+          "channel_delay_ms": 25.0,
+          "status": "SIMULATED",
+          "av_offset_ms": 0.0
+        }
+      }
+    ],
+    "capture_budget": [
+      {
+        "status": "SIMULATED",
+        "sample": "fixed-rate 8-shot burst",
+        "command": "\"$py\" capture_budget.py burst --fps 10 --frame-mb 10 --buffer-mb 30 --card-write-mbs 50 --shots 8",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "shots": 8,
+          "duration_s": 1.1,
+          "frame_mb": 10,
+          "full_speed_shots": 5,
+          "full_speed_time_s": 0.5,
+          "steady_fps": 5,
+          "total_write_mb": 80,
+          "total_write_mib": 76.2939453125,
+          "buffer_capacity_mb": 30,
+          "buffer_filled": true,
+          "peak_buffer_mb": 30,
+          "pending_buffer_mb": 30,
+          "drain_time_s": 0.6
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "60 s using mov-6k mode card",
+        "command": "\"$py\" capture_budget.py record --s1-mode mov-6k --firmware 2.4 --sfu2 --s1-fps 24 --duration-s 60 --card-free-gb 128 --battery-wh 72 --power-w 12",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "duration_s": 60,
+          "s1_mode": "mov-6k",
+          "mode_reason": "全幅 3:2、可留上下裁切余量，单次 15 分钟",
+          "video_mbps": 200,
+          "audio_kbps": 1536,
+          "overhead_pct": 2,
+          "video_payload_bytes": 1500000000,
+          "video_payload_gb": 1.5,
+          "video_payload_gib": 1.3969838619232178,
+          "estimated_total_bytes": 1541750400,
+          "space_limit_s": 4981.351066943132,
+          "battery_limit_s": 21600,
+          "clip_limit_s": 900,
+          "clip_limit_source": "shooting_modes.py:reason",
+          "max_continuous_s": 900,
+          "bottleneck": "clip_limit",
+          "bottlenecks": [
+            "clip_limit"
+          ],
+          "thermal_status": "NOT_RUN",
+          "vbr_status": "NOT_RUN"
+        }
+      }
+    ],
+    "calib_analysis": [
+      {
+        "status": "SIMULATED",
+        "sample": "synthetic rolling and global controls",
+        "command": "\"$py\" calib_analysis.py rolling-shutter demo --out \"$build/readout\" --format png --readout-ms 18",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "fps": 30.0,
+          "speed_px_per_frame": 12.0,
+          "count": 8,
+          "size": [
+            256,
+            128
+          ],
+          "groups": {
+            "rolling": {
+              "readout_ms": 18.0,
+              "slope_px_per_row": 0.05102362204724409,
+              "png_dir": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/readout/rolling"
+            },
+            "global": {
+              "readout_ms": 0.0,
+              "slope_px_per_row": 0.0,
+              "png_dir": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/readout/global"
+            }
+          }
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated rolling PNG sequence",
+        "command": "\"$py\" calib_analysis.py rolling-shutter analyze \"$build/readout/rolling\" --fps 30",
+        "exit": 0,
+        "result": {
+          "status": "OFFLINE_VERIFIED",
+          "fps": 30.0,
+          "speed_px_per_frame": 11.999999999999996,
+          "slope_px_per_row": 0.051026866981914554,
+          "estimated_readout_ms": 18.001144740842083,
+          "row_time_us": 141.7412971719849,
+          "r_squared": 0.9999995451912917,
+          "frames": [
+            {
+              "index": 0,
+              "slope_px_per_row": 0.05102686698191456,
+              "center_x_px": 85.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 1,
+              "slope_px_per_row": 0.05102686698191456,
+              "center_x_px": 97.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 2,
+              "slope_px_per_row": 0.05102686698191456,
+              "center_x_px": 109.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 3,
+              "slope_px_per_row": 0.05102686698191456,
+              "center_x_px": 121.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 4,
+              "slope_px_per_row": 0.05102686698191454,
+              "center_x_px": 133.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 5,
+              "slope_px_per_row": 0.05102686698191454,
+              "center_x_px": 145.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 6,
+              "slope_px_per_row": 0.05102686698191454,
+              "center_x_px": 157.5,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            },
+            {
+              "index": 7,
+              "slope_px_per_row": 0.05102686698191454,
+              "center_x_px": 169.49999999999997,
+              "r_squared": 0.9999995451912917,
+              "rows_used": 128
+            }
+          ]
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated global PNG sequence",
+        "command": "\"$py\" calib_analysis.py rolling-shutter analyze \"$build/readout/global\" --fps 30",
+        "exit": 0,
+        "result": {
+          "status": "OFFLINE_VERIFIED",
+          "fps": 30.0,
+          "speed_px_per_frame": 12.0,
+          "slope_px_per_row": 0.0,
+          "estimated_readout_ms": 0.0,
+          "row_time_us": 0.0,
+          "r_squared": 1.0,
+          "frames": [
+            {
+              "index": 0,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 85.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 1,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 97.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 2,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 109.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 3,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 121.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 4,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 133.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 5,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 145.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 6,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 157.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            },
+            {
+              "index": 7,
+              "slope_px_per_row": 0.0,
+              "center_x_px": 169.50196078431372,
+              "r_squared": 1.0,
+              "rows_used": 128
+            }
+          ]
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "synthetic 7-frame blur sweep",
+        "command": "\"$py\" calib_analysis.py focus-sweep demo --out \"$build/focus\" --count 7",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "size": [
+            256,
+            128
+          ],
+          "best_frame": 3,
+          "frames": [
+            {
+              "index": 0,
+              "sigma": 4.5,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000000.png"
+            },
+            {
+              "index": 1,
+              "sigma": 3.0,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000001.png"
+            },
+            {
+              "index": 2,
+              "sigma": 1.5,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000002.png"
+            },
+            {
+              "index": 3,
+              "sigma": 0.0,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000003.png"
+            },
+            {
+              "index": 4,
+              "sigma": 1.5,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000004.png"
+            },
+            {
+              "index": 5,
+              "sigma": 3.0,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000005.png"
+            },
+            {
+              "index": 6,
+              "sigma": 4.5,
+              "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/focus/frame_000006.png"
+            }
+          ]
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "ROI in generated blur sweep",
+        "command": "\"$py\" calib_analysis.py focus-sweep analyze \"$build/focus\" --roi 96 16 64 96",
+        "exit": 0,
+        "result": {
+          "status": "OFFLINE_VERIFIED",
+          "roi": [
+            96,
+            16,
+            64,
+            96
+          ],
+          "ranking_metric": "tenengrad",
+          "frames": [
+            {
+              "index": 0,
+              "tenengrad": 4080.0,
+              "laplacian_variance": 1.7096774193548387
+            },
+            {
+              "index": 1,
+              "tenengrad": 6077.419354838709,
+              "laplacian_variance": 5.129032258064516
+            },
+            {
+              "index": 2,
+              "tenengrad": 11729.032258064517,
+              "laplacian_variance": 37.58064516129032
+            },
+            {
+              "index": 3,
+              "tenengrad": 33561.290322580644,
+              "laplacian_variance": 2097.5806451612902
+            },
+            {
+              "index": 4,
+              "tenengrad": 11729.032258064517,
+              "laplacian_variance": 37.58064516129032
+            },
+            {
+              "index": 5,
+              "tenengrad": 6077.419354838709,
+              "laplacian_variance": 5.129032258064516
+            },
+            {
+              "index": 6,
+              "tenengrad": 4080.0,
+              "laplacian_variance": 1.7096774193548387
+            }
+          ],
+          "best_frame": 3
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated 4:3 chart",
+        "command": "\"$py\" calib_analysis.py desqueeze demo --out \"$build/chart.png\" --factor 1.5",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/chart.png",
+          "size": [
+            416,
+            312
+          ],
+          "factor": 1.5,
+          "before": {
+            "width_px": 138,
+            "height_px": 208,
+            "aspect_ratio": 0.6634615384615384,
+            "relative_error": 0.33653846153846156
+          }
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated chart after 1.5x horizontal scaling",
+        "command": "\"$py\" calib_analysis.py desqueeze verify \"$build/chart.png\" --factor 1.5",
+        "exit": 0,
+        "result": {
+          "status": "OFFLINE_VERIFIED",
+          "factor": 1.5,
+          "tolerance": 0.025,
+          "before": {
+            "width_px": 138,
+            "height_px": 208,
+            "aspect_ratio": 0.6634615384615384,
+            "relative_error": 0.33653846153846156
+          },
+          "after": {
+            "width_px": 208,
+            "height_px": 208,
+            "aspect_ratio": 1.0,
+            "relative_error": 0.0
+          },
+          "mismatches": []
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated six-event timeline",
+        "command": "\"$py\" calib_analysis.py sequence demo --out \"$build/sequence.json\"",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/sequence.json",
+          "frames": [
+            {
+              "index": 0,
+              "timestamp_s": 0.0
+            },
+            {
+              "index": 1,
+              "timestamp_s": 2.0
+            },
+            {
+              "index": 2,
+              "timestamp_s": 4.0
+            },
+            {
+              "index": 3,
+              "timestamp_s": 6.0
+            },
+            {
+              "index": 4,
+              "timestamp_s": 8.0
+            },
+            {
+              "index": 5,
+              "timestamp_s": 10.0
+            }
+          ],
+          "count": 6,
+          "actual_count": 6,
+          "interval_s": 2.0,
+          "exposure_s": 0.5,
+          "tolerance_s": 1e-06,
+          "missing_indices": [],
+          "duplicate_indices": [],
+          "out_of_range_indices": [],
+          "duplicate_timestamps_s": [],
+          "index_monotonic": true,
+          "timestamp_monotonic": true,
+          "monotonic": true,
+          "span_s": 10.0,
+          "expected_span_s": 10.0,
+          "span_matches": true,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 10.0,
+          "default_exposure_conflict": false,
+          "exposure_conflicts": [],
+          "timestamp_gap_mismatches": [],
+          "mismatches": []
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "generated six-event timeline",
+        "command": "\"$py\" calib_analysis.py sequence check \"$build/sequence.json\"",
+        "exit": 0,
+        "result": {
+          "status": "OFFLINE_VERIFIED",
+          "file": "/home/user/github-project/lumix/s1/build/replay-tIg7l6V9/sequence.json",
+          "count": 6,
+          "actual_count": 6,
+          "interval_s": 2.0,
+          "exposure_s": 0.5,
+          "tolerance_s": 1e-06,
+          "missing_indices": [],
+          "duplicate_indices": [],
+          "out_of_range_indices": [],
+          "duplicate_timestamps_s": [],
+          "index_monotonic": true,
+          "timestamp_monotonic": true,
+          "monotonic": true,
+          "span_s": 10.0,
+          "expected_span_s": 10.0,
+          "span_matches": true,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 10.0,
+          "default_exposure_conflict": false,
+          "exposure_conflicts": [],
+          "timestamp_gap_mismatches": [],
+          "mismatches": []
+        }
+      }
+    ],
+    "tether_sim": [
+      {
+        "status": "SIMULATED",
+        "sample": "simulated PC(Tether) transport",
+        "command": "\"$py\" tether_sim.py --scenario happy-path --out-dir \"$build/tether\"",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "body_sdk": "NOT_RUN",
+          "model": "DC-S1",
+          "usb_mode": "PC(Tether)",
+          "sdk_device_id": "UNKNOWN",
+          "usb_pid": "UNKNOWN",
+          "liveview_frame_layout": "UNKNOWN",
+          "liveview_frame_rate": "UNKNOWN",
+          "final_state": "DISCONNECTED",
+          "wifi_ble_available": true,
+          "first_frame_received": true,
+          "events": [
+            {
+              "event": 0,
+              "action": "connect",
+              "state_before": "DISCONNECTED",
+              "state_after": "CONNECTED_IDLE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 1,
+              "action": "start_live_view",
+              "state_before": "CONNECTED_IDLE",
+              "state_after": "LIVE_VIEW_ACTIVE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 2,
+              "action": "capture",
+              "state_before": "LIVE_VIEW_ACTIVE",
+              "destination": "card",
+              "state_after": "LIVE_VIEW_ACTIVE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 3,
+              "action": "capture",
+              "state_before": "LIVE_VIEW_ACTIVE",
+              "destination": "pc",
+              "state_after": "LIVE_VIEW_ACTIVE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 4,
+              "action": "stop_live_view",
+              "state_before": "LIVE_VIEW_ACTIVE",
+              "state_after": "CONNECTED_IDLE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 5,
+              "action": "disconnect",
+              "state_before": "CONNECTED_IDLE",
+              "state_after": "DISCONNECTED",
+              "wifi_ble_available": true,
+              "error_codes": []
+            }
+          ],
+          "transitions": [
+            {
+              "event": 0,
+              "from": "DISCONNECTED",
+              "to": "CONNECTING",
+              "reason": "open_pc_tether",
+              "wifi_ble_available": true
+            },
+            {
+              "event": 0,
+              "from": "CONNECTING",
+              "to": "CONNECTED_IDLE",
+              "reason": "pc_tether_connected",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 1,
+              "from": "CONNECTED_IDLE",
+              "to": "LIVE_VIEW_ACTIVE",
+              "reason": "start_live_view",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 2,
+              "from": "LIVE_VIEW_ACTIVE",
+              "to": "CAPTURING",
+              "reason": "capture",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 2,
+              "from": "CAPTURING",
+              "to": "LIVE_VIEW_ACTIVE",
+              "reason": "capture_complete",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 3,
+              "from": "LIVE_VIEW_ACTIVE",
+              "to": "CAPTURING",
+              "reason": "capture",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 3,
+              "from": "CAPTURING",
+              "to": "LIVE_VIEW_ACTIVE",
+              "reason": "capture_complete",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 4,
+              "from": "LIVE_VIEW_ACTIVE",
+              "to": "CONNECTED_IDLE",
+              "reason": "stop_live_view",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 5,
+              "from": "CONNECTED_IDLE",
+              "to": "DISCONNECTED",
+              "reason": "disconnect",
+              "wifi_ble_available": true
+            }
+          ],
+          "saves": [
+            {
+              "event": 2,
+              "kind": "still",
+              "destination": "card",
+              "status": "SIMULATED",
+              "file": null
+            },
+            {
+              "event": 3,
+              "kind": "still",
+              "destination": "pc",
+              "status": "SIMULATED",
+              "file": null
+            }
+          ],
+          "errors": []
+        }
+      },
+      {
+        "status": "SIMULATED",
+        "sample": "simulated PC(Tether) transport",
+        "command": "\"$py\" tether_sim.py --scenario disconnect-reconnect",
+        "exit": 0,
+        "result": {
+          "status": "SIMULATED",
+          "body_sdk": "NOT_RUN",
+          "model": "DC-S1",
+          "usb_mode": "PC(Tether)",
+          "sdk_device_id": "UNKNOWN",
+          "usb_pid": "UNKNOWN",
+          "liveview_frame_layout": "UNKNOWN",
+          "liveview_frame_rate": "UNKNOWN",
+          "final_state": "LIVE_VIEW_ACTIVE",
+          "wifi_ble_available": false,
+          "first_frame_received": true,
+          "events": [
+            {
+              "event": 0,
+              "action": "connect",
+              "state_before": "DISCONNECTED",
+              "state_after": "CONNECTED_IDLE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 1,
+              "action": "start_live_view",
+              "state_before": "CONNECTED_IDLE",
+              "state_after": "LIVE_VIEW_ACTIVE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            },
+            {
+              "event": 2,
+              "action": "link_lost",
+              "state_before": "LIVE_VIEW_ACTIVE",
+              "state_after": "CONNECTED_IDLE",
+              "wifi_ble_available": false,
+              "error_codes": [
+                "link_lost"
+              ]
+            },
+            {
+              "event": 3,
+              "action": "start_live_view",
+              "state_before": "CONNECTED_IDLE",
+              "state_after": "LIVE_VIEW_ACTIVE",
+              "wifi_ble_available": false,
+              "error_codes": []
+            }
+          ],
+          "transitions": [
+            {
+              "event": 0,
+              "from": "DISCONNECTED",
+              "to": "CONNECTING",
+              "reason": "open_pc_tether",
+              "wifi_ble_available": true
+            },
+            {
+              "event": 0,
+              "from": "CONNECTING",
+              "to": "CONNECTED_IDLE",
+              "reason": "pc_tether_connected",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 1,
+              "from": "CONNECTED_IDLE",
+              "to": "LIVE_VIEW_ACTIVE",
+              "reason": "start_live_view",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 2,
+              "from": "LIVE_VIEW_ACTIVE",
+              "to": "RECONNECTING",
+              "reason": "open_pc_tether",
+              "wifi_ble_available": true
+            },
+            {
+              "event": 2,
+              "from": "RECONNECTING",
+              "to": "CONNECTED_IDLE",
+              "reason": "pc_tether_connected",
+              "wifi_ble_available": false
+            },
+            {
+              "event": 3,
+              "from": "CONNECTED_IDLE",
+              "to": "LIVE_VIEW_ACTIVE",
+              "reason": "start_live_view",
+              "wifi_ble_available": false
+            }
+          ],
+          "saves": [],
+          "errors": [
+            {
+              "event": 2,
+              "code": "link_lost",
+              "reason": "PC(Tether) transport disconnected unexpectedly",
+              "state": "LIVE_VIEW_ACTIVE",
+              "recovered": true
+            }
+          ]
+        }
+      }
+    ],
+    "phase2_re": {
+      "updater_map": {
+        "status": "STOCK_BYTES_VERIFIED",
+        "verified_count": 53,
+        "boot_program_handoff": "0x130004",
+        "usbcharge_link_base": "0x8000c00"
+      },
+      "video_tables": {
+        "ui_qid_count": 217,
+        "dispatch_slots": 222,
+        "format_count": 216,
+        "encoder_profiles": 284,
+        "all_i_400m_qids": 18,
+        "duration_seconds": {
+          "aux": 600,
+          "large": 900,
+          "high_rate": 1799
+        }
+      },
+      "qemu_hle": {
+        "inspect_status": "OFFLINE_VERIFIED",
+        "verify_status": "QEMU_VERIFIED",
+        "qemu_version": "QEMU emulator version 11.1.3",
+        "scenarios": {
+          "loader3_l1": "QEMU_VERIFIED",
+          "program_crc32": "QEMU_VERIFIED",
+          "zimage_inflate": "QEMU_VERIFIED"
+        }
+      },
+      "rootfs_ipc_usb": {
+        "rootfs1_inodes": 566,
+        "rootfs2_inodes": 451,
+        "icc_channels": 16,
+        "ptp_extensions": 7
+      },
+      "abi_probe": {
+        "anchors": 74,
+        "container": "MC892",
+        "coprocessor_parts": 21,
+        "eeprom_mirror_pairs": 2,
+        "encrypted": 46,
+        "graphics_records_checked": 43,
+        "literal_operands_checked": 8,
+        "observation_groups": 17,
+        "partitions": 53,
+        "result": "PASS",
+        "static_analysis_groups": 5,
+        "thumb_routines_checked": 7,
+        "trailing_ff_ranges_checked": 2
+      }
+    }
+  },
+  "tests": {
+    "command": "\"$py\" -B -m unittest -v test_offline test_workflows test_mode_media test_audio_budget test_calib_analysis test_tether_sim test_container test_re_updater_map test_re_video_tables test_re_qemu_boot test_re_linux_ipc_usb test_re_abi_coproc",
+    "exit": 0,
+    "total": 204,
+    "passed": 204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 49.309,
+    "by_module": {
+      "test_offline": 13,
+      "test_workflows": 6,
+      "test_mode_media": 13,
+      "test_audio_budget": 13,
+      "test_calib_analysis": 13,
+      "test_tether_sim": 14,
+      "test_container": 9,
+      "test_re_updater_map": 22,
+      "test_re_video_tables": 20,
+      "test_re_qemu_boot": 14,
+      "test_re_linux_ipc_usb": 23,
+      "test_re_abi_coproc": 44
+    },
+    "stderr": [
+      "test_damaged_member (test_offline.OfflineTests.test_damaged_member) ... ok",
+      "test_missing_file (test_offline.OfflineTests.test_missing_file) ... ok",
+      "test_official_cube_in_ffmpeg (test_offline.OfflineTests.test_official_cube_in_ffmpeg) ... ok",
+      "test_panasonic_vlt_library (test_offline.OfflineTests.test_panasonic_vlt_library) ... ok",
+      "test_plain_bin (test_offline.OfflineTests.test_plain_bin) ... ok",
+      "test_truncated_zip (test_offline.OfflineTests.test_truncated_zip) ... ok",
+      "test_unsupported_input (test_offline.OfflineTests.test_unsupported_input) ... ok",
+      "test_vlt_batch (test_offline.OfflineTests.test_vlt_batch) ... ok",
+      "test_vlt_identity (test_offline.OfflineTests.test_vlt_identity) ... ok",
+      "test_vlt_import_filename (test_offline.OfflineTests.test_vlt_import_filename) ... ok",
+      "test_vlt_invalid_content (test_offline.OfflineTests.test_vlt_invalid_content) ... ok",
+      "test_vlt_trilinear_and_chart (test_offline.OfflineTests.test_vlt_trilinear_and_chart) ... ok",
+      "test_zip (test_offline.OfflineTests.test_zip) ... ok",
+      "test_flash (test_workflows.WorkflowTests.test_flash) ... ok",
+      "test_media (test_workflows.WorkflowTests.test_media) ... ok",
+      "test_modes (test_workflows.WorkflowTests.test_modes) ... ok",
+      "test_qemu_serial_and_timeout (test_workflows.WorkflowTests.test_qemu_serial_and_timeout) ... ok",
+      "test_scopes (test_workflows.WorkflowTests.test_scopes) ... ok",
+      "test_wedge (test_workflows.WorkflowTests.test_wedge) ... ok",
+      "test_external_opt_in_checks_only_mode_size_and_fps (test_mode_media.ModeMediaTests.test_external_opt_in_checks_only_mode_size_and_fps) ... ok",
+      "test_invalid_mode_conditions_fail_before_probing (test_mode_media.ModeMediaTests.test_invalid_mode_conditions_fail_before_probing) ... ok",
+      "test_legacy_json_without_mode (test_mode_media.ModeMediaTests.test_legacy_json_without_mode) ... ok",
+      "test_mov_6k_exact (test_mode_media.ModeMediaTests.test_mov_6k_exact) ... ok",
+      "test_mov_6k_missing_or_wrong_transfer (test_mode_media.ModeMediaTests.test_mov_6k_missing_or_wrong_transfer) ... ok",
+      "test_mov_6k_ntsc_differs_from_exact (test_mode_media.ModeMediaTests.test_mov_6k_ntsc_differs_from_exact) ... ok",
+      "test_mov_6k_wrong_size (test_mode_media.ModeMediaTests.test_mov_6k_wrong_size) ... ok",
+      "test_mov_fhd422_accepts_422_10_bit (test_mode_media.ModeMediaTests.test_mov_fhd422_accepts_422_10_bit) ... ok",
+      "test_mp4_4k_sampling_and_bit_depth_are_independent (test_mode_media.ModeMediaTests.test_mp4_4k_sampling_and_bit_depth_are_independent) ... ok",
+      "test_pal_rates_remain_integer_with_ntsc_timebase_option (test_mode_media.ModeMediaTests.test_pal_rates_remain_integer_with_ntsc_timebase_option) ... ok",
+      "test_query_modes_api_and_cli (test_mode_media.ModeMediaTests.test_query_modes_api_and_cli) ... ok",
+      "test_slow_4k48_requires_fractional_playback_in_both_timebases (test_mode_media.ModeMediaTests.test_slow_4k48_requires_fractional_playback_in_both_timebases) ... ok",
+      "test_slow_fhd180_checks_playback_rate (test_mode_media.ModeMediaTests.test_slow_fhd180_checks_playback_rate) ... ok",
+      "test_bad_audio_arguments_exit_two (test_audio_budget.AudioTests.test_bad_audio_arguments_exit_two) ... ok",
+      "test_clip_selection_and_sample_quantization (test_audio_budget.AudioTests.test_clip_selection_and_sample_quantization) ... ok",
+      "test_media_errors_exit_one (test_audio_budget.AudioTests.test_media_errors_exit_one) ... ok",
+      "test_mov_with_video_preserves_both_pcm_channels (test_audio_budget.AudioTests.test_mov_with_video_preserves_both_pcm_channels) ... ok",
+      "test_native_pcm_silence_and_negative_rail (test_audio_budget.AudioTests.test_native_pcm_silence_and_negative_rail) ... ok",
+      "test_offset_audio_track_in_mp4_uses_media_timeline (test_audio_budget.AudioTests.test_offset_audio_track_in_mp4_uses_media_timeline) ... ok",
+      "test_wav_pulse_and_exact_clipping (test_audio_budget.AudioTests.test_wav_pulse_and_exact_clipping) ... ok",
+      "test_burst_duration_accounts_for_writing_after_last_frame (test_audio_budget.BudgetTests.test_burst_duration_accounts_for_writing_after_last_frame) ... ok",
+      "test_burst_ends_before_buffer_is_full (test_audio_budget.BudgetTests.test_burst_ends_before_buffer_is_full) ... ok",
+      "test_burst_fills_buffer_then_slows_and_drains (test_audio_budget.BudgetTests.test_burst_fills_buffer_then_slows_and_drains) ... ok",
+      "test_manual_record_payload_and_overhead (test_audio_budget.BudgetTests.test_manual_record_payload_and_overhead) ... ok",
+      "test_mode_misses_and_bad_budget_arguments (test_audio_budget.BudgetTests.test_mode_misses_and_bad_budget_arguments) ... ok",
+      "test_mode_record_clip_limits_and_override (test_audio_budget.BudgetTests.test_mode_record_clip_limits_and_override) ... ok",
+      "test_cli_outputs_json_for_file_and_argument_errors (test_calib_analysis.CalibrationTests.test_cli_outputs_json_for_file_and_argument_errors) ... ok",
+      "test_desqueeze_converges_for_both_factors_and_outputs_a_comparison (test_calib_analysis.CalibrationTests.test_desqueeze_converges_for_both_factors_and_outputs_a_comparison) ... ok",
+      "test_desqueeze_reports_wrong_factor_and_rejects_invalid_factors (test_calib_analysis.CalibrationTests.test_desqueeze_reports_wrong_factor_and_rejects_invalid_factors) ... ok",
+      "test_focus_demo_recovers_the_known_peak_with_both_metrics (test_calib_analysis.CalibrationTests.test_focus_demo_recovers_the_known_peak_with_both_metrics) ... ok",
+      "test_focus_holds_the_same_explicit_roi_and_uses_natural_file_order (test_calib_analysis.CalibrationTests.test_focus_holds_the_same_explicit_roi_and_uses_natural_file_order) ... ok",
+      "test_rolling_blank_input_is_a_data_error (test_calib_analysis.CalibrationTests.test_rolling_blank_input_is_a_data_error) ... ok",
+      "test_rolling_demo_does_not_publish_one_group_if_the_other_is_blocked (test_calib_analysis.CalibrationTests.test_rolling_demo_does_not_publish_one_group_if_the_other_is_blocked) ... ok",
+      "test_rolling_demo_round_trips_png_and_mov_with_global_control (test_calib_analysis.CalibrationTests.test_rolling_demo_round_trips_png_and_mov_with_global_control) ... ok",
+      "test_rolling_manual_wide_dark_line_has_exact_slope_and_readout (test_calib_analysis.CalibrationTests.test_rolling_manual_wide_dark_line_has_exact_slope_and_readout) ... ok",
+      "test_sequence_demo_is_valid_and_uses_exposure_start_span (test_calib_analysis.CalibrationTests.test_sequence_demo_is_valid_and_uses_exposure_start_span) ... ok",
+      "test_sequence_detects_missing_indices_even_with_correct_endpoints (test_calib_analysis.CalibrationTests.test_sequence_detects_missing_indices_even_with_correct_endpoints) ... ok",
+      "test_sequence_detects_unsorted_and_duplicate_frames (test_calib_analysis.CalibrationTests.test_sequence_detects_unsorted_and_duplicate_frames) ... ok",
+      "test_sequence_detects_wrong_span_and_both_exposure_conflict_boundaries (test_calib_analysis.CalibrationTests.test_sequence_detects_wrong_span_and_both_exposure_conflict_boundaries) ... ok",
+      "test_archive_write_error_preserves_simulation_report (test_tether_sim.TetherCliTests.test_archive_write_error_preserves_simulation_report) ... ok",
+      "test_cli_and_script_errors (test_tether_sim.TetherCliTests.test_cli_and_script_errors) ... ok",
+      "test_custom_event_array (test_tether_sim.TetherCliTests.test_custom_event_array) ... ok",
+      "test_custom_timeout_then_reconnect_and_receive_frame (test_tether_sim.TetherCliTests.test_custom_timeout_then_reconnect_and_receive_frame) ... ok",
+      "test_disconnect_reconnect (test_tether_sim.TetherCliTests.test_disconnect_reconnect) ... ok",
+      "test_failed_automatic_reconnect (test_tether_sim.TetherCliTests.test_failed_automatic_reconnect) ... ok",
+      "test_first_frame_timeout (test_tether_sim.TetherCliTests.test_first_frame_timeout) ... ok",
+      "test_happy_path_and_archive (test_tether_sim.TetherCliTests.test_happy_path_and_archive) ... ok",
+      "test_initial_timeout_remains_failure_after_disconnect (test_tether_sim.TetherCliTests.test_initial_timeout_remains_failure_after_disconnect) ... ok",
+      "test_invalid_transition (test_tether_sim.TetherCliTests.test_invalid_transition) ... ok",
+      "test_wifi_and_ble_conflicts (test_tether_sim.TetherCliTests.test_wifi_and_ble_conflicts) ... ok",
+      "test_wireless_stays_locked_after_live_view_timeout (test_tether_sim.TetherCliTests.test_wireless_stays_locked_after_live_view_timeout) ... ok",
+      "test_all_transition_edges (test_tether_sim.TetherStateTests.test_all_transition_edges) ... ok",
+      "test_transport_is_replaceable_and_rejections_do_not_call_it (test_tether_sim.TetherStateTests.test_transport_is_replaceable_and_rejections_do_not_call_it) ... ok",
+      "test_bad_arguments_and_missing_files (test_container.ContainerCLI.test_bad_arguments_and_missing_files) ... ok",
+      "test_bin_and_zip_both_modes (test_container.ContainerCLI.test_bin_and_zip_both_modes) ... ok",
+      "test_component_sha_and_wrong_key (test_container.ContainerCLI.test_component_sha_and_wrong_key) ... ok",
+      "test_crc_and_duplicate (test_container.ContainerCLI.test_crc_and_duplicate) ... ok",
+      "test_format_hints (test_container.ContainerCLI.test_format_hints) ... ok",
+      "test_header_checks (test_container.ContainerCLI.test_header_checks) ... ok",
+      "test_table_bounds_and_flags (test_container.ContainerCLI.test_table_bounds_and_flags) ... ok",
+      "test_zip_member_count (test_container.ContainerCLI.test_zip_member_count) ... ok",
+      "test_mc892_v24 (test_container.RealContainer.test_mc892_v24) ... ok",
+      "test_explicit_unreadable_key_has_json_error (test_re_updater_map.RealMC892.test_explicit_unreadable_key_has_json_error) ... ok",
+      "test_member_pin_covers_reserved_header_bytes (test_re_updater_map.RealMC892.test_member_pin_covers_reserved_header_bytes) ... ok",
+      "test_real_cli_all_components_and_boot_evidence (test_re_updater_map.RealMC892.test_real_cli_all_components_and_boot_evidence) ... ok",
+      "test_static_application_architecture_from_real_segments (test_re_updater_map.RealMC892.test_static_application_architecture_from_real_segments) ... ok",
+      "test_wrong_key_fails_plaintext_integrity (test_re_updater_map.RealMC892.test_wrong_key_fails_plaintext_integrity) ... ok",
+      "test_a32_pc_bias_opcode_and_bounds (test_re_updater_map.Synthetic.test_a32_pc_bias_opcode_and_bounds) ... ok",
+      "test_cp15_alignment_modes_and_long_registers (test_re_updater_map.Synthetic.test_cp15_alignment_modes_and_long_registers) ... ok",
+      "test_default_path_precedence (test_re_updater_map.Synthetic.test_default_path_precedence) ... ok",
+      "test_duplicate_header_flags_and_field_are_independent (test_re_updater_map.Synthetic.test_duplicate_header_flags_and_field_are_independent) ... ok",
+      "test_entire_public_table_required (test_re_updater_map.Synthetic.test_entire_public_table_required) ... ok",
+      "test_explicit_missing_zip_does_not_fall_back (test_re_updater_map.Synthetic.test_explicit_missing_zip_does_not_fall_back) ... ok",
+      "test_known_digest_encodings (test_re_updater_map.Synthetic.test_known_digest_encodings) ... ok",
+      "test_l1_immediate_rotation_movw_and_literal (test_re_updater_map.Synthetic.test_l1_immediate_rotation_movw_and_literal) ... ok",
+      "test_load_header_nonempty_and_empty_spans (test_re_updater_map.Synthetic.test_load_header_nonempty_and_empty_spans) ... ok",
+      "test_load_window_lookup_and_fallback (test_re_updater_map.Synthetic.test_load_window_lookup_and_fallback) ... ok",
+      "test_overlay_binding_rejects_reversed_or_duplicate_scatter_rows (test_re_updater_map.Synthetic.test_overlay_binding_rejects_reversed_or_duplicate_scatter_rows) ... ok",
+      "test_p256_point_interpretation (test_re_updater_map.Synthetic.test_p256_point_interpretation) ... ok",
+      "test_table_count_size_and_fingerprint (test_re_updater_map.Synthetic.test_table_count_size_and_fingerprint) ... ok",
+      "test_thumb_literal_pc_alignment (test_re_updater_map.Synthetic.test_thumb_literal_pc_alignment) ... ok",
+      "test_usb_extent_uses_data_after_the_header (test_re_updater_map.Synthetic.test_usb_extent_uses_data_after_the_header) ... ok",
+      "test_usb_header_and_vector_classes (test_re_updater_map.Synthetic.test_usb_header_and_vector_classes) ... ok",
+      "test_usb_reset_link_needs_two_independent_exception_vectors (test_re_updater_map.Synthetic.test_usb_reset_link_needs_two_independent_exception_vectors) ... ok",
+      "test_all_i_names_join_real_profiles_and_omit_templates (test_re_video_tables.RealMC892.test_all_i_names_join_real_profiles_and_omit_templates) ... ok",
+      "test_arm_media_strings_cross_segments_and_waveform_forwarding (test_re_video_tables.RealMC892.test_arm_media_strings_cross_segments_and_waveform_forwarding) ... ok",
+      "test_card_export_import_and_named_partitions (test_re_video_tables.RealMC892.test_card_export_import_and_named_partitions) ... ok",
+      "test_duration_and_architecture_witnesses (test_re_video_tables.RealMC892.test_duration_and_architecture_witnesses) ... ok",
+      "test_family_crosswalk_and_evidence_boundaries (test_re_video_tables.RealMC892.test_family_crosswalk_and_evidence_boundaries) ... ok",
+      "test_menu_feature_evidence_and_eep_templates (test_re_video_tables.RealMC892.test_menu_feature_evidence_and_eep_templates) ... ok",
+      "test_raw_dimensions_in_indexed_program_table_and_hdmi_fields (test_re_video_tables.RealMC892.test_raw_dimensions_in_indexed_program_table_and_hdmi_fields) ... ok",
+      "test_rom_ram_qid_attributes_and_dispatch (test_re_video_tables.RealMC892.test_rom_ram_qid_attributes_and_dispatch) ... ok",
+      "test_secret_scan_of_output_and_three_deliverables (test_re_video_tables.RealMC892.test_secret_scan_of_output_and_three_deliverables) ... ok",
+      "test_separate_template_sets (test_re_video_tables.RealMC892.test_separate_template_sets) ... ok",
+      "test_source_identity_and_segments (test_re_video_tables.RealMC892.test_source_identity_and_segments) ... ok",
+      "test_two_clock_selectors_and_encoder_geometry (test_re_video_tables.RealMC892.test_two_clock_selectors_and_encoder_geometry) ... ok",
+      "test_a32_text_pair_checks_register_predicate_and_linked_address (test_re_video_tables.SyntheticTables.test_a32_text_pair_checks_register_predicate_and_linked_address) ... ok",
+      "test_changed_anchor_is_an_error (test_re_video_tables.SyntheticTables.test_changed_anchor_is_an_error) ... ok",
+      "test_encoder_keeps_coded_size_and_distinct_bitrates (test_re_video_tables.SyntheticTables.test_encoder_keeps_coded_size_and_distinct_bitrates) ... ok",
+      "test_menu_references_both_sections_and_resolves_english (test_re_video_tables.SyntheticTables.test_menu_references_both_sections_and_resolves_english) ... ok",
+      "test_named_profiles_need_complete_terminated_strings (test_re_video_tables.SyntheticTables.test_named_profiles_need_complete_terminated_strings) ... ok",
+      "test_relative_jumps_use_table_base_and_allow_aliases (test_re_video_tables.SyntheticTables.test_relative_jumps_use_table_base_and_allow_aliases) ... ok",
+      "test_template_pairs_and_terminator (test_re_video_tables.SyntheticTables.test_template_pairs_and_terminator) ... ok",
+      "test_thumb_text_aligns_pc_and_checks_the_complete_name (test_re_video_tables.SyntheticTables.test_thumb_text_aligns_pc_and_checks_the_complete_name) ... ok",
+      "test_arm_vectors_and_literal (test_re_qemu_boot.Formats.test_arm_vectors_and_literal) ... ok",
+      "test_descriptor_table_and_empty_sections (test_re_qemu_boot.Formats.test_descriptor_table_and_empty_sections) ... ok",
+      "test_fdt_bad_bounds_names_tokens (test_re_qemu_boot.Formats.test_fdt_bad_bounds_names_tokens) ... ok",
+      "test_fdt_reg_above_four_gib (test_re_qemu_boot.Formats.test_fdt_reg_above_four_gib) ... ok",
+      "test_load_copy_and_zero (test_re_qemu_boot.Formats.test_load_copy_and_zero) ... ok",
+      "test_output_rejects_partial_guard_table_and_crc_errors (test_re_qemu_boot.Formats.test_output_rejects_partial_guard_table_and_crc_errors) ... ok",
+      "test_qemu_lookup_order (test_re_qemu_boot.Formats.test_qemu_lookup_order) ... ok",
+      "test_timeout_validation (test_re_qemu_boot.Formats.test_timeout_validation) ... ok",
+      "test_real_qemu_arm_thumb_and_kernel (test_re_qemu_boot.StockFirmware.test_real_qemu_arm_thumb_and_kernel) ... ok",
+      "test_real_static_boot_chain (test_re_qemu_boot.StockFirmware.test_real_static_boot_chain) ... ok",
+      "test_real_timeout_has_no_result_and_cleans_up (test_re_qemu_boot.StockFirmware.test_real_timeout_has_no_result_and_cleans_up) ... ok",
+      "test_requested_files_contain_no_private_key (test_re_qemu_boot.StockFirmware.test_requested_files_contain_no_private_key) ... ok",
+      "test_wrong_key_and_wrong_image_fail_before_guest (test_re_qemu_boot.StockFirmware.test_wrong_key_and_wrong_image_fail_before_guest) ... ok",
+      "test_zero_exit_without_guest_evidence_is_rejected (test_re_qemu_boot.StockFirmware.test_zero_exit_without_guest_evidence_is_rejected) ... ok",
+      "test_elf_linked_strings_sections_and_needed (test_re_linux_ipc_usb.FormatTests.test_elf_linked_strings_sections_and_needed) ... ok",
+      "test_geometry_fragment_export_and_truncation (test_re_linux_ipc_usb.FormatTests.test_geometry_fragment_export_and_truncation) ... ok",
+      "test_lzo_dictionary_overlap_and_limits (test_re_linux_ipc_usb.FormatTests.test_lzo_dictionary_overlap_and_limits) ... ok",
+      "test_raw_image_cli_via_stdin (test_re_linux_ipc_usb.FormatTests.test_raw_image_cli_via_stdin) ... ok",
+      "test_root_straddles_metadata_hardlink_sparse_and_fragments (test_re_linux_ipc_usb.FormatTests.test_root_straddles_metadata_hardlink_sparse_and_fragments) ... ok",
+      "test_thumb_branches_and_literal_use_instruction_pc (test_re_linux_ipc_usb.FormatTests.test_thumb_branches_and_literal_use_instruction_pc) ... ok",
+      "test_usb_counts_vs_magic_only (test_re_linux_ipc_usb.FormatTests.test_usb_counts_vs_magic_only) ... ok",
+      "test_boot_ipc_modules_and_pci (test_re_linux_ipc_usb.MC892Tests.test_boot_ipc_modules_and_pci) ... ok",
+      "test_cli_roundtrips_and_private_outputs (test_re_linux_ipc_usb.MC892Tests.test_cli_roundtrips_and_private_outputs) ... ok",
+      "test_deliverables_private_scan (test_re_linux_ipc_usb.MC892Tests.test_deliverables_private_scan) ... ok",
+      "test_every_inode_and_regular_file (test_re_linux_ipc_usb.MC892Tests.test_every_inode_and_regular_file) ... ok",
+      "test_extension_handlers_and_parameter_widths (test_re_linux_ipc_usb.MC892Tests.test_extension_handlers_and_parameter_widths) ... ok",
+      "test_functionfs_ep0_and_controller_state (test_re_linux_ipc_usb.MC892Tests.test_functionfs_ep0_and_controller_state) ... ok",
+      "test_getdeviceinfo_array_selection (test_re_linux_ipc_usb.MC892Tests.test_getdeviceinfo_array_selection) ... ok",
+      "test_icc_argument_is_decoded_at_the_branch (test_re_linux_ipc_usb.MC892Tests.test_icc_argument_is_decoded_at_the_branch) ... ok",
+      "test_icc_minor_owners_and_unix_peers (test_re_linux_ipc_usb.MC892Tests.test_icc_minor_owners_and_unix_peers) ... ok",
+      "test_menu_camera_cgi_and_elf (test_re_linux_ipc_usb.MC892Tests.test_menu_camera_cgi_and_elf) ... ok",
+      "test_mnt_pid_mode_translation_and_linux_slot (test_re_linux_ipc_usb.MC892Tests.test_mnt_pid_mode_translation_and_linux_slot) ... ok",
+      "test_real_segments_and_kernel (test_re_linux_ipc_usb.MC892Tests.test_real_segments_and_kernel) ... ok",
+      "test_report_contains_both_complete_inventories (test_re_linux_ipc_usb.MC892Tests.test_report_contains_both_complete_inventories) ... ok",
+      "test_tether_tables_and_ptpip (test_re_linux_ipc_usb.MC892Tests.test_tether_tables_and_ptpip) ... ok",
+      "test_usb_static_ids_and_interface_descriptors (test_re_linux_ipc_usb.MC892Tests.test_usb_static_ids_and_interface_descriptors) ... ok",
+      "test_wrong_key_returns_no_plaintext (test_re_linux_ipc_usb.MC892Tests.test_wrong_key_returns_no_plaintext) ... ok",
+      "test_calibration_page_trailers (test_re_abi_coproc.ContentTests.test_calibration_page_trailers) ... ok",
+      "test_cdnn_length_prefixed_name_and_padding (test_re_abi_coproc.ContentTests.test_cdnn_length_prefixed_name_and_padding) ... ok",
+      "test_cdnn_rejects_damaged_counts_and_spans (test_re_abi_coproc.ContentTests.test_cdnn_rejects_damaged_counts_and_spans) ... ok",
+      "test_common_microcode_prefix_handles_divergence_and_eof (test_re_abi_coproc.ContentTests.test_common_microcode_prefix_handles_divergence_and_eof) ... ok",
+      "test_coverage_and_first_fill_mismatch (test_re_abi_coproc.ContentTests.test_coverage_and_first_fill_mismatch) ... ok",
+      "test_host_word_classes_require_alignment (test_re_abi_coproc.ContentTests.test_host_word_classes_require_alignment) ... ok",
+      "test_key_scanner_on_synthetic_values (test_re_abi_coproc.ContentTests.test_key_scanner_on_synthetic_values) ... ok",
+      "test_load_header_word_relations (test_re_abi_coproc.ContentTests.test_load_header_word_relations) ... ok",
+      "test_ow_affine_positive_control_and_damaged_page (test_re_abi_coproc.ContentTests.test_ow_affine_positive_control_and_damaged_page) ... ok",
+      "test_query_disassembly_rejects_non_code (test_re_abi_coproc.ContentTests.test_query_disassembly_rejects_non_code) ... ok",
+      "test_short_fdt_or_usb_vectors (test_re_abi_coproc.ContentTests.test_short_fdt_or_usb_vectors) ... ok",
+      "test_thumb_movs_is_decoded (test_re_abi_coproc.ContentTests.test_thumb_movs_is_decoded) ... ok",
+      "test_thumb_walk_checks_returns_and_literal_coverage (test_re_abi_coproc.ContentTests.test_thumb_walk_checks_returns_and_literal_coverage) ... ok",
+      "test_trailing_ff_maximal_suffix (test_re_abi_coproc.ContentTests.test_trailing_ff_maximal_suffix) ... ok",
+      "test_vlt_mask_alignment_and_register (test_re_abi_coproc.ContentTests.test_vlt_mask_alignment_and_register) ... ok",
+      "test_zip_member_mismatch_precedes_decryption (test_re_abi_coproc.ContentTests.test_zip_member_mismatch_precedes_decryption) ... ok",
+      "test_existing_container_inspector_agrees (test_re_abi_coproc.RealMC892Tests.test_existing_container_inspector_agrees) ... ok",
+      "test_real_incorrect_layer_offset (test_re_abi_coproc.RealMC892Tests.test_real_incorrect_layer_offset) ... ok",
+      "test_real_key_absent_from_all_four_deliverables (test_re_abi_coproc.RealMC892Tests.test_real_key_absent_from_all_four_deliverables) ... ok",
+      "test_real_lut_grid_branches_and_mask_format (test_re_abi_coproc.RealMC892Tests.test_real_lut_grid_branches_and_mask_format) ... ok",
+      "test_real_lut_size_and_code_digest_mismatch (test_re_abi_coproc.RealMC892Tests.test_real_lut_size_and_code_digest_mismatch) ... ok",
+      "test_real_query_digest_mismatch (test_re_abi_coproc.RealMC892Tests.test_real_query_digest_mismatch) ... ok",
+      "test_real_shifted_resource_anchor (test_re_abi_coproc.RealMC892Tests.test_real_shifted_resource_anchor) ... ok",
+      "test_real_swapped_graphics_targets (test_re_abi_coproc.RealMC892Tests.test_real_swapped_graphics_targets) ... ok",
+      "test_real_tables_and_padding_from_original_bytes (test_re_abi_coproc.RealMC892Tests.test_real_tables_and_padding_from_original_bytes) ... ok",
+      "test_real_trailing_ff_maximality (test_re_abi_coproc.RealMC892Tests.test_real_trailing_ff_maximality) ... ok",
+      "test_real_v1_reader_remains_usable (test_re_abi_coproc.RealMC892Tests.test_real_v1_reader_remains_usable) ... ok",
+      "test_real_v2_reader_remains_usable (test_re_abi_coproc.RealMC892Tests.test_real_v2_reader_remains_usable) ... ok",
+      "test_real_zip_cli_all_parts (test_re_abi_coproc.RealMC892Tests.test_real_zip_cli_all_parts) ... ok",
+      "test_wrong_key_fails_first_segment (test_re_abi_coproc.RealMC892Tests.test_wrong_key_fails_first_segment) ... ok",
+      "test_anchor_bounds_and_duplicate_ids (test_re_abi_coproc.RegistryTests.test_anchor_bounds_and_duplicate_ids) ... ok",
+      "test_descriptor_overlap_and_duplicate_name (test_re_abi_coproc.RegistryTests.test_descriptor_overlap_and_duplicate_name) ... ok",
+      "test_duplicate_json_fields (test_re_abi_coproc.RegistryTests.test_duplicate_json_fields) ... ok",
+      "test_firmware_location_preference_and_fallback (test_re_abi_coproc.RegistryTests.test_firmware_location_preference_and_fallback) ... ok",
+      "test_invalid_evidence_and_missing_references (test_re_abi_coproc.RegistryTests.test_invalid_evidence_and_missing_references) ... ok",
+      "test_missing_coprocessor_and_impossible_byte_counts (test_re_abi_coproc.RegistryTests.test_missing_coprocessor_and_impossible_byte_counts) ... ok",
+      "test_schema_and_inventory (test_re_abi_coproc.RegistryTests.test_schema_and_inventory) ... ok",
+      "test_v1_registry_projection_preserves_original_bytes (test_re_abi_coproc.RegistryTests.test_v1_registry_projection_preserves_original_bytes) ... ok",
+      "test_v2_independent_evidence_levels (test_re_abi_coproc.RegistryTests.test_v2_independent_evidence_levels) ... ok",
+      "test_v2_projection_preserves_original_bytes (test_re_abi_coproc.RegistryTests.test_v2_projection_preserves_original_bytes) ... ok",
+      "test_v2_query_and_coverage_schema (test_re_abi_coproc.RegistryTests.test_v2_query_and_coverage_schema) ... ok",
+      "test_v3_graphics_name_tag_stride_and_entry_instruction (test_re_abi_coproc.RegistryTests.test_v3_graphics_name_tag_stride_and_entry_instruction) ... ok",
+      "test_v3_routine_and_literal_bounds (test_re_abi_coproc.RegistryTests.test_v3_routine_and_literal_bounds) ... ok",
+      "test_v3_tail_schema_includes_the_predecessor (test_re_abi_coproc.RegistryTests.test_v3_tail_schema_includes_the_predecessor) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 204 tests in 49.309s",
+      "",
+      "OK"
+    ]
+  },
+  "reference_repo": {
+    "head": "626d3726b6c11e99c771e5d3a40b7c74633e6ce0",
+    "porcelain": ""
+  },
+  "readme_replay": {
+    "shell": "zsh -e -o pipefail",
+    "blocks": 9,
+    "samples": "already cached locally",
+    "exit": 0,
+    "executor": "Antigravity host",
+    "completed_markers": [
+      "HANDOVER_BLOCK_1_OK",
+      "HANDOVER_BLOCK_2_OK",
+      "HANDOVER_BLOCK_3_OK",
+      "HANDOVER_BLOCK_4_OK",
+      "HANDOVER_BLOCK_5_OK",
+      "HANDOVER_BLOCK_6_OK",
+      "HANDOVER_BLOCK_7_OK",
+      "HANDOVER_BLOCK_8_OK",
+      "HANDOVER_BLOCK_9_OK"
+    ],
+    "log_sha256": {
+      "script": "e6612c7ed7f5a8cb049b23d34e733644762bc30a2d03ce7eecb0e53b808da31a",
+      "stdout": "aec18b18563ccc320cc259cbd3f27809bacd7c29f3a42144e14a6cc9796b3c5a",
+      "stderr": "0c4bb39181c9881cb4a1dc0747fbe8c28c5d9782a74c66c90e3d7718523bb845"
+    }
+  },
+  "prior_validation": [
+    {
+      "observed_at": "2026-12-01T14:43:21+08:00",
+      "tests": {
+        "command": "\"$py\" -B -m unittest -v test_offline test_workflows",
+        "exit": 0,
+        "stderr": [
+          "test_damaged_member (test_offline.OfflineTests.test_damaged_member) ... ok",
+          "test_missing_file (test_offline.OfflineTests.test_missing_file) ... ok",
+          "test_official_cube_in_ffmpeg (test_offline.OfflineTests.test_official_cube_in_ffmpeg) ... ok",
+          "test_panasonic_vlt_library (test_offline.OfflineTests.test_panasonic_vlt_library) ... ok",
+          "test_plain_bin (test_offline.OfflineTests.test_plain_bin) ... ok",
+          "test_truncated_zip (test_offline.OfflineTests.test_truncated_zip) ... ok",
+          "test_unsupported_input (test_offline.OfflineTests.test_unsupported_input) ... ok",
+          "test_vlt_batch (test_offline.OfflineTests.test_vlt_batch) ... ok",
+          "test_vlt_identity (test_offline.OfflineTests.test_vlt_identity) ... ok",
+          "test_vlt_import_filename (test_offline.OfflineTests.test_vlt_import_filename) ... ok",
+          "test_vlt_invalid_content (test_offline.OfflineTests.test_vlt_invalid_content) ... ok",
+          "test_vlt_trilinear_and_chart (test_offline.OfflineTests.test_vlt_trilinear_and_chart) ... ok",
+          "test_zip (test_offline.OfflineTests.test_zip) ... ok",
+          "test_flash (test_workflows.WorkflowTests.test_flash) ... ok",
+          "test_media (test_workflows.WorkflowTests.test_media) ... ok",
+          "test_modes (test_workflows.WorkflowTests.test_modes) ... ok",
+          "test_qemu_serial_and_timeout (test_workflows.WorkflowTests.test_qemu_serial_and_timeout) ... ok",
+          "test_scopes (test_workflows.WorkflowTests.test_scopes) ... ok",
+          "test_wedge (test_workflows.WorkflowTests.test_wedge) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 19 tests in 4.495s",
+          "",
+          "OK"
+        ]
+      },
+      "readme_replay": {
+        "shell": "zsh -e -o pipefail",
+        "blocks": 5,
+        "samples": "already cached locally",
+        "exit": 0
+      }
+    },
+    {
+      "observed_at": "2026-12-01T15:55:33+08:00",
+      "tests": {
+        "command": "\"$py\" -B -m unittest -v test_offline test_workflows test_mode_media test_audio_budget test_calib_analysis test_tether_sim test_container",
+        "exit": 0,
+        "total": 81,
+        "passed": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_seconds": 20.401,
+        "by_module": {
+          "test_offline": 13,
+          "test_workflows": 6,
+          "test_mode_media": 13,
+          "test_audio_budget": 13,
+          "test_calib_analysis": 13,
+          "test_tether_sim": 14,
+          "test_container": 9
+        },
+        "stderr": [
+          "test_damaged_member (test_offline.OfflineTests.test_damaged_member) ... ok",
+          "test_missing_file (test_offline.OfflineTests.test_missing_file) ... ok",
+          "test_official_cube_in_ffmpeg (test_offline.OfflineTests.test_official_cube_in_ffmpeg) ... ok",
+          "test_panasonic_vlt_library (test_offline.OfflineTests.test_panasonic_vlt_library) ... ok",
+          "test_plain_bin (test_offline.OfflineTests.test_plain_bin) ... ok",
+          "test_truncated_zip (test_offline.OfflineTests.test_truncated_zip) ... ok",
+          "test_unsupported_input (test_offline.OfflineTests.test_unsupported_input) ... ok",
+          "test_vlt_batch (test_offline.OfflineTests.test_vlt_batch) ... ok",
+          "test_vlt_identity (test_offline.OfflineTests.test_vlt_identity) ... ok",
+          "test_vlt_import_filename (test_offline.OfflineTests.test_vlt_import_filename) ... ok",
+          "test_vlt_invalid_content (test_offline.OfflineTests.test_vlt_invalid_content) ... ok",
+          "test_vlt_trilinear_and_chart (test_offline.OfflineTests.test_vlt_trilinear_and_chart) ... ok",
+          "test_zip (test_offline.OfflineTests.test_zip) ... ok",
+          "test_flash (test_workflows.WorkflowTests.test_flash) ... ok",
+          "test_media (test_workflows.WorkflowTests.test_media) ... ok",
+          "test_modes (test_workflows.WorkflowTests.test_modes) ... ok",
+          "test_qemu_serial_and_timeout (test_workflows.WorkflowTests.test_qemu_serial_and_timeout) ... ok",
+          "test_scopes (test_workflows.WorkflowTests.test_scopes) ... ok",
+          "test_wedge (test_workflows.WorkflowTests.test_wedge) ... ok",
+          "test_external_opt_in_checks_only_mode_size_and_fps (test_mode_media.ModeMediaTests.test_external_opt_in_checks_only_mode_size_and_fps) ... ok",
+          "test_invalid_mode_conditions_fail_before_probing (test_mode_media.ModeMediaTests.test_invalid_mode_conditions_fail_before_probing) ... ok",
+          "test_legacy_json_without_mode (test_mode_media.ModeMediaTests.test_legacy_json_without_mode) ... ok",
+          "test_mov_6k_exact (test_mode_media.ModeMediaTests.test_mov_6k_exact) ... ok",
+          "test_mov_6k_missing_or_wrong_transfer (test_mode_media.ModeMediaTests.test_mov_6k_missing_or_wrong_transfer) ... ok",
+          "test_mov_6k_ntsc_differs_from_exact (test_mode_media.ModeMediaTests.test_mov_6k_ntsc_differs_from_exact) ... ok",
+          "test_mov_6k_wrong_size (test_mode_media.ModeMediaTests.test_mov_6k_wrong_size) ... ok",
+          "test_mov_fhd422_accepts_422_10_bit (test_mode_media.ModeMediaTests.test_mov_fhd422_accepts_422_10_bit) ... ok",
+          "test_mp4_4k_sampling_and_bit_depth_are_independent (test_mode_media.ModeMediaTests.test_mp4_4k_sampling_and_bit_depth_are_independent) ... ok",
+          "test_pal_rates_remain_integer_with_ntsc_timebase_option (test_mode_media.ModeMediaTests.test_pal_rates_remain_integer_with_ntsc_timebase_option) ... ok",
+          "test_query_modes_api_and_cli (test_mode_media.ModeMediaTests.test_query_modes_api_and_cli) ... ok",
+          "test_slow_4k48_requires_fractional_playback_in_both_timebases (test_mode_media.ModeMediaTests.test_slow_4k48_requires_fractional_playback_in_both_timebases) ... ok",
+          "test_slow_fhd180_checks_playback_rate (test_mode_media.ModeMediaTests.test_slow_fhd180_checks_playback_rate) ... ok",
+          "test_bad_audio_arguments_exit_two (test_audio_budget.AudioTests.test_bad_audio_arguments_exit_two) ... ok",
+          "test_clip_selection_and_sample_quantization (test_audio_budget.AudioTests.test_clip_selection_and_sample_quantization) ... ok",
+          "test_media_errors_exit_one (test_audio_budget.AudioTests.test_media_errors_exit_one) ... ok",
+          "test_mov_with_video_preserves_both_pcm_channels (test_audio_budget.AudioTests.test_mov_with_video_preserves_both_pcm_channels) ... ok",
+          "test_native_pcm_silence_and_negative_rail (test_audio_budget.AudioTests.test_native_pcm_silence_and_negative_rail) ... ok",
+          "test_offset_audio_track_in_mp4_uses_media_timeline (test_audio_budget.AudioTests.test_offset_audio_track_in_mp4_uses_media_timeline) ... ok",
+          "test_wav_pulse_and_exact_clipping (test_audio_budget.AudioTests.test_wav_pulse_and_exact_clipping) ... ok",
+          "test_burst_duration_accounts_for_writing_after_last_frame (test_audio_budget.BudgetTests.test_burst_duration_accounts_for_writing_after_last_frame) ... ok",
+          "test_burst_ends_before_buffer_is_full (test_audio_budget.BudgetTests.test_burst_ends_before_buffer_is_full) ... ok",
+          "test_burst_fills_buffer_then_slows_and_drains (test_audio_budget.BudgetTests.test_burst_fills_buffer_then_slows_and_drains) ... ok",
+          "test_manual_record_payload_and_overhead (test_audio_budget.BudgetTests.test_manual_record_payload_and_overhead) ... ok",
+          "test_mode_misses_and_bad_budget_arguments (test_audio_budget.BudgetTests.test_mode_misses_and_bad_budget_arguments) ... ok",
+          "test_mode_record_clip_limits_and_override (test_audio_budget.BudgetTests.test_mode_record_clip_limits_and_override) ... ok",
+          "test_cli_outputs_json_for_file_and_argument_errors (test_calib_analysis.CalibrationTests.test_cli_outputs_json_for_file_and_argument_errors) ... ok",
+          "test_desqueeze_converges_for_both_factors_and_outputs_a_comparison (test_calib_analysis.CalibrationTests.test_desqueeze_converges_for_both_factors_and_outputs_a_comparison) ... ok",
+          "test_desqueeze_reports_wrong_factor_and_rejects_invalid_factors (test_calib_analysis.CalibrationTests.test_desqueeze_reports_wrong_factor_and_rejects_invalid_factors) ... ok",
+          "test_focus_demo_recovers_the_known_peak_with_both_metrics (test_calib_analysis.CalibrationTests.test_focus_demo_recovers_the_known_peak_with_both_metrics) ... ok",
+          "test_focus_holds_the_same_explicit_roi_and_uses_natural_file_order (test_calib_analysis.CalibrationTests.test_focus_holds_the_same_explicit_roi_and_uses_natural_file_order) ... ok",
+          "test_rolling_blank_input_is_a_data_error (test_calib_analysis.CalibrationTests.test_rolling_blank_input_is_a_data_error) ... ok",
+          "test_rolling_demo_does_not_publish_one_group_if_the_other_is_blocked (test_calib_analysis.CalibrationTests.test_rolling_demo_does_not_publish_one_group_if_the_other_is_blocked) ... ok",
+          "test_rolling_demo_round_trips_png_and_mov_with_global_control (test_calib_analysis.CalibrationTests.test_rolling_demo_round_trips_png_and_mov_with_global_control) ... ok",
+          "test_rolling_manual_wide_dark_line_has_exact_slope_and_readout (test_calib_analysis.CalibrationTests.test_rolling_manual_wide_dark_line_has_exact_slope_and_readout) ... ok",
+          "test_sequence_demo_is_valid_and_uses_exposure_start_span (test_calib_analysis.CalibrationTests.test_sequence_demo_is_valid_and_uses_exposure_start_span) ... ok",
+          "test_sequence_detects_missing_indices_even_with_correct_endpoints (test_calib_analysis.CalibrationTests.test_sequence_detects_missing_indices_even_with_correct_endpoints) ... ok",
+          "test_sequence_detects_unsorted_and_duplicate_frames (test_calib_analysis.CalibrationTests.test_sequence_detects_unsorted_and_duplicate_frames) ... ok",
+          "test_sequence_detects_wrong_span_and_both_exposure_conflict_boundaries (test_calib_analysis.CalibrationTests.test_sequence_detects_wrong_span_and_both_exposure_conflict_boundaries) ... ok",
+          "test_archive_write_error_preserves_simulation_report (test_tether_sim.TetherCliTests.test_archive_write_error_preserves_simulation_report) ... ok",
+          "test_cli_and_script_errors (test_tether_sim.TetherCliTests.test_cli_and_script_errors) ... ok",
+          "test_custom_event_array (test_tether_sim.TetherCliTests.test_custom_event_array) ... ok",
+          "test_custom_timeout_then_reconnect_and_receive_frame (test_tether_sim.TetherCliTests.test_custom_timeout_then_reconnect_and_receive_frame) ... ok",
+          "test_disconnect_reconnect (test_tether_sim.TetherCliTests.test_disconnect_reconnect) ... ok",
+          "test_failed_automatic_reconnect (test_tether_sim.TetherCliTests.test_failed_automatic_reconnect) ... ok",
+          "test_first_frame_timeout (test_tether_sim.TetherCliTests.test_first_frame_timeout) ... ok",
+          "test_happy_path_and_archive (test_tether_sim.TetherCliTests.test_happy_path_and_archive) ... ok",
+          "test_initial_timeout_remains_failure_after_disconnect (test_tether_sim.TetherCliTests.test_initial_timeout_remains_failure_after_disconnect) ... ok",
+          "test_invalid_transition (test_tether_sim.TetherCliTests.test_invalid_transition) ... ok",
+          "test_wifi_and_ble_conflicts (test_tether_sim.TetherCliTests.test_wifi_and_ble_conflicts) ... ok",
+          "test_wireless_stays_locked_after_live_view_timeout (test_tether_sim.TetherCliTests.test_wireless_stays_locked_after_live_view_timeout) ... ok",
+          "test_all_transition_edges (test_tether_sim.TetherStateTests.test_all_transition_edges) ... ok",
+          "test_transport_is_replaceable_and_rejections_do_not_call_it (test_tether_sim.TetherStateTests.test_transport_is_replaceable_and_rejections_do_not_call_it) ... ok",
+          "test_bad_arguments_and_missing_files (test_container.ContainerCLI.test_bad_arguments_and_missing_files) ... ok",
+          "test_bin_and_zip_both_modes (test_container.ContainerCLI.test_bin_and_zip_both_modes) ... ok",
+          "test_component_sha_and_wrong_key (test_container.ContainerCLI.test_component_sha_and_wrong_key) ... ok",
+          "test_crc_and_duplicate (test_container.ContainerCLI.test_crc_and_duplicate) ... ok",
+          "test_format_hints (test_container.ContainerCLI.test_format_hints) ... ok",
+          "test_header_checks (test_container.ContainerCLI.test_header_checks) ... ok",
+          "test_table_bounds_and_flags (test_container.ContainerCLI.test_table_bounds_and_flags) ... ok",
+          "test_zip_member_count (test_container.ContainerCLI.test_zip_member_count) ... ok",
+          "test_mc892_v24 (test_container.RealContainer.test_mc892_v24) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 81 tests in 20.401s",
+          "",
+          "OK"
+        ]
+      },
+      "readme_replay": {
+        "shell": "zsh -e -o pipefail",
+        "blocks": 9,
+        "samples": "already cached locally",
+        "exit": 0,
+        "executor": "Antigravity host",
+        "completed_markers": [
+          "BLOCK_1_OK",
+          "BLOCK_2_OK",
+          "BLOCK_3_OK",
+          "BLOCK_4_OK",
+          "BLOCK_5_OK",
+          "BLOCK_6_OK",
+          "BLOCK_7_OK",
+          "BLOCK_8_OK",
+          "BLOCK_9_OK"
+        ],
+        "log_sha256": {
+          "script": "71e9ba5a21cccce58a7d0cfa7d55589f4bc0601c6c8680f441da601487dd2731",
+          "stdout": "94d0cae029ca991785d6a12ffcbe2fa7a7a28e984249e4130cdaae5e3982d2e4",
+          "stderr": "e68fa5c36c357967d3cfbcb2df382a85d34c34462a7311e2ee0062bfe7e815d9"
+        }
+      }
+    }
+  ],
+  "workspace_checks": {
+    "firmware_ignore": ".gitignore:2:/firmware/\tfirmware/S1___V24.zip",
+    "tracked_firmware_or_keys": [],
+    "external_s1_key_scan": {
+      "scope": "all regular non-.git files under lumix-s1 (including ignored firmware and evidence) plus replay stdout/stderr",
+      "files_scanned": 51,
+      "matching_files": 0,
+      "representations": [
+        "raw 16B",
+        "hex lower/upper",
+        "base64",
+        "utf-16-le hex",
+        "8-hex prefix/suffix"
+      ]
+    }
+  }
+}

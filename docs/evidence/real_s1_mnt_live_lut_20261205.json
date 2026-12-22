@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-05",
+  "status": "HARDWARE_VERIFIED",
+  "camera": "Panasonic DC-S1 (MC892 V2.40)",
+  "usb_id": "04da:2370",
+  "transport": "pyusb-04da:2370 (EP 0x01 OUT / 0x81 IN, settle=0.01s, timeout=4.0s)",
+  "photo_style_observed": "Standard (STD.)",
+  "non_volatile_writes": {
+    "nand": 0,
+    "eeprom": 0,
+    "note": "Volatile RAM only (0x00E04000..0x00E06BA7 + cold hook 0x01C52600); power-cycle or uninstall restores 100% stock."
+  },
+  "probe": {
+    "gate_cleared": true,
+    "vendor": "Panasonic",
+    "model": "DC-S1",
+    "fw_prefix": "S1___",
+    "is_dc_s1_mc892": true,
+    "eep_act_markers": ["0x1234", "0x1234"],
+    "eep_act_valid": true,
+    "region_word_0x165c26": "0x0002",
+    "trampoline_0x01c53c60": ["0xF7FE", "0xBCCE"],
+    "trampoline_stock": true,
+    "hook_0x01c52600": ["0xE92D", "0x4FF1"],
+    "hook_state": "stock",
+    "slot_ptrs": {
+      "slot0": "0x00166000",
+      "slot1": "0x00166C00",
+      "slot2": "0x00167800"
+    },
+    "slots_verified": true,
+    "ready_for_install": true
+  },
+  "eeprom_backup_summary": {
+    "total_bytes": 525312,
+    "eep_fix_sha256": "2604bad63d67d46e95e1093bf787e41ebee4c0eb0e81681ad3e60931acd9bef5",
+    "eep_adj_non_trivial_bytes": 14369,
+    "eep_act_a_size": 512,
+    "eep_act_b_size": 512,
+    "note": "Per-body calibration binary (eep_adj_128k.bin) is stored offline outside Git."
+  },
+  "install": {
+    "ok": true,
+    "stage1_bytes": 80,
+    "stage1_sha256": "e5e6b8d3646d41d311e94c25ef9891fb052e022b89acf939b7c381edb9864c31",
+    "stage2_chunks": 2,
+    "stage2_sha256": "32ccab8cdf7d7c76028346b42e03ef7f1435a36d064a63ff93f47f89ea90751c",
+    "hook_patched": ["0xF5B1", "0x9528"],
+    "dcache_evict": {
+      "base": "0x001B0000",
+      "bytes": 131072,
+      "blocks": 128,
+      "seconds": 2.1348
+    },
+    "status_after_init": {
+      "rc": 0,
+      "active_slot": 0,
+      "initialized": 1
+    }
+  },
+  "demo_triad_std": {
+    "ok": true,
+    "out_mask": "0x7",
+    "stages": [
+      {"stage": "bypass_start", "rc": 0, "active_slot": 0},
+      {
+        "stage": "identity",
+        "title": "S1_IDENTITY_9CUBE",
+        "crc32": "0x6BB91E3D",
+        "sha256": "8e3be056783a9f870c46b75fa6646e527c956a4683ef577bb1581490a4639d3b",
+        "rc": 0,
+        "active_slot": 1
+      },
+      {
+        "stage": "color",
+        "title": "S1_TEALORANGE_100",
+        "crc32": "0x9271BE31",
+        "sha256": "86139415ab337157adefefea521ed01c3d6337261d0c35d58cd51f14208fb4b2",
+        "rc": 0,
+        "active_slot": 2
+      },
+      {"stage": "bypass_end", "rc": 0, "active_slot": 0}
+    ],
+    "visual_observation": "LCD in Standard PhotoStyle showed clear real-time teal-orange color shift on color stage and returned cleanly to stock on bypass."
+  },
+  "library_100_spot_check": [
+    {
+      "item": "item_001.s1l",
+      "title": "LUT_ITEM_001",
+      "crc32": "0x6BB91E3D",
+      "sha256": "93827f5887f3961461150956f3bfffed64a85720260ad3685a31e6dab1a08fb4",
+      "rc": 0,
+      "active_slot": 1
+    },
+    {
+      "item": "item_005.s1l",
+      "title": "LUT_ITEM_005",
+      "crc32": "0xBCECFC40",
+      "sha256": "d97bbcaf861f20548c4763814d76f9712ae598df9340fe524294550f73cf77d7",
+      "rc": 0,
+      "active_slot": 2
+    },
+    {
+      "item": "item_100.s1l",
+      "title": "LUT_ITEM_100",
+      "crc32": "0xB59EAC72",
+      "sha256": "a333889ab29de857e9584d240b458ca197e207eb63c4ddcdb468e08fae2ab2d6",
+      "rc": 0,
+      "active_slot": 1
+    }
+  ],
+  "uninstall": {
+    "ok": true,
+    "rc": 0,
+    "active_slot": 0,
+    "initialized": 0,
+    "hook_verified_stock": ["0xE92D", "0x4FF1"]
+  }
+}

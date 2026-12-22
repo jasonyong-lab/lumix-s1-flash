@@ -1,0 +1,1999 @@
+{
+  "schema": 1,
+  "firmware_sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+  "segments": {
+    "program": "1fd2db11a58b265755a019dd4df6f0183f6d59a61c16485408d589393cca0f06",
+    "postboot1": "c1878db5c769bb21db449193d1758815fd21f050e253386ec5e33c1af68bcfe7",
+    "postboot3": "ab09130916a852fd88667911c69bf794d2d13929ff67ab8c19104224c99096b8",
+    "rootfs1": "96f849f84d4774a1e5c4c69f27125aab93829ec8fe9a06edb8688e43b29d08c7"
+  },
+  "table_counts": {
+    "ui_attributes": 217,
+    "formats": 216,
+    "encoder_profiles": 284,
+    "dispatch": 222
+  },
+  "templates": {
+    "ntsc": {
+      "offset": 11601400,
+      "qids": [
+        0,
+        1,
+        2,
+        8,
+        54,
+        27,
+        29,
+        31,
+        33,
+        36,
+        38,
+        197,
+        199,
+        207,
+        212,
+        210,
+        209,
+        154,
+        157,
+        216,
+        133,
+        134,
+        136,
+        220,
+        141,
+        142,
+        146,
+        163,
+        166
+      ]
+    },
+    "mixed": {
+      "offset": 11601518,
+      "qids": [
+        0,
+        1,
+        2,
+        8,
+        54,
+        55,
+        27,
+        29,
+        28,
+        31,
+        32,
+        33,
+        38,
+        39,
+        34,
+        197,
+        198,
+        199,
+        207,
+        212,
+        211,
+        210,
+        209,
+        208,
+        213,
+        214,
+        154,
+        215,
+        157,
+        216,
+        133,
+        217,
+        218,
+        134,
+        219,
+        136,
+        220,
+        221,
+        141,
+        200,
+        142,
+        201,
+        146,
+        163,
+        202,
+        166,
+        203
+      ]
+    },
+    "other_clock": {
+      "offset": 11601708,
+      "qids": [
+        35,
+        130,
+        139,
+        131,
+        151,
+        148,
+        149,
+        173,
+        172
+      ]
+    },
+    "pal": {
+      "offset": 11602276,
+      "qids": [
+        55,
+        28,
+        32,
+        34,
+        198,
+        211,
+        208,
+        213,
+        214,
+        215,
+        217,
+        218,
+        219,
+        221,
+        200,
+        201,
+        202,
+        203
+      ]
+    }
+  },
+  "unpaired_subsets": {
+    "first": {
+      "offset": 11602350,
+      "qids": [
+        212,
+        210,
+        133,
+        134,
+        136,
+        154,
+        157
+      ]
+    },
+    "mixed": {
+      "offset": 11602378,
+      "qids": [
+        212,
+        211,
+        210,
+        133,
+        218,
+        134,
+        219,
+        136,
+        214,
+        154,
+        215,
+        157
+      ]
+    },
+    "second": {
+      "offset": 11602366,
+      "qids": [
+        211,
+        218,
+        219,
+        214,
+        215
+      ]
+    }
+  },
+  "remote_quality_values": [
+    "avchd_60p_28mbps",
+    "avchd_50p_28mbps",
+    "avchd_60i_17mbps",
+    "avchd_50i_17mbps",
+    "avchd_60i_24mbps",
+    "avchd_50i_24mbps",
+    "avchd_24p_24mbps",
+    "mp4ed_60p_150mbps_4k",
+    "mp4ed_50p_150mbps_4k",
+    "mp4ed_30p_150mbps_4k_10bit",
+    "mp4ed_25p_150mbps_4k_10bit",
+    "mp4_30p_100mbps_4k",
+    "mp4_25p_100mbps_4k",
+    "mp4ed_24p_150mbps_4k_10bit",
+    "mp4_24p_100mbps_4k",
+    "mp4ed_60p_100mbps_10bit",
+    "mp4ed_50p_100mbps_10bit",
+    "mp4_60p_28mbps",
+    "mp4_50p_28mbps",
+    "mp4ed_30p_100mbps_10bit",
+    "mp4ed_25p_100mbps_10bit",
+    "mp4_30p_20mbps",
+    "mp4_25p_20mbps",
+    "mp4ed_24p_100mbps_10bit",
+    "mp4hevc_30p_72mbps_4k_10bit",
+    "mp4hevc_25p_72mbps_4k_10bit",
+    "mp4hevc_24p_72mbps_4k_10bit",
+    "mov_24p_200mbps_6k_10bit",
+    "mov_30p_200mbps_5_9k_10bit",
+    "mov_25p_200mbps_5_9k_10bit",
+    "mov_24p_200mbps_5_9k_10bit",
+    "mov_30p_200mbps_5_4k_10bit",
+    "mov_25p_200mbps_5_4k_10bit",
+    "mov_50p_200mbps_a4k_10bit",
+    "mov_50p_150mbps_a4k",
+    "mov_30p_150mbps_a4k_10bit",
+    "mov_25p_150mbps_a4k_10bit",
+    "mov_24p_150mbps_a4k_10bit",
+    "mov_60p_200mbps_c4k_10bit",
+    "mov_60p_150mbps_c4k",
+    "mov_50p_200mbps_c4k_10bit",
+    "mov_50p_150mbps_c4k",
+    "mov_30p_150mbps_c4k_10bit",
+    "mov_25p_150mbps_c4k_10bit",
+    "mov_24p_150mbps_c4k_10bit",
+    "mov_60p_200mbps_4k_10bit",
+    "mov_60p_150mbps_4k",
+    "mov_50p_150mbps_4k",
+    "mov_50p_200mbps_4k_10bit",
+    "mov_30p_150mbps_4k_10bit",
+    "mov_25p_150mbps_4k_10bit",
+    "mov_24p_150mbps_4k_10bit",
+    "mov_60p_100mbps_10bit",
+    "mov_50p_100mbps_10bit",
+    "mov_30p_100mbps_10bit",
+    "mov_25p_100mbps_10bit"
+  ],
+  "all_i_qids": [
+    {
+      "qid": 47,
+      "case_offset": 4869504,
+      "ui": {
+        "qid": 47,
+        "offset": 13273200,
+        "container_code": 5,
+        "size_code": 6,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 634,
+        "offset": 10779304,
+        "container_code": 3,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8249,
+          8250
+        ],
+        "tag": "OEL",
+        "last_word": 38,
+        "profile_indices": [
+          280,
+          281
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 51,
+      "case_offset": 4869108,
+      "ui": {
+        "qid": 51,
+        "offset": 13273440,
+        "container_code": 5,
+        "size_code": 6,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 638,
+        "offset": 10779544,
+        "container_code": 3,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8228,
+          8228
+        ],
+        "tag": "OEH",
+        "last_word": 38,
+        "profile_indices": [
+          277,
+          277
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 53,
+      "case_offset": 4869120,
+      "ui": {
+        "qid": 53,
+        "offset": 13273520,
+        "container_code": 5,
+        "size_code": 6,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 639,
+        "offset": 10779604,
+        "container_code": 3,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8197,
+          8197
+        ],
+        "tag": "OEG",
+        "last_word": 38,
+        "profile_indices": [
+          246,
+          246
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 59,
+      "case_offset": 4869146,
+      "ui": {
+        "qid": 59,
+        "offset": 13273800,
+        "container_code": 5,
+        "size_code": 5,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 643,
+        "offset": 10779844,
+        "container_code": 3,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8199,
+          8203
+        ],
+        "tag": "ODD",
+        "last_word": 38,
+        "profile_indices": [
+          248,
+          252
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 62,
+      "case_offset": 4869162,
+      "ui": {
+        "qid": 62,
+        "offset": 13273920,
+        "container_code": 5,
+        "size_code": 5,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 645,
+        "offset": 10779964,
+        "container_code": 3,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8201,
+          8201
+        ],
+        "tag": "ODG",
+        "last_word": 38,
+        "profile_indices": [
+          250,
+          250
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 65,
+      "case_offset": 4869178,
+      "ui": {
+        "qid": 65,
+        "offset": 13274040,
+        "container_code": 5,
+        "size_code": 5,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 647,
+        "offset": 10780084,
+        "container_code": 3,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8205,
+          8205
+        ],
+        "tag": "ODJ",
+        "last_word": 38,
+        "profile_indices": [
+          254,
+          254
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 70,
+      "case_offset": 4869206,
+      "ui": {
+        "qid": 70,
+        "offset": 13274200,
+        "container_code": 5,
+        "size_code": 8,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 650,
+        "offset": 10780264,
+        "container_code": 3,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8207,
+          8211
+        ],
+        "tag": "ODN",
+        "last_word": 38,
+        "profile_indices": [
+          256,
+          260
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 73,
+      "case_offset": 4869222,
+      "ui": {
+        "qid": 73,
+        "offset": 13274320,
+        "container_code": 5,
+        "size_code": 8,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 652,
+        "offset": 10780384,
+        "container_code": 3,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8209,
+          8209
+        ],
+        "tag": "ODQ",
+        "last_word": 38,
+        "profile_indices": [
+          258,
+          258
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 76,
+      "case_offset": 4869238,
+      "ui": {
+        "qid": 76,
+        "offset": 13274440,
+        "container_code": 5,
+        "size_code": 8,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 654,
+        "offset": 10780504,
+        "container_code": 3,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8213,
+          8213
+        ],
+        "tag": "ODT",
+        "last_word": 38,
+        "profile_indices": [
+          262,
+          262
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 132,
+      "case_offset": 4869584,
+      "ui": {
+        "qid": 132,
+        "offset": 13277000,
+        "container_code": 6,
+        "size_code": 6,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 684,
+        "offset": 10782184,
+        "container_code": 5,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8249,
+          8250
+        ],
+        "tag": "PEL",
+        "last_word": 38,
+        "profile_indices": [
+          280,
+          281
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 138,
+      "case_offset": 4869644,
+      "ui": {
+        "qid": 138,
+        "offset": 13277240,
+        "container_code": 6,
+        "size_code": 6,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 688,
+        "offset": 10782424,
+        "container_code": 5,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8228,
+          8228
+        ],
+        "tag": "PEH",
+        "last_word": 38,
+        "profile_indices": [
+          277,
+          277
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 140,
+      "case_offset": 4869620,
+      "ui": {
+        "qid": 140,
+        "offset": 13277360,
+        "container_code": 6,
+        "size_code": 6,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 689,
+        "offset": 10782484,
+        "container_code": 5,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 7,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8197,
+          8197
+        ],
+        "tag": "PEG",
+        "last_word": 38,
+        "profile_indices": [
+          246,
+          246
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 143,
+      "case_offset": 4869638,
+      "ui": {
+        "qid": 143,
+        "offset": 13277640,
+        "container_code": 6,
+        "size_code": 5,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 694,
+        "offset": 10782784,
+        "container_code": 5,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8199,
+          8203
+        ],
+        "tag": "PDD",
+        "last_word": 38,
+        "profile_indices": [
+          248,
+          252
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 147,
+      "case_offset": 4869668,
+      "ui": {
+        "qid": 147,
+        "offset": 13277760,
+        "container_code": 6,
+        "size_code": 5,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 696,
+        "offset": 10782904,
+        "container_code": 5,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8201,
+          8201
+        ],
+        "tag": "PDG",
+        "last_word": 38,
+        "profile_indices": [
+          250,
+          250
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 150,
+      "case_offset": 4869686,
+      "ui": {
+        "qid": 150,
+        "offset": 13277880,
+        "container_code": 6,
+        "size_code": 5,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 698,
+        "offset": 10783024,
+        "container_code": 5,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 11,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8205,
+          8205
+        ],
+        "tag": "PDJ",
+        "last_word": 38,
+        "profile_indices": [
+          254,
+          254
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 155,
+      "case_offset": 4869704,
+      "ui": {
+        "qid": 155,
+        "offset": 13278040,
+        "container_code": 6,
+        "size_code": 8,
+        "clock_code": 3,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 702,
+        "offset": 10783264,
+        "container_code": 5,
+        "rate_codes": [
+          1,
+          3
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8207,
+          8211
+        ],
+        "tag": "PDN",
+        "last_word": 38,
+        "profile_indices": [
+          256,
+          260
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 158,
+      "case_offset": 4869722,
+      "ui": {
+        "qid": 158,
+        "offset": 13278160,
+        "container_code": 6,
+        "size_code": 8,
+        "clock_code": 0,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 704,
+        "offset": 10783384,
+        "container_code": 5,
+        "rate_codes": [
+          0,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8209,
+          8209
+        ],
+        "tag": "PDQ",
+        "last_word": 38,
+        "profile_indices": [
+          258,
+          258
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    },
+    {
+      "qid": 161,
+      "case_offset": 4869740,
+      "ui": {
+        "qid": 161,
+        "offset": 13278280,
+        "container_code": 6,
+        "size_code": 8,
+        "clock_code": 1,
+        "scan_code": 1,
+        "mbps": 400,
+        "coding_code": 0,
+        "audio_code": 2,
+        "chroma_code": 1,
+        "depth_code": 1
+      },
+      "format": {
+        "id": 706,
+        "offset": 10783504,
+        "container_code": 5,
+        "rate_codes": [
+          5,
+          7
+        ],
+        "component_codes": [
+          1,
+          2
+        ],
+        "sampling": "4:2:2",
+        "bits": 10,
+        "bps": 400000000,
+        "coding_code": 1,
+        "size_class": 9,
+        "aux_codes": [
+          1,
+          0
+        ],
+        "encoder_selectors": [
+          8213,
+          8213
+        ],
+        "tag": "PDT",
+        "last_word": 38,
+        "profile_indices": [
+          262,
+          262
+        ],
+        "codecs": [
+          "H.264"
+        ]
+      }
+    }
+  ],
+  "encoder_rows": [
+    {
+      "offset": 4781288,
+      "name": "3840x2160_FMT50_H264_422_Intra_400M_23p",
+      "width": 3840,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 23,
+      "profile_index": 250,
+      "profile": {
+        "offset": 6803608,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3840,
+        "coded_height": 2160,
+        "cadence_code": 9,
+        "cadence": "24000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    },
+    {
+      "offset": 4781328,
+      "name": "3328x2496_FMT74_H264_422_Intra_400M_23p",
+      "width": 3328,
+      "height": 2496,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 23,
+      "profile_index": 258,
+      "profile": {
+        "offset": 6804536,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3328,
+        "coded_height": 2496,
+        "cadence_code": 9,
+        "cadence": "24000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    },
+    {
+      "offset": 4781368,
+      "name": "4096x2160_FMT57_H264_422_Intra_400M_23p",
+      "width": 4096,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 23,
+      "profile_index": 277,
+      "profile": {
+        "offset": 6806740,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 4096,
+        "coded_height": 2160,
+        "cadence_code": 9,
+        "cadence": "24000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    },
+    {
+      "offset": 4781760,
+      "name": "3840x2160_FMT50_H264_422_Intra_400M_24p",
+      "width": 3840,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 24,
+      "profile_index": 254,
+      "profile": {
+        "offset": 6804072,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3840,
+        "coded_height": 2160,
+        "cadence_code": 8,
+        "cadence": "24",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4781800,
+      "name": "4096x2160_FMT70_H264_422_Intra_400M_24p",
+      "width": 4096,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 24,
+      "profile_index": 246,
+      "profile": {
+        "offset": 6803144,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 4096,
+        "coded_height": 2160,
+        "cadence_code": 8,
+        "cadence": "24",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4781840,
+      "name": "3328x2496_FMT74_H264_422_Intra_400M_24p",
+      "width": 3328,
+      "height": 2496,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 24,
+      "profile_index": 262,
+      "profile": {
+        "offset": 6805000,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3328,
+        "coded_height": 2496,
+        "cadence_code": 8,
+        "cadence": "24",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4782232,
+      "name": "3840x2160_FMT50_H264_422_Intra_400M_25p",
+      "width": 3840,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 25,
+      "profile_index": 252,
+      "profile": {
+        "offset": 6803840,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3840,
+        "coded_height": 2160,
+        "cadence_code": 7,
+        "cadence": "25",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4782272,
+      "name": "4096x2160_FMT70_H264_422_Intra_400M_25p",
+      "width": 4096,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 25,
+      "profile_index": 281,
+      "profile": {
+        "offset": 6807204,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 4096,
+        "coded_height": 2160,
+        "cadence_code": 7,
+        "cadence": "25",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4782312,
+      "name": "3328x2496_FMT74_H264_422_Intra_400M_25p",
+      "width": 3328,
+      "height": 2496,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 25,
+      "profile_index": 260,
+      "profile": {
+        "offset": 6804768,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3328,
+        "coded_height": 2496,
+        "cadence_code": 7,
+        "cadence": "25",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1000
+      }
+    },
+    {
+      "offset": 4782776,
+      "name": "3840x2160_FMT50_H264_422_Intra_400M_29p",
+      "width": 3840,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 29,
+      "profile_index": 248,
+      "profile": {
+        "offset": 6803376,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3840,
+        "coded_height": 2160,
+        "cadence_code": 6,
+        "cadence": "30000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    },
+    {
+      "offset": 4782816,
+      "name": "4096x2160_FMT70_H264_422_Intra_400M_29p",
+      "width": 4096,
+      "height": 2160,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 29,
+      "profile_index": 280,
+      "profile": {
+        "offset": 6807088,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 4096,
+        "coded_height": 2160,
+        "cadence_code": 6,
+        "cadence": "30000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    },
+    {
+      "offset": 4782856,
+      "name": "3328x2496_FMT74_H264_422_Intra_400M_29p",
+      "width": 3328,
+      "height": 2496,
+      "codec": "H264",
+      "sampling_label": "422",
+      "structure": "Intra",
+      "mbps": 400,
+      "rate_label": 29,
+      "profile_index": 256,
+      "profile": {
+        "offset": 6804304,
+        "family_code": 2,
+        "codec": "H.264",
+        "rate_field_bps": 400000000,
+        "second_rate_bps": 0,
+        "coded_width": 3328,
+        "coded_height": 2496,
+        "cadence_code": 6,
+        "cadence": "30000/1001",
+        "rate_parameter_bps": 400000000,
+        "timebase_field": 1001
+      }
+    }
+  ],
+  "hdmi_raw": {
+    "raw_label_offsets": [
+      2535716
+    ],
+    "diagnostic_field_offsets": [
+      36,
+      40
+    ],
+    "raster_geometry": {
+      "offset": 12244176,
+      "end_offset": 12244624,
+      "columns": 7,
+      "entries": [
+        {
+          "group": 0,
+          "column": 0,
+          "offset": 12244176,
+          "width": 5328,
+          "height": 4000
+        },
+        {
+          "group": 0,
+          "column": 1,
+          "offset": 12244184,
+          "width": 6000,
+          "height": 4000
+        },
+        {
+          "group": 0,
+          "column": 2,
+          "offset": 12244192,
+          "width": 6000,
+          "height": 3368
+        },
+        {
+          "group": 0,
+          "column": 3,
+          "offset": 12244200,
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "group": 0,
+          "column": 4,
+          "offset": 12244208,
+          "width": 6000,
+          "height": 3168
+        },
+        {
+          "group": 0,
+          "column": 5,
+          "offset": 12244216,
+          "width": 6000,
+          "height": 2208
+        },
+        {
+          "group": 0,
+          "column": 6,
+          "offset": 12244224,
+          "width": 6000,
+          "height": 3000
+        },
+        {
+          "group": 1,
+          "column": 0,
+          "offset": 12244232,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 1,
+          "offset": 12244240,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 2,
+          "offset": 12244248,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 3,
+          "offset": 12244256,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 4,
+          "offset": 12244264,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 5,
+          "offset": 12244272,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 1,
+          "column": 6,
+          "offset": 12244280,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 2,
+          "column": 0,
+          "offset": 12244288,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 2,
+          "column": 1,
+          "offset": 12244296,
+          "width": 3984,
+          "height": 2656
+        },
+        {
+          "group": 2,
+          "column": 2,
+          "offset": 12244304,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 2,
+          "column": 3,
+          "offset": 12244312,
+          "width": 2656,
+          "height": 2656
+        },
+        {
+          "group": 2,
+          "column": 4,
+          "offset": 12244320,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 2,
+          "column": 5,
+          "offset": 12244328,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 2,
+          "column": 6,
+          "offset": 12244336,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 3,
+          "column": 0,
+          "offset": 12244344,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 3,
+          "column": 1,
+          "offset": 12244352,
+          "width": 5184,
+          "height": 3456
+        },
+        {
+          "group": 3,
+          "column": 2,
+          "offset": 12244360,
+          "width": 6000,
+          "height": 3368
+        },
+        {
+          "group": 3,
+          "column": 3,
+          "offset": 12244368,
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "group": 3,
+          "column": 4,
+          "offset": 12244376,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 3,
+          "column": 5,
+          "offset": 12244384,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 3,
+          "column": 6,
+          "offset": 12244392,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 4,
+          "column": 0,
+          "offset": 12244400,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 4,
+          "column": 1,
+          "offset": 12244408,
+          "width": 5184,
+          "height": 3456
+        },
+        {
+          "group": 4,
+          "column": 2,
+          "offset": 12244416,
+          "width": 6000,
+          "height": 3368
+        },
+        {
+          "group": 4,
+          "column": 3,
+          "offset": 12244424,
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "group": 4,
+          "column": 4,
+          "offset": 12244432,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 4,
+          "column": 5,
+          "offset": 12244440,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 4,
+          "column": 6,
+          "offset": 12244448,
+          "width": 4992,
+          "height": 3744
+        },
+        {
+          "group": 5,
+          "column": 0,
+          "offset": 12244456,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 5,
+          "column": 1,
+          "offset": 12244464,
+          "width": 3984,
+          "height": 2656
+        },
+        {
+          "group": 5,
+          "column": 2,
+          "offset": 12244472,
+          "width": 3984,
+          "height": 2240
+        },
+        {
+          "group": 5,
+          "column": 3,
+          "offset": 12244480,
+          "width": 2656,
+          "height": 2656
+        },
+        {
+          "group": 5,
+          "column": 4,
+          "offset": 12244488,
+          "width": 4128,
+          "height": 2176
+        },
+        {
+          "group": 5,
+          "column": 5,
+          "offset": 12244496,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 5,
+          "column": 6,
+          "offset": 12244504,
+          "width": 3536,
+          "height": 2656
+        },
+        {
+          "group": 6,
+          "column": 0,
+          "offset": 12244512,
+          "width": 5328,
+          "height": 4000
+        },
+        {
+          "group": 6,
+          "column": 1,
+          "offset": 12244520,
+          "width": 5952,
+          "height": 3968
+        },
+        {
+          "group": 6,
+          "column": 2,
+          "offset": 12244528,
+          "width": 5888,
+          "height": 3312
+        },
+        {
+          "group": 6,
+          "column": 3,
+          "offset": 12244536,
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "group": 6,
+          "column": 4,
+          "offset": 12244544,
+          "width": 6000,
+          "height": 3168
+        },
+        {
+          "group": 6,
+          "column": 5,
+          "offset": 12244552,
+          "width": 5952,
+          "height": 3968
+        },
+        {
+          "group": 6,
+          "column": 6,
+          "offset": 12244560,
+          "width": 5952,
+          "height": 3968
+        },
+        {
+          "group": 7,
+          "column": 0,
+          "offset": 12244568,
+          "width": 5328,
+          "height": 4000
+        },
+        {
+          "group": 7,
+          "column": 1,
+          "offset": 12244576,
+          "width": 5376,
+          "height": 3584
+        },
+        {
+          "group": 7,
+          "column": 2,
+          "offset": 12244584,
+          "width": 6000,
+          "height": 3368
+        },
+        {
+          "group": 7,
+          "column": 3,
+          "offset": 12244592,
+          "width": 4000,
+          "height": 4000
+        },
+        {
+          "group": 7,
+          "column": 4,
+          "offset": 12244600,
+          "width": 6000,
+          "height": 3168
+        },
+        {
+          "group": 7,
+          "column": 5,
+          "offset": 12244608,
+          "width": 5376,
+          "height": 3584
+        },
+        {
+          "group": 7,
+          "column": 6,
+          "offset": 12244616,
+          "width": 5376,
+          "height": 3584
+        }
+      ]
+    },
+    "labels": [
+      {
+        "offset": 2535128,
+        "text": "5888x3312,30p",
+        "width": 5888,
+        "height": 3312,
+        "fps": "30",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535156,
+        "text": "5888x3312,24p",
+        "width": 5888,
+        "height": 3312,
+        "fps": "24",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535184,
+        "text": "5888x3312,25p",
+        "width": 5888,
+        "height": 3312,
+        "fps": "25",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535268,
+        "text": "4128x2176,60p",
+        "width": 4128,
+        "height": 2176,
+        "fps": "60",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535296,
+        "text": "4128x2176,30p",
+        "width": 4128,
+        "height": 2176,
+        "fps": "30",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535324,
+        "text": "4128x2176,24p",
+        "width": 4128,
+        "height": 2176,
+        "fps": "24",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535352,
+        "text": "4128x2176,50p",
+        "width": 4128,
+        "height": 2176,
+        "fps": "50",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535380,
+        "text": "4128x2176,25p",
+        "width": 4128,
+        "height": 2176,
+        "fps": "25",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535548,
+        "text": "3536x2656,30p",
+        "width": 3536,
+        "height": 2656,
+        "fps": "30",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535576,
+        "text": "3536x2656,24p",
+        "width": 3536,
+        "height": 2656,
+        "fps": "24",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535604,
+        "text": "3536x2656,50p",
+        "width": 3536,
+        "height": 2656,
+        "fps": "50",
+        "sampling_label": null,
+        "bits": null
+      },
+      {
+        "offset": 2535632,
+        "text": "3536x2656,25p",
+        "width": 3536,
+        "height": 2656,
+        "fps": "25",
+        "sampling_label": null,
+        "bits": null
+      }
+    ]
+  },
+  "body_test": "NOT_RUN"
+}

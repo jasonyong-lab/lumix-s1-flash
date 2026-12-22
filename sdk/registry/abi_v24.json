@@ -1,0 +1,854 @@
+{
+  "schema": 1,
+  "target": {
+    "model": "DC-S1",
+    "container": "MC892",
+    "version_bcd": "0240",
+    "member": "S1___V24.bin",
+    "bin_size": 90226176,
+    "bin_sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+    "outer_crc32": "48830b6a",
+    "evidence": "INFERRED"
+  },
+  "registry_sha256": {
+    "mc892_v24.json": "b0dbedcffdbed637b662463a2f599c79d6f1fc2be2d61d21ff85a01265cbd6a8",
+    "mc892_rtos_abi.json": "6642fe65287591112c302b978486a3bb86e78212ec8669bb752540de3988a103"
+  },
+  "components": {
+    "program": 1245184,
+    "postboot1": 16056320,
+    "postboot5": 29294592
+  },
+  "symbols": [
+    {
+      "group": "rtos",
+      "name": "cre_tsk",
+      "component": "program",
+      "va": 2225584,
+      "thumb_pointer": 2225585,
+      "signature": "i32(i32 id, const config6le32 *cfg)",
+      "binding": "rtos:kernel.instruction_evidence.create_checked.span.0",
+      "entry_8b_sha256": "fd7a263e91552397bc63aa331abf8ebd72db9e3fc2e55c96867a9580b1597b52"
+    },
+    {
+      "group": "rtos",
+      "name": "sta_tsk",
+      "component": "program",
+      "va": 2727040,
+      "thumb_pointer": 2727041,
+      "signature": "i32(i32 id, u32 start_arg)",
+      "binding": "rtos:kernel.instruction_evidence.sta_tsk_semantics.span.0",
+      "entry_8b_sha256": "1aa3d4c3e7a55b6e887f63d36241f6d5fc6b279bb30513dfe58a539178caceaa"
+    },
+    {
+      "group": "rtos",
+      "name": "act_tsk",
+      "component": "program",
+      "va": 5567306,
+      "thumb_pointer": 5567307,
+      "signature": "i32(i32 id)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "895321e2739875fac4ffc62612e62adad3cc4abb77f659d763dedc0c377acc75"
+    },
+    {
+      "group": "rtos",
+      "name": "dly_tsk",
+      "component": "program",
+      "va": 5028532,
+      "thumb_pointer": 5028533,
+      "signature": "i32(u32 ticks)",
+      "binding": "rtos:kernel.instruction_evidence.dly_tsk_semantics.span.0",
+      "entry_8b_sha256": "d0e6049efdde0d4e8a1e7c0be4a7757aaf0acd9f093fd43d705cd6f7a2f56711"
+    },
+    {
+      "group": "rtos",
+      "name": "tslp_tsk",
+      "component": "program",
+      "va": 6099632,
+      "thumb_pointer": 6099633,
+      "signature": "i32(i32 timeout)",
+      "binding": "rtos:kernel.instruction_evidence.tslp_tsk_semantics.span.0",
+      "entry_8b_sha256": "610501396ccb3a93c0a7723a56f4155d2a8cc25644543ef969a80ae735f8241f"
+    },
+    {
+      "group": "rtos",
+      "name": "wup_tsk",
+      "component": "program",
+      "va": 5471628,
+      "thumb_pointer": 5471629,
+      "signature": "i32(i32 id)",
+      "binding": "rtos:kernel.instruction_evidence.wup_tsk_semantics.span.0",
+      "entry_8b_sha256": "58ecf2dfffb33120be0bba461ad7e8ee7996e933a73e2b7c12e55ef1aeb28405"
+    },
+    {
+      "group": "memory",
+      "name": "byte_pool_alloc",
+      "component": "program",
+      "va": 3341786,
+      "thumb_pointer": 3341787,
+      "signature": "guest_va(u32 bytes)",
+      "binding": "rtos:kernel.instruction_evidence.byte_pool_allocation.span.0",
+      "entry_8b_sha256": "c3261c69e4ea5fbdba992f63afbd1a13b249e92acee0bca823d83576f08a1ddc"
+    },
+    {
+      "group": "memory",
+      "name": "byte_pool_free",
+      "component": "program",
+      "va": 3341816,
+      "thumb_pointer": 3341817,
+      "signature": "UNKNOWN(guest_va ptr)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "2ab0c2e5e2142331cc3d8af9182cd29fa2e87c6ad300313ef3041835e9a77049"
+    },
+    {
+      "group": "memory",
+      "name": "byte_pool_init",
+      "component": "program",
+      "va": 6874088,
+      "thumb_pointer": 6874089,
+      "signature": "i32(guest_va pool, guest_va name, guest_va base, u32 bytes)",
+      "binding": "rtos:kernel.instruction_evidence.byte_pool_initialize.span.0",
+      "entry_8b_sha256": "17f3c096f4c410d26813e340b379613ac65fdcc03b0f723faf7ce066a1da6288"
+    },
+    {
+      "group": "memory",
+      "name": "domain3_alloc",
+      "component": "program",
+      "va": 3887564,
+      "thumb_pointer": 3887565,
+      "signature": "guest_va(u32 bytes, u32 align)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "c82fa26646a16cfd6311db0bf1cb08512308b77db68c9654a5d9d95a9e72873b"
+    },
+    {
+      "group": "memory",
+      "name": "domain3_free",
+      "component": "program",
+      "va": 3887588,
+      "thumb_pointer": 3887589,
+      "signature": "i32(guest_va ptr)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "dfb0e58f064ef7a92c184c88e7d0247482e3923a71ccedc71ff145c110d942ec"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetError",
+      "component": "program",
+      "va": 3720828,
+      "thumb_pointer": 3720829,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "ed8fbcbd6c6a8ee1b81fdb752340b21782759d8f2fddbd0ba1f9d9852914956f"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetDisplay",
+      "component": "program",
+      "va": 3720856,
+      "thumb_pointer": 3720857,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "5406d1d7415dd1420adc80480e0fb899b0ed5fa6f2631abf671ba5302f89237e"
+    },
+    {
+      "group": "egl",
+      "name": "eglInitialize",
+      "component": "program",
+      "va": 3720882,
+      "thumb_pointer": 3720883,
+      "signature": "u32(guest_va dpy, guest_va major_out, guest_va minor_out)",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "eb0f4027c068ca14dcc0a5e7e9ce907e8946fcde2bcd1f3016123f39d5270b2a"
+    },
+    {
+      "group": "egl",
+      "name": "eglTerminate",
+      "component": "program",
+      "va": 3721764,
+      "thumb_pointer": 3721765,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "425b51bb7a65c72bf586d6b90812bc530840724a81c1ebd6982668822c0967b4"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetConfigs",
+      "component": "program",
+      "va": 3722094,
+      "thumb_pointer": 3722095,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "a87a350700854e94e67a6c81767bc6abaa5e70c49bf3f581e91fcc9eedacd50e"
+    },
+    {
+      "group": "egl",
+      "name": "eglChooseConfig",
+      "component": "program",
+      "va": 3722434,
+      "thumb_pointer": 3722435,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "76662411a1b7ad6e53dff6b3ae1c0ce5b6bb66a9549c9db83fe9f89a6b212b80"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetConfigAttrib",
+      "component": "program",
+      "va": 3723950,
+      "thumb_pointer": 3723951,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "58b6a3578749ad85be4adc97e62c4b72bd214445554c67040babc502fc38cb13"
+    },
+    {
+      "group": "egl",
+      "name": "eglCreateWindowSurface",
+      "component": "program",
+      "va": 3724782,
+      "thumb_pointer": 3724783,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "013f777b9d06bce6f450a9d32efa7686a110b0395948d2ed9d89e9e3c5576e24"
+    },
+    {
+      "group": "egl",
+      "name": "eglCreatePbufferSurface",
+      "component": "program",
+      "va": 3725280,
+      "thumb_pointer": 3725281,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "e478299d344f6fddefd6bddc4836445af728be9f5f768d2c836ba7fc85eb3630"
+    },
+    {
+      "group": "egl",
+      "name": "eglCreatePixmapSurface",
+      "component": "program",
+      "va": 3725808,
+      "thumb_pointer": 3725809,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "013f777b9d06bce6f450a9d32efa7686a110b0395948d2ed9d89e9e3c5576e24"
+    },
+    {
+      "group": "egl",
+      "name": "eglDestroySurface",
+      "component": "program",
+      "va": 3725824,
+      "thumb_pointer": 3725825,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "7b4424c490813e438a7c7cebea71496e1b12b12d70c954e2cc64fb13d6e59f2d"
+    },
+    {
+      "group": "egl",
+      "name": "eglQuerySurface",
+      "component": "program",
+      "va": 3725960,
+      "thumb_pointer": 3725961,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "86f54c6fedbe88364df999f0f368b2a6743b76d8397706b1dc2758d092dff60a"
+    },
+    {
+      "group": "egl",
+      "name": "eglBindAPI",
+      "component": "program",
+      "va": 3726412,
+      "thumb_pointer": 3726413,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "9f2f7597572fe0542fc2870244090b3d49b3919ed912fa1708e3ccb18f0aabcf"
+    },
+    {
+      "group": "egl",
+      "name": "eglQueryAPI",
+      "component": "program",
+      "va": 3726478,
+      "thumb_pointer": 3726479,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "2ff3e77e00cf6ddcf8b8f7ca2e1e37fd1f842a9131e35576830fbed426e82e5c"
+    },
+    {
+      "group": "egl",
+      "name": "eglWaitClient",
+      "component": "program",
+      "va": 3726506,
+      "thumb_pointer": 3726507,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "dffeff3481d41b86571e159c29bc0ee223dc9c5bc4eb3fb41d9e1261350cb869"
+    },
+    {
+      "group": "egl",
+      "name": "eglReleaseThread",
+      "component": "program",
+      "va": 3726542,
+      "thumb_pointer": 3726543,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "964ec4ba130d4c9aef808bbc92b5e45733bafd381a32fd4b7a6385208206bded"
+    },
+    {
+      "group": "egl",
+      "name": "eglCreatePbufferFromClientBuffer",
+      "component": "program",
+      "va": 3727744,
+      "thumb_pointer": 3727745,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "fb1d994f86941a2259cec9fa49b5ca1da0e786214e8479367f53282d07703bdf"
+    },
+    {
+      "group": "egl",
+      "name": "eglSurfaceAttrib",
+      "component": "program",
+      "va": 3727766,
+      "thumb_pointer": 3727767,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "fbace7a4fcf57f354531480efa1c4f24c5d334acc391dd60eab0d3e0c3196e06"
+    },
+    {
+      "group": "egl",
+      "name": "eglBindTexImage",
+      "component": "program",
+      "va": 3729178,
+      "thumb_pointer": 3729179,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "e50f45fcbbca83a0dbd6ed29a53c3a6fe4ef6b02d0357c27886ca3a53fefd9b8"
+    },
+    {
+      "group": "egl",
+      "name": "eglReleaseTexImage",
+      "component": "program",
+      "va": 3729258,
+      "thumb_pointer": 3729259,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "2ba33f3607f7c0967089d57d0dd216635cdbb9c7d1395007f5307e9a42a7cf7e"
+    },
+    {
+      "group": "egl",
+      "name": "eglSwapInterval",
+      "component": "program",
+      "va": 3729336,
+      "thumb_pointer": 3729337,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "85573976d8c4a2f12d437f0be58099e94c0da2ee5ce2a1da2e53178d389e12c7"
+    },
+    {
+      "group": "egl",
+      "name": "eglCreateContext",
+      "component": "program",
+      "va": 3729514,
+      "thumb_pointer": 3729515,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "9b4d1b559ec9bfe119d38f6c6b75ef89718fcda66dac38c01f57dcd2dc305e3c"
+    },
+    {
+      "group": "egl",
+      "name": "eglDestroyContext",
+      "component": "program",
+      "va": 3730678,
+      "thumb_pointer": 3730679,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "c46615f607637d0bafae641f49a7434a06f82391a1e365c3aeb7f889eec5228d"
+    },
+    {
+      "group": "egl",
+      "name": "eglMakeCurrent",
+      "component": "program",
+      "va": 3730816,
+      "thumb_pointer": 3730817,
+      "signature": "u32(guest_va dpy, guest_va draw, guest_va read, guest_va ctx)",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "a16caf33a366dfe2556435ca35e7a8c449f5209c7abd17612e55756df7262ed9"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetCurrentContext",
+      "component": "program",
+      "va": 3731966,
+      "thumb_pointer": 3731967,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "85b4570a48ad18c9c2fd28b4019945735a55c2f50fe8059621d42020c7ca256f"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetCurrentSurface",
+      "component": "program",
+      "va": 3732058,
+      "thumb_pointer": 3732059,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "751dba90a98d57fbc0f482e36847cb0d5516e907fabeb54bd9fa3b6a6dcff9ba"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetCurrentDisplay",
+      "component": "program",
+      "va": 3732196,
+      "thumb_pointer": 3732197,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "f5d070f9f17943eaaad72a66c1cc575f7fe9aad09dee29e99ca7ac697d906dfe"
+    },
+    {
+      "group": "egl",
+      "name": "eglQueryContext",
+      "component": "program",
+      "va": 3732276,
+      "thumb_pointer": 3732277,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "58b6a3578749ad85be4adc97e62c4b72bd214445554c67040babc502fc38cb13"
+    },
+    {
+      "group": "egl",
+      "name": "eglWaitGL",
+      "component": "program",
+      "va": 3732794,
+      "thumb_pointer": 3732795,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "f0cb58f91c134c3fbe5c93de76b2677b7b8418b455ccfc4bed207801adf604ca"
+    },
+    {
+      "group": "egl",
+      "name": "eglWaitNative",
+      "component": "program",
+      "va": 3732832,
+      "thumb_pointer": 3732833,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "3067d075b966690082c2890f3c1658fbf516a90ceb7fe4018f92b592d7d25669"
+    },
+    {
+      "group": "egl",
+      "name": "eglSwapBuffers",
+      "component": "program",
+      "va": 3732962,
+      "thumb_pointer": 3732963,
+      "signature": "u32(guest_va dpy, guest_va surface)",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "ad25d84c26e40bf32f783296fcbcb4d32f12a16dd5abb89b1c829ec98ccaecc4"
+    },
+    {
+      "group": "egl",
+      "name": "eglCopyBuffers",
+      "component": "program",
+      "va": 3733316,
+      "thumb_pointer": 3733317,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "a72319cd1f9a72f32382afc52cfbac5c7b3dbe5ec0ae101374cfa6a30101e8f5"
+    },
+    {
+      "group": "egl",
+      "name": "eglGetProcAddress",
+      "component": "program",
+      "va": 3734058,
+      "thumb_pointer": 3734059,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "557b205a505986c366cb1d82b1334f2aef6429447a14ef7f496be117c4dd3c23"
+    },
+    {
+      "group": "egl",
+      "name": "eglQueryDisplayDMP",
+      "component": "program",
+      "va": 3734184,
+      "thumb_pointer": 3734185,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "65688654996685a9d533f305238e88a7df07c283782104c88273fe7b3665eb69"
+    },
+    {
+      "group": "egl",
+      "name": "eglQueryFrameDMP",
+      "component": "program",
+      "va": 3734634,
+      "thumb_pointer": 3734635,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "d6b44bb0c89189e7b5848c63915ca246aa833488eb0368fba8be150423526425"
+    },
+    {
+      "group": "egl",
+      "name": "eglDumpReferenceColorBufferDMPX",
+      "component": "program",
+      "va": 3734822,
+      "thumb_pointer": 3734823,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "9ce2e3e6bc003ceb17c3ec657b249b279635a8e4a81d7f307b7e4b39f82746f5"
+    },
+    {
+      "group": "vg",
+      "name": "vgCreateImageDataDMP",
+      "component": "program",
+      "va": 4378238,
+      "thumb_pointer": 4378239,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "20a70dc115644e3b24add710e31f5794c6db908170e96ef9ea48f5bbd818f18a"
+    },
+    {
+      "group": "vg",
+      "name": "vgDrawSubImageDMP",
+      "component": "program",
+      "va": 4377746,
+      "thumb_pointer": 4377747,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "0f6038651058e02bb30e83d34159dc1bb8715a2b2250f0f729bac1d3082e16fa"
+    },
+    {
+      "group": "vg",
+      "name": "vgDrawSubImagesDMP",
+      "component": "program",
+      "va": 4377838,
+      "thumb_pointer": 4377839,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "bfe01052f9f90f47bd7539f0b9d514c386131774568948f4903b52a0dffc94ea"
+    },
+    {
+      "group": "vg",
+      "name": "vgMultiDrawImageDMP",
+      "component": "program",
+      "va": 4377940,
+      "thumb_pointer": 4377941,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "65838ec55fbb33c8162355fe269ab27e308d35b8df4e37156a1f5d3276f4906c"
+    },
+    {
+      "group": "vg",
+      "name": "vgDrawPathDataDMP",
+      "component": "program",
+      "va": 4378024,
+      "thumb_pointer": 4378025,
+      "signature": "UNKNOWN(i32 fmt, i32 type, f32 scale, f32 bias, i32 count, guest_va seg, guest_va coords, u32 paint_mode)",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "a55e76c9aa5a57dc9b95e6324bf93e58e0210a4d1e085b264551d1f9787d379e"
+    },
+    {
+      "group": "vg",
+      "name": "vgDrawPathDataArraysDMP",
+      "component": "program",
+      "va": 4378130,
+      "thumb_pointer": 4378131,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "a55e76c9aa5a57dc9b95e6324bf93e58e0210a4d1e085b264551d1f9787d379e"
+    },
+    {
+      "group": "vg",
+      "name": "vgCreateImageStandardDataDMP",
+      "component": "program",
+      "va": 4378294,
+      "thumb_pointer": 4378295,
+      "signature": "UNKNOWN",
+      "binding": "v24:graphics",
+      "entry_8b_sha256": "20a70dc115644e3b24add710e31f5794c6db908170e96ef9ea48f5bbd818f18a"
+    },
+    {
+      "group": "text",
+      "name": "fdl_context_submit",
+      "component": "postboot1",
+      "va": 16160910,
+      "thumb_pointer": 16160911,
+      "signature": "UNKNOWN",
+      "binding": "P4-B",
+      "entry_8b_sha256": "4f8dcd5b49f292eac55074de4985dc9972a29c936e2d40fe94bcdd90671e13d8"
+    },
+    {
+      "group": "text",
+      "name": "fdl_text_submit",
+      "component": "postboot1",
+      "va": 16249678,
+      "thumb_pointer": 16249679,
+      "signature": "i32(guest_va ctx, guest_va utf16le, i32 count, guest_va work, u32 word0, u32 word1, u32 word2, u32 word3)",
+      "binding": "rtos:media_abi.font.text_submit",
+      "entry_8b_sha256": "3b6b1a6eb216605d1e0bb582ef5ad19a16381bc912b9e0dc9b8aaf61e58eb155"
+    },
+    {
+      "group": "text",
+      "name": "language_string_pointer",
+      "component": "postboot1",
+      "va": 16984896,
+      "thumb_pointer": 16984897,
+      "signature": "guest_va(u32 string_id)",
+      "binding": "rtos:resources_and_modules.osd.osdover.languages.readers.string_pointer.span.0",
+      "entry_8b_sha256": "481bc0a087079de8b588a033dec9d8a80daddd8d55c296b78810094d41cf8ac9"
+    },
+    {
+      "group": "text",
+      "name": "language_code_unit",
+      "component": "postboot1",
+      "va": 16984846,
+      "thumb_pointer": 16984847,
+      "signature": "u16(u32 string_id, u32 index)",
+      "binding": "rtos:resources_and_modules.osd.osdover.languages.readers.code_unit.span.0",
+      "entry_8b_sha256": "f63f7fc0f914819425d2b391fbd274f2effdd8673c7bde7fedb41a287906a0da"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_open",
+      "component": "program",
+      "va": 4779684,
+      "thumb_pointer": 4779685,
+      "signature": "i32(guest_va volume, guest_va handle_out, guest_va path, u32 access, u32 mode, u32 aux)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "5e5d035a72f19182a0ca080c31979886e14ab315e19fa7de7acd2f357b20178c"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_close",
+      "component": "program",
+      "va": 4779836,
+      "thumb_pointer": 4779837,
+      "signature": "i32(u32 handle, u32 aux)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "1bc157ffb924b6e427c2b0374a94572d30cd9a7c71cf51d61e0057a2c619176f"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_read",
+      "component": "program",
+      "va": 4779908,
+      "thumb_pointer": 4779909,
+      "signature": "i32(u32 handle, guest_va buf, u32 bytes, guest_va actual_out, u32 flag, guest_va opt8)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "bde47fd790528be5a293e854cd85374e8f08d6e71ede33091674740b3bf8c464"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_write",
+      "component": "program",
+      "va": 4780032,
+      "thumb_pointer": 4780033,
+      "signature": "i32(u32 handle, guest_va buf, u32 bytes, guest_va actual_out, u32 flag, guest_va opt8)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "bde47fd790528be5a293e854cd85374e8f08d6e71ede33091674740b3bf8c464"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_seek",
+      "component": "program",
+      "va": 4780166,
+      "thumb_pointer": 4780167,
+      "signature": "i32(u32 handle, u32 unused, u32 offset_lo, u32 offset_hi, u32 negate, u32 origin, u32 aux)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "20318189df42e43a060f918a94764bb10f3595273e2b81ea27db51e8472be847"
+    },
+    {
+      "group": "filesystem",
+      "name": "fs_mkdir",
+      "component": "program",
+      "va": 4780852,
+      "thumb_pointer": 4780853,
+      "signature": "i32(guest_va volume, guest_va path, u32 aux)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "cdc3e797a6fe0898820215f9f031dedd5a57c49663dbb24f37150d8a36724052"
+    },
+    {
+      "group": "media",
+      "name": "AUDIO_PlaySound",
+      "component": "program",
+      "va": 2917534,
+      "thumb_pointer": 2917535,
+      "signature": "i32(u32 id, u32 volume)",
+      "binding": "rtos:media_abi.instruction_evidence.sound_play.span.0",
+      "entry_8b_sha256": "bbe7194882f5c5ebe2a2e1d74984f48b487ad0787c12d860f4abaa3290f67ec4"
+    },
+    {
+      "group": "media",
+      "name": "AVIO_ReadLUTFile",
+      "component": "program",
+      "va": 5686670,
+      "thumb_pointer": 5686671,
+      "signature": "i32(u32 id, guest_va buffer, i32 length)",
+      "binding": "v24:static_analysis.program_symbols.review.routines.AVIO_ReadLUTFile.entry_offset",
+      "entry_8b_sha256": "38f9663f817f3f6c14d9f22af5db05dfec599a8f842dc34f58778729cbbbd750"
+    },
+    {
+      "group": "media",
+      "name": "AVIO_ViewAssistSet",
+      "component": "program",
+      "va": 5687512,
+      "thumb_pointer": 5687513,
+      "signature": "UNKNOWN(u32 output, u32 type, u32 id)",
+      "binding": "rtos:media_abi.monitor_lut.output_set",
+      "entry_8b_sha256": "f923dcb95893be77db1c1eae91f9bcd8f4cc2b4eb64f586df8ddedff38cd0328"
+    },
+    {
+      "group": "cache",
+      "name": "dcache_clean_invalidate_range",
+      "component": "program",
+      "va": 2542672,
+      "thumb_pointer": 2542673,
+      "signature": "UNKNOWN(guest_va start, u32 bytes)",
+      "binding": "P4-B",
+      "entry_8b_sha256": "551b42e69d5dd8fcadc13fbb7cfa948d44d677a9bf672508d93a1976b9ad124f"
+    },
+    {
+      "group": "domain",
+      "name": "domain_convert",
+      "component": "program",
+      "va": 3699724,
+      "thumb_pointer": 3699725,
+      "signature": "i32(guest_va addr, u32 src, guest_va out, u32 dst)",
+      "binding": "rtos:address_domains.core",
+      "entry_8b_sha256": "728941422ae1e0b0b5ef958174997699d258f808124505c1bdbface863257408"
+    },
+    {
+      "group": "domain",
+      "name": "domain_2_to_3",
+      "component": "program",
+      "va": 3699826,
+      "thumb_pointer": 3699827,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.2→3",
+      "entry_8b_sha256": "6566b5fef4150d9bfeb8655f4ffb676518bf59c6b6da3152b6a5d97ef14c2213"
+    },
+    {
+      "group": "domain",
+      "name": "domain_3_to_2",
+      "component": "program",
+      "va": 3699834,
+      "thumb_pointer": 3699835,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.3→2",
+      "entry_8b_sha256": "d02da30edc75a206074433954f22c20f39872cfea989347759378f88377ccc3e"
+    },
+    {
+      "group": "domain",
+      "name": "domain_2_to_1",
+      "component": "program",
+      "va": 3699842,
+      "thumb_pointer": 3699843,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.2→1",
+      "entry_8b_sha256": "c95f7fd62a711008b3c32a20dbca3fcf76324cce96943e58a0ba7ee05ad09496"
+    },
+    {
+      "group": "domain",
+      "name": "domain_1_to_2",
+      "component": "program",
+      "va": 3699850,
+      "thumb_pointer": 3699851,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.1→2",
+      "entry_8b_sha256": "cd22ffd47bf3eda528a1a6793d77ca5877a4b17df74feedd2f9e3777188e7a0b"
+    },
+    {
+      "group": "domain",
+      "name": "domain_3_to_1",
+      "component": "program",
+      "va": 3699858,
+      "thumb_pointer": 3699859,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.3→1",
+      "entry_8b_sha256": "01104ca4148df8eeafb935dbc50012f2a82e728fc8b7ebf90b0c7e4d2239b060"
+    },
+    {
+      "group": "domain",
+      "name": "domain_1_to_3",
+      "component": "program",
+      "va": 3699866,
+      "thumb_pointer": 3699867,
+      "signature": "i32(guest_va addr, guest_va out)",
+      "binding": "rtos:address_domains.wrapper_by_direction.1→3",
+      "entry_8b_sha256": "83e6bc9ab36a0c5407163fec8f034c9eec7e0c0c2da60ecc1dbf9069821a869a"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9102",
+      "component": "postboot5",
+      "va": 29764242,
+      "thumb_pointer": 29764243,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "390de5d93db0914ee5adf6357a45ded1639546a6571bf18c49948d8bb65ebaa3"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9103",
+      "component": "postboot5",
+      "va": 29764184,
+      "thumb_pointer": 29764185,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "152895d1ffba29910f1e0bc8aca43f2a8068a7d78ce481fee1747bf2cad5515f"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9104",
+      "component": "postboot5",
+      "va": 29763922,
+      "thumb_pointer": 29763923,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "ab4858152a7fe44dbf4a383b9a1c55a0c11b30d0eab3e705cfa7ade00054354b"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9801",
+      "component": "postboot5",
+      "va": 29772360,
+      "thumb_pointer": 29772361,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "fbf91c4fd9dcfb99c397f6ba905535a2a301f8efe2c5a890e3f74a3cba32b0a7"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9802",
+      "component": "postboot5",
+      "va": 29772064,
+      "thumb_pointer": 29772065,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "57db5b775b6776cc218436ccc325ce76534ccde87c6516362ac8de8a6728fde6"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9803",
+      "component": "postboot5",
+      "va": 29769558,
+      "thumb_pointer": 29769559,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "5274e0814fdf07e83f3680ba96f21213691f9248a047a8dd8c5f8ea1c809b692"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9805",
+      "component": "postboot5",
+      "va": 29769388,
+      "thumb_pointer": 29769389,
+      "signature": "UNKNOWN",
+      "binding": "ptp:handler",
+      "entry_8b_sha256": "01526f63d9f1779b0fe99091e6052ef10531189b762d6618bb4f4ac1f227799f"
+    },
+    {
+      "group": "ptp",
+      "name": "ptp_9804_default",
+      "component": "postboot5",
+      "va": 29781402,
+      "thumb_pointer": 29781403,
+      "signature": "UNKNOWN",
+      "binding": "ptp:default_case",
+      "entry_8b_sha256": "cd04a4347172c17ce1c1407fe7019cff7c6c9a85c688fea86922fe4b045e4a2b"
+    }
+  ]
+}

@@ -1,0 +1,4404 @@
+{
+  "schema_version": 3,
+  "scope": "offline_update_image",
+  "target": {
+    "model": "DC-S1",
+    "container": "MC892",
+    "version_bcd": "0240",
+    "member": "S1___V24.bin",
+    "bin_size": 90226176,
+    "bin_sha256": "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd",
+    "outer_crc32": "48830b6a",
+    "evidence": "INFERRED"
+  },
+  "partitions": [
+    {
+      "index": 0,
+      "name": "loader1",
+      "bin_offset": 5632,
+      "size": 4096,
+      "flag": 3,
+      "sha256": "4913f493636ed435d185ca3e5bea7a49eec28195606c99845d38ec68d91ccc5b",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 1,
+      "name": "loader2",
+      "bin_offset": 9728,
+      "size": 38912,
+      "flag": 3,
+      "sha256": "e07145ab4ed2b74447ea461b19ce2a7febb664473cdf2337034ff3baeb694e70",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 2,
+      "name": "loader3",
+      "bin_offset": 48640,
+      "size": 49152,
+      "flag": 3,
+      "sha256": "8f231a90a0e4d120b0ed6de4092bf1d2e8e70eb7916568588da2f82d03557fbf",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 3,
+      "name": "program",
+      "bin_offset": 97792,
+      "size": 14811136,
+      "flag": 3,
+      "sha256": "1fd2db11a58b265755a019dd4df6f0183f6d59a61c16485408d589393cca0f06",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 4,
+      "name": "storage",
+      "bin_offset": 14908928,
+      "size": 0,
+      "flag": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 5,
+      "name": "postboot1",
+      "bin_offset": 14908928,
+      "size": 4718592,
+      "flag": 3,
+      "sha256": "c1878db5c769bb21db449193d1758815fd21f050e253386ec5e33c1af68bcfe7",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 6,
+      "name": "postboot2",
+      "bin_offset": 19627520,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "17e0410137d228d5f072d748b79ca1bce68e281910dbb4935f8ba6572fad80fa",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 7,
+      "name": "postboot3",
+      "bin_offset": 19758592,
+      "size": 8257536,
+      "flag": 3,
+      "sha256": "ab09130916a852fd88667911c69bf794d2d13929ff67ab8c19104224c99096b8",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 8,
+      "name": "postboot4",
+      "bin_offset": 28016128,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "2a2fe4bd02ad0b58a3643e252b6e3eec513447be1f37178c5a09c51049a50c91",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 9,
+      "name": "postboot5",
+      "bin_offset": 28147200,
+      "size": 917504,
+      "flag": 3,
+      "sha256": "8d54c74c4eaf5551aad10aa341bca756e1818899ae431e6ccde194d50c09b063",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 10,
+      "name": "dram_sleep",
+      "bin_offset": 29064704,
+      "size": 6144,
+      "flag": 3,
+      "sha256": "d5c37c55ea995f6d41cab827990e87196b90954451d4b81ccb2f70cc711a8c2b",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 11,
+      "name": "eep_ow_a",
+      "bin_offset": 29070848,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "b02b48369ab0b316dd2f614e2e68f52002aebcddc7ae22b37f38b794470873f8",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 12,
+      "name": "eep_ow_b",
+      "bin_offset": 29201920,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "b02b48369ab0b316dd2f614e2e68f52002aebcddc7ae22b37f38b794470873f8",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 13,
+      "name": "eep_adj",
+      "bin_offset": 29332992,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "875a5e0429a04c6af4f55f468d3fe04bc3c340bb23832374d72c763100e95da6",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 14,
+      "name": "eep_fix",
+      "bin_offset": 29464064,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "2604bad63d67d46e95e1093bf787e41ebee4c0eb0e81681ad3e60931acd9bef5",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 15,
+      "name": "eep_act_a",
+      "bin_offset": 29595136,
+      "size": 2048,
+      "flag": 3,
+      "sha256": "59aa79d1fdaa9ed58e3eb53b3bad24ca7301ad21fd2f967af4ec8a7c518ecf4a",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 16,
+      "name": "eep_act_b",
+      "bin_offset": 29597184,
+      "size": 2048,
+      "flag": 3,
+      "sha256": "59aa79d1fdaa9ed58e3eb53b3bad24ca7301ad21fd2f967af4ec8a7c518ecf4a",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 17,
+      "name": "history",
+      "bin_offset": 29599232,
+      "size": 262144,
+      "flag": 2,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 18,
+      "name": "music",
+      "bin_offset": 29861376,
+      "size": 3538944,
+      "flag": 3,
+      "sha256": "5dcc34ae10f9d7be2150752d7fbf4e7bae58d585ea3b3eeff93e985cf557c723",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 19,
+      "name": "osdover",
+      "bin_offset": 33400320,
+      "size": 9961472,
+      "flag": 3,
+      "sha256": "931b59ec0792d120e48cdaae3bd62e5e4bf2dbcc8db02f9d559919182f2ff11d",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 20,
+      "name": "osddata",
+      "bin_offset": 43361792,
+      "size": 10354688,
+      "flag": 3,
+      "sha256": "0610f1ab5ef3086fbd48aaf8c03470ae2c1e00e3e734b29f113d3f72a7d10f2b",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 21,
+      "name": "fileinfo",
+      "bin_offset": 53716480,
+      "size": 917504,
+      "flag": 2,
+      "sha256": "03cdeacb6a286652f8b3a2e4a6d6a3f81d4952762eb12b1659338722c7ab4a5b",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 22,
+      "name": "ninsho_db",
+      "bin_offset": 54633984,
+      "size": 655360,
+      "flag": 2,
+      "sha256": "ff6335069b6e140eb47149d847aea80bf7e2b06bd80ae9708aa382efb3ae21ee",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 23,
+      "name": "koutei_kao",
+      "bin_offset": 55289344,
+      "size": 114688,
+      "flag": 3,
+      "sha256": "0fb19aef2e26fbb568abce93c300cb41b2754c6e309726c880fd11c2a1f7776d",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 24,
+      "name": "avchd_info",
+      "bin_offset": 55404032,
+      "size": 16384,
+      "flag": 2,
+      "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 25,
+      "name": "wifi_info",
+      "bin_offset": 55420416,
+      "size": 131072,
+      "flag": 2,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 26,
+      "name": "menu_save",
+      "bin_offset": 55551488,
+      "size": 131072,
+      "flag": 2,
+      "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 27,
+      "name": "zboot",
+      "bin_offset": 55682560,
+      "size": 2048,
+      "flag": 3,
+      "sha256": "e1115337f32801d64072065a30b5fdb9f876f6263f2e0c0f2b9aac8d3f7c4352",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 28,
+      "name": "dtb",
+      "bin_offset": 55684608,
+      "size": 4096,
+      "flag": 3,
+      "sha256": "d70a6ba5647d982e006c342f5079a79b89375675bc633f4a17ded3803a9b59f2",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 29,
+      "name": "zimage",
+      "bin_offset": 55688704,
+      "size": 2621440,
+      "flag": 3,
+      "sha256": "33bcd3d059f1344a545a35d324b33f8be083a6b12f6b0df02b0f41d0387ac529",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 30,
+      "name": "rootfs1",
+      "bin_offset": 58310144,
+      "size": 4194304,
+      "flag": 3,
+      "sha256": "96f849f84d4774a1e5c4c69f27125aab93829ec8fe9a06edb8688e43b29d08c7",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 31,
+      "name": "rootfs2",
+      "bin_offset": 62504448,
+      "size": 12582912,
+      "flag": 3,
+      "sha256": "8a34bbf275711ee531d03c8a879150378bec950e8b2859e6147163cbc4edbdb1",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 32,
+      "name": "apu0_data_i",
+      "bin_offset": 75087360,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "81fa123c11a1a79594af02181d45e988e10aa1aa4297e8cd65bdcbaecff7b324",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 33,
+      "name": "apu0_data_e",
+      "bin_offset": 75218432,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 34,
+      "name": "apu0_code_i",
+      "bin_offset": 75349504,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "14320a9f0d89a641788055d6bdbdc2a944561f96219ba02fa6e6b9cb99a6ea99",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 35,
+      "name": "apu0_code_e",
+      "bin_offset": 75415040,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 36,
+      "name": "lns_fpga",
+      "bin_offset": 75480576,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "22e28ecefb9c0f3671f225ac593a9d55b0db01b4b5bf480a325232e54d801191",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 37,
+      "name": "usbcharge",
+      "bin_offset": 75611648,
+      "size": 131072,
+      "flag": 3,
+      "sha256": "03ef6315ba2b981032d1b63d2d8746d53af87f37042bbac4f09a8274b34ba4ac",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 38,
+      "name": "ipu_data",
+      "bin_offset": 75742720,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 39,
+      "name": "ipu_code",
+      "bin_offset": 76004864,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "c8958782feff19752e0b81122b79f742d06d102343f08a2101fa4e8b1e2f572c",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 40,
+      "name": "rc_data",
+      "bin_offset": 76070400,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "736424438c98bbe9fde213cc237c09aff94003fa1b62bf39d80bf7a854eda718",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 41,
+      "name": "rc_code",
+      "bin_offset": 76332544,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "fc306a4463c9784a2f8f7f16f473bacc6f75ae0f49a69357c8d6c2cd805918c2",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 42,
+      "name": "nr_data",
+      "bin_offset": 76398080,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "e235e38856489970ba0cff0a6128391b7e56aa0f13f65ca06d2f2ce9b96ac76a",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 43,
+      "name": "nr_code",
+      "bin_offset": 76660224,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "2553aa1d7cc21e0750d81b0c671abbf361acd35d69d96b9d2f6ba47c52c434cf",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 44,
+      "name": "hm_c_prog",
+      "bin_offset": 76725760,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "06e44fbb2c38f7b389ff71a85dd66ebf06ad1138e2fd8f4aebf3bfc6a97a0d47",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 45,
+      "name": "hm_d_prog",
+      "bin_offset": 76791296,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "dc4064303a8eab1bd7f374aa8d8df52834ace9873dce1f1087458ff2ff75beaf",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 46,
+      "name": "hm_c_ddr",
+      "bin_offset": 77053440,
+      "size": 3145728,
+      "flag": 3,
+      "sha256": "b26f3b3d07c411f1b7e641b03aec415f8ae2068edd8746b8ac71d50db143415f",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 47,
+      "name": "hm_d_ddr",
+      "bin_offset": 80199168,
+      "size": 1048576,
+      "flag": 3,
+      "sha256": "e9688a52f4371814874321f244516d809d36d8fa16f1895b26a6e0224de734e2",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 48,
+      "name": "hm_d_nw",
+      "bin_offset": 81247744,
+      "size": 4194304,
+      "flag": 3,
+      "sha256": "d74e1f38fa7ce7a40ed49e6ffc3fd65bae70ae77eb9d37add2f896abc52897d6",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 49,
+      "name": "hm_d_nw_sng",
+      "bin_offset": 85442048,
+      "size": 4194304,
+      "flag": 3,
+      "sha256": "b510989f1e12fd1e6a2efbc5306b125289cb796c48e5ffefe7e4d4ce26390a50",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 50,
+      "name": "hr_c_prog",
+      "bin_offset": 89636352,
+      "size": 65536,
+      "flag": 3,
+      "sha256": "780d317dc3b04aef90b89b0b83db4e7df6cf82e1a59a76d6bcedae654958b780",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 51,
+      "name": "hr_d_prog",
+      "bin_offset": 89701888,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "0471b300bb0c1cb634e92cf36b315c4f8456d14fef98a0d014cf9acab61bb3a4",
+      "evidence": "INFERRED"
+    },
+    {
+      "index": 52,
+      "name": "hr_c_ddr",
+      "bin_offset": 89964032,
+      "size": 262144,
+      "flag": 3,
+      "sha256": "dda4ddd09b98d6f8d7d87181fcbb2d7694deedab6ec51ef9f0e4a82744dddc20",
+      "evidence": "INFERRED"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "rtos.threadx",
+      "partition": "program",
+      "offset": 13364920,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "ThreadX SMP/Cortex-A7/RVDS Version G5.6.1.5.1 / v2.0rel2.6\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post1.load",
+      "partition": "postboot1",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "LOAD",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post1.photo_vg",
+      "partition": "postboot1",
+      "offset": 1292468,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Photo %d - OpenVG error %d",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post1.vlog709",
+      "partition": "postboot1",
+      "offset": 2433710,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Vlog_709\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "post1.freertos",
+      "partition": "postboot1",
+      "offset": 2492976,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "FreeRTOS V9.0.0",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "post3.load",
+      "partition": "postboot3",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "LOAD",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post3.vlt",
+      "partition": "postboot3",
+      "offset": 112896,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "\\????????.VLT\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post3.vlog",
+      "partition": "postboot3",
+      "offset": 4834580,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "V-Log\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post5.load",
+      "partition": "postboot5",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "LOAD",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post5.vlog",
+      "partition": "postboot5",
+      "offset": 682744,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "vlog_gamma",
+      "encoding": "ascii"
+    },
+    {
+      "id": "post5.vlog_xml",
+      "partition": "postboot5",
+      "offset": 640274,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "menu_item_id_ph_sty_vlog",
+      "encoding": "ascii"
+    },
+    {
+      "id": "eep_ow_a.page0_tail",
+      "partition": "eep_ow_a",
+      "offset": 510,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "e3a5"
+    },
+    {
+      "id": "eep_ow_a.last_tail",
+      "partition": "eep_ow_a",
+      "offset": 131070,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "ff7d"
+    },
+    {
+      "id": "eep_ow_b.page0_tail",
+      "partition": "eep_ow_b",
+      "offset": 510,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "e3a5"
+    },
+    {
+      "id": "eep_ow_b.last_tail",
+      "partition": "eep_ow_b",
+      "offset": 131070,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "ff7d"
+    },
+    {
+      "id": "eep_adj.prefix",
+      "partition": "eep_adj",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000000000000000000000000000000000ffff0000"
+    },
+    {
+      "id": "eep_fix.sample",
+      "partition": "eep_fix",
+      "offset": 512,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "b8046405c405200650068206a8060007"
+    },
+    {
+      "id": "eep_act_a.zero_body",
+      "partition": "eep_act_a",
+      "offset": 0,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 510,
+      "octet": 0
+    },
+    {
+      "id": "eep_act_a.tail_word",
+      "partition": "eep_act_a",
+      "offset": 510,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "3412"
+    },
+    {
+      "id": "eep_act_a.ff",
+      "partition": "eep_act_a",
+      "offset": 512,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 1536,
+      "octet": 255
+    },
+    {
+      "id": "eep_act_b.zero_body",
+      "partition": "eep_act_b",
+      "offset": 0,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 510,
+      "octet": 0
+    },
+    {
+      "id": "eep_act_b.tail_word",
+      "partition": "eep_act_b",
+      "offset": 510,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "3412"
+    },
+    {
+      "id": "eep_act_b.ff",
+      "partition": "eep_act_b",
+      "offset": 512,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 1536,
+      "octet": 255
+    },
+    {
+      "id": "font.header",
+      "partition": "osdover",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "FDL Font\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "menu.online",
+      "partition": "osdover",
+      "offset": 5442836,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Online Manual\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.online_zh",
+      "partition": "osdover",
+      "offset": 9017536,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "線上手冊\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.lut",
+      "partition": "osdover",
+      "offset": 5458014,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Read LUT File\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.iso",
+      "partition": "osdover",
+      "offset": 5486770,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Dual Native ISO Setting\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.focus",
+      "partition": "osdover",
+      "offset": 5329284,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "AF Mode\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.stabilizer",
+      "partition": "osdover",
+      "offset": 5329358,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Image Stabilizer\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "menu.high_resolution",
+      "partition": "osdover",
+      "offset": 5476056,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "High Resolution Mode\u0000",
+      "encoding": "utf-16-le"
+    },
+    {
+      "id": "dtb.board",
+      "partition": "dtb",
+      "offset": 76,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "panasonic,pvc03v\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "apu0_data_i.prefix",
+      "partition": "apu0_data_i",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "apu0_data_e.uniform",
+      "partition": "apu0_data_e",
+      "offset": 0,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 131072,
+      "octet": 255
+    },
+    {
+      "id": "apu0_code_i.prefix",
+      "partition": "apu0_code_i",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "fb0000a72a0000a7c80100a72e0000a70000000000000000"
+    },
+    {
+      "id": "apu0_code_e.uniform",
+      "partition": "apu0_code_e",
+      "offset": 0,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 65536,
+      "octet": 255
+    },
+    {
+      "id": "fpga.wrapper",
+      "partition": "lns_fpga",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "LENSFPGA\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "fpga.vendor",
+      "partition": "lns_fpga",
+      "offset": 18,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Lattice Semiconductor Corporation Bitstream",
+      "encoding": "ascii"
+    },
+    {
+      "id": "fpga.arch",
+      "partition": "lns_fpga",
+      "offset": 171,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Architecture: xo2c00",
+      "encoding": "ascii"
+    },
+    {
+      "id": "fpga.part",
+      "partition": "lns_fpga",
+      "offset": 192,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Part: LCMXO2-4000ZE-3CSBGA132",
+      "encoding": "ascii"
+    },
+    {
+      "id": "fpga.tool",
+      "partition": "lns_fpga",
+      "offset": 79,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "Diamond Version 3.9.1.119",
+      "encoding": "ascii"
+    },
+    {
+      "id": "fpga.sync",
+      "partition": "lns_fpga",
+      "offset": 346,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "ffffbdb3"
+    },
+    {
+      "id": "usb.wrapper",
+      "partition": "usbcharge",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "USBCHARGE\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.hal",
+      "partition": "usbcharge",
+      "offset": 67862,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "stm32l0xx_hal_msp.c",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.usbd",
+      "partition": "usbcharge",
+      "offset": 67982,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "usbd_conf.c",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.hid",
+      "partition": "usbcharge",
+      "offset": 67404,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "HID Interface\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.charging",
+      "partition": "usbcharge",
+      "offset": 67660,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "ChargingTask\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.port",
+      "partition": "usbcharge",
+      "offset": 68144,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "UsbPortDetTask\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "usb.hid_descriptors",
+      "partition": "usbcharge",
+      "offset": 68958,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "0921110100012213000705810304000a"
+    },
+    {
+      "id": "usb.thumb_movs",
+      "partition": "usbcharge",
+      "offset": 210,
+      "kind": "thumb_movs",
+      "evidence": "DISASM_VERIFIED",
+      "hex": "0024",
+      "asm": "movs r4, #0"
+    },
+    {
+      "id": "ipu_data.uniform",
+      "partition": "ipu_data",
+      "offset": 0,
+      "kind": "fill",
+      "evidence": "INFERRED",
+      "length": 262144,
+      "octet": 0
+    },
+    {
+      "id": "ipu_code.prefix",
+      "partition": "ipu_code",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000c0a0920000000000000000"
+    },
+    {
+      "id": "rc_data.prefix",
+      "partition": "rc_data",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "01000000010000000100000001000000f8ffffff01000000"
+    },
+    {
+      "id": "rc_code.prefix",
+      "partition": "rc_code",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000c0a0920000000000000000"
+    },
+    {
+      "id": "nr_data.prefix",
+      "partition": "nr_data",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "000000000000000001010101010101010202020202020202"
+    },
+    {
+      "id": "nr_code.prefix",
+      "partition": "nr_code",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000c0a0920000000000000000"
+    },
+    {
+      "id": "hm_c_prog.prefix",
+      "partition": "hm_c_prog",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000c0a0920000000000000000"
+    },
+    {
+      "id": "hm_d_prog.prefix",
+      "partition": "hm_d_prog",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "hm_c_ddr.prefix",
+      "partition": "hm_c_ddr",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00f82838142935e8c0fd07bc9b0401c406042087c03cc0ff"
+    },
+    {
+      "id": "hm.proposal",
+      "partition": "hm_d_ddr",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "proposal0\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hm.cdnn",
+      "partition": "hm_d_ddr",
+      "offset": 826,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "CDNNManager",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hm.ceva",
+      "partition": "hm_d_ddr",
+      "offset": 18059,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "CEVA_DEV",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hm.xm4",
+      "partition": "hm_d_ddr",
+      "offset": 20830,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "XM4",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hm.convolution",
+      "partition": "hm_d_ddr",
+      "offset": 8060,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "userConvLayer",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hm.output",
+      "partition": "hm_d_ddr",
+      "offset": 18798,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "DetectionOutputLayer",
+      "encoding": "ascii"
+    },
+    {
+      "id": "nw.magic",
+      "partition": "hm_d_nw",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "CDNN",
+      "encoding": "ascii"
+    },
+    {
+      "id": "nw.target",
+      "partition": "hm_d_nw",
+      "offset": 260,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "XM4\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "nw.net",
+      "partition": "hm_d_nw",
+      "offset": 288,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "PVANET-lite\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "sng.magic",
+      "partition": "hm_d_nw_sng",
+      "offset": 0,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "CDNN",
+      "encoding": "ascii"
+    },
+    {
+      "id": "sng.target",
+      "partition": "hm_d_nw_sng",
+      "offset": 260,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "XM4\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "sng.net",
+      "partition": "hm_d_nw_sng",
+      "offset": 288,
+      "kind": "text",
+      "evidence": "INFERRED",
+      "text": "PVANET-lite\u0000",
+      "encoding": "ascii"
+    },
+    {
+      "id": "hr_c_prog.prefix",
+      "partition": "hr_c_prog",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "00000000000000000000000000c0a0920000000000000000"
+    },
+    {
+      "id": "hr_d_prog.prefix",
+      "partition": "hr_d_prog",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "hr_c_ddr.prefix",
+      "partition": "hr_c_ddr",
+      "offset": 0,
+      "kind": "bytes",
+      "evidence": "INFERRED",
+      "hex": "004335ec204335e8125880ff042080ffc0fc07bc9b0401c4"
+    }
+  ],
+  "observations": {
+    "program": {
+      "evidence": "INFERRED",
+      "value": {
+        "graphics_name_offsets": {
+          "eglBindAPI": [
+            13119956
+          ],
+          "eglQueryAPI": [
+            13119967
+          ],
+          "eglWaitGL": [
+            13119979
+          ],
+          "eglQueryFrameDMP": [
+            13119989
+          ],
+          "eglQueryDisplayDMP": [
+            13120006
+          ],
+          "eglDumpReferenceColorBufferDMPX": [
+            13120025
+          ],
+          "eglSurfaceAttrib": [
+            13120057
+          ],
+          "eglGetConfigAttrib": [
+            13120074
+          ],
+          "eglReleaseThread": [
+            13120093
+          ],
+          "eglCreatePixmapSurface": [
+            13120110
+          ],
+          "eglCreatePbufferSurface": [
+            13120133
+          ],
+          "eglGetCurrentSurface": [
+            13120157
+          ],
+          "eglCreateWindowSurface": [
+            13120178
+          ],
+          "eglDestroySurface": [
+            13120201
+          ],
+          "eglQuerySurface": [
+            13120219
+          ],
+          "eglBindTexImage": [
+            13120235
+          ],
+          "eglReleaseTexImage": [
+            13120251
+          ],
+          "eglTerminate": [
+            13120270
+          ],
+          "eglWaitNative": [
+            13120283
+          ],
+          "eglInitialize": [
+            13120297
+          ],
+          "eglChooseConfig": [
+            13120311
+          ],
+          "eglSwapInterval": [
+            13120327
+          ],
+          "eglCreatePbufferFromClientBuffer": [
+            13120343
+          ],
+          "eglGetError": [
+            13120376
+          ],
+          "eglGetConfigs": [
+            13120388
+          ],
+          "eglSwapBuffers": [
+            13120402
+          ],
+          "eglCopyBuffers": [
+            13120417
+          ],
+          "eglGetProcAddress": [
+            13120432
+          ],
+          "eglWaitClient": [
+            13120450
+          ],
+          "eglMakeCurrent": [
+            13120464
+          ],
+          "eglCreateContext": [
+            13120479
+          ],
+          "eglGetCurrentContext": [
+            13120496
+          ],
+          "eglDestroyContext": [
+            13120517
+          ],
+          "eglQueryContext": [
+            13120535
+          ],
+          "eglGetDisplay": [
+            13120551
+          ],
+          "eglGetCurrentDisplay": [
+            13120565
+          ],
+          "vgCreateImageStandardDataDMP": [
+            13122139
+          ],
+          "vgCreateImageDataDMP": [
+            13122168
+          ],
+          "vgDrawPathDataDMP": [
+            13122189
+          ],
+          "vgDrawSubImageDMP": [
+            13122207
+          ],
+          "vgMultiDrawImageDMP": [
+            13122225
+          ],
+          "vgDrawSubImagesDMP": [
+            13122245
+          ],
+          "vgDrawPathDataArraysDMP": [
+            13122264
+          ]
+        },
+        "ascii_counts": {
+          "uiTSK": 1,
+          "uiALM": 1,
+          "uiCYC": 1,
+          "uiMPL": 1,
+          "FDL Font": 1,
+          "AVIO_ReadLUTFile(id:%d addr:%x size:%ld)": 1,
+          "lut_data_size_str:%15s lut_data_size:%d read_count:%d": 1,
+          "LUT File Read Error (%d)": 1,
+          "r:%d g:%d b:%d tabel_num:%d index:%d": 1,
+          "LUT_3D_SIZE": 0,
+          "LUT_3D_SIZE 17": 0
+        },
+        "aligned_u32le_count": 3702784,
+        "aligned_u32le_msb_7b": 1798
+      }
+    },
+    "postboot1": {
+      "evidence": "INFERRED",
+      "value": {
+        "word0_equals_word3": true,
+        "ordered_spans": true,
+        "equal_span_lengths": true,
+        "utf16le_counts": {
+          "Online Manual": 0,
+          "線上手冊": 0,
+          "Vlog_709": 1,
+          "FreeRTOS V9.0.0": 1
+        }
+      }
+    },
+    "eep_ow_a": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 256,
+        "nonzero_bytes": 5578,
+        "leading_zero_bytes": 510,
+        "trailing_zero_bytes": 0,
+        "zero_pages": 53,
+        "ff_pages": 0,
+        "zero_body_pages": 223,
+        "unique_trailers_on_zero_bodies": 171,
+        "page_trailers_sha256": "35a9d1c53cf7162b286e99664b63aab2e0e75447add6ab4bf634fe4862582643"
+      }
+    },
+    "eep_ow_b": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 256,
+        "nonzero_bytes": 5578,
+        "leading_zero_bytes": 510,
+        "trailing_zero_bytes": 0,
+        "zero_pages": 53,
+        "ff_pages": 0,
+        "zero_body_pages": 223,
+        "unique_trailers_on_zero_bodies": 171,
+        "page_trailers_sha256": "35a9d1c53cf7162b286e99664b63aab2e0e75447add6ab4bf634fe4862582643"
+      }
+    },
+    "eep_adj": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 256,
+        "nonzero_bytes": 234,
+        "leading_zero_bytes": 28,
+        "trailing_zero_bytes": 26512,
+        "zero_pages": 243,
+        "ff_pages": 0,
+        "zero_body_pages": 243,
+        "unique_trailers_on_zero_bodies": 1,
+        "page_trailers_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+      }
+    },
+    "eep_fix": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 256,
+        "nonzero_bytes": 31665,
+        "leading_zero_bytes": 512,
+        "trailing_zero_bytes": 4802,
+        "zero_pages": 101,
+        "ff_pages": 0,
+        "zero_body_pages": 101,
+        "unique_trailers_on_zero_bodies": 1,
+        "page_trailers_sha256": "298f454a9d289371188087a2022877100676e57243424884c0521cf54f6962bc"
+      }
+    },
+    "eep_act_a": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 4,
+        "nonzero_bytes": 1538,
+        "leading_zero_bytes": 510,
+        "trailing_zero_bytes": 0,
+        "zero_pages": 0,
+        "ff_pages": 3,
+        "zero_body_pages": 1,
+        "unique_trailers_on_zero_bodies": 1,
+        "page_trailers_sha256": "3620b586e4c5e3334e51ee4fb14e16a6238676213c410e21462e308ea66e4ac5"
+      }
+    },
+    "eep_act_b": {
+      "evidence": "INFERRED",
+      "value": {
+        "page_bytes": 512,
+        "pages": 4,
+        "nonzero_bytes": 1538,
+        "leading_zero_bytes": 510,
+        "trailing_zero_bytes": 0,
+        "zero_pages": 0,
+        "ff_pages": 3,
+        "zero_body_pages": 1,
+        "unique_trailers_on_zero_bodies": 1,
+        "page_trailers_sha256": "3620b586e4c5e3334e51ee4fb14e16a6238676213c410e21462e308ea66e4ac5"
+      }
+    },
+    "osdover": {
+      "evidence": "INFERRED",
+      "value": {
+        "fdl_font_offsets": [
+          0,
+          105152,
+          904720,
+          1194868,
+          1225964,
+          2265040,
+          2499072
+        ]
+      }
+    },
+    "dtb": {
+      "evidence": "INFERRED",
+      "value": {
+        "banks": {
+          "memory@82000000": {
+            "physical_address": 2181038080,
+            "size": 33554432
+          },
+          "memory@1F0000000": {
+            "physical_address": 8321499136,
+            "size": 134217728
+          }
+        }
+      }
+    },
+    "usbcharge": {
+      "evidence": "INFERRED",
+      "value": {
+        "vector_offset": 16,
+        "initial_sp": 536888976,
+        "reset_vector": 134288945,
+        "zero_slots_first_16": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13
+        ]
+      }
+    },
+    "hm_d_nw": {
+      "evidence": "INFERRED",
+      "value": {
+        "network": "PVANET-lite",
+        "target": "XM4",
+        "class_slots": [
+          "__background__",
+          "person",
+          "person_face",
+          "animal",
+          "animal_face",
+          "bird",
+          "bird_face"
+        ],
+        "foreground_count": 6,
+        "graph_offset": 256,
+        "graph_bytes": 34736,
+        "layer_count": 117,
+        "layer_name_offsets": {
+          "data": 1365,
+          "conv1": 1586,
+          "conv2": 1987,
+          "conv3": 2388,
+          "inc3a/pool1": 2789,
+          "inc3a/conv1": 2973,
+          "uconv312": 3380,
+          "slice313": 3784,
+          "inc3a/conv3_2": 3907,
+          "inc3a/conv5_2": 4316,
+          "inc3a/conv5_3": 4725,
+          "inc3a": 5134,
+          "inc3b/conv1": 5250,
+          "uconv314": 5657,
+          "slice315": 6061,
+          "inc3b/conv3_2": 6184,
+          "inc3b/conv5_2": 6593,
+          "inc3b/conv5_3": 7002,
+          "inc3b": 7411,
+          "inc3c/conv1": 7527,
+          "uconv316": 7934,
+          "slice317": 8338,
+          "inc3c/conv3_2": 8461,
+          "inc3c/conv5_2": 8870,
+          "inc3c/conv5_3": 9279,
+          "inc3c": 9688,
+          "inc3d/conv1": 9804,
+          "uconv318": 10211,
+          "slice319": 10615,
+          "inc3d/conv3_2": 10738,
+          "inc3d/conv5_2": 11147,
+          "inc3d/conv5_3": 11556,
+          "inc3d": 11965,
+          "inc3e/conv1": 12081,
+          "uconv320": 12488,
+          "slice321": 12892,
+          "inc3e/conv3_2": 13015,
+          "inc3e/conv5_2": 13424,
+          "inc3e/conv5_3": 13833,
+          "inc3e": 14242,
+          "inc4a/pool1": 14358,
+          "inc4a/conv1": 14542,
+          "uconv322": 14949,
+          "slice323": 15353,
+          "inc4a/conv3_2": 15476,
+          "inc4a/conv5_2": 15885,
+          "inc4a/conv5_3": 16294,
+          "inc4a": 16703,
+          "inc4b/conv1": 16819,
+          "uconv324": 17226,
+          "slice325": 17630,
+          "inc4b/conv3_2": 17753,
+          "inc4b/conv5_2": 18162,
+          "inc4b/conv5_3": 18571,
+          "inc4b": 18980,
+          "inc4c/conv1": 19096,
+          "uconv326": 19503,
+          "slice327": 19907,
+          "inc4c/conv3_2": 20030,
+          "inc4c/conv5_2": 20439,
+          "inc4c/conv5_3": 20848,
+          "inc4c": 21257,
+          "inc4d/conv1": 21373,
+          "uconv328": 21780,
+          "slice329": 22184,
+          "inc4d/conv3_2": 22307,
+          "inc4d/conv5_2": 22716,
+          "inc4d/conv5_3": 23125,
+          "inc4d": 23534,
+          "inc4e/conv1": 23650,
+          "uconv330": 24057,
+          "slice331": 24461,
+          "inc4e/conv3_2": 24584,
+          "inc4e/conv5_2": 24993,
+          "inc4e/conv5_3": 25402,
+          "inc4e": 25811,
+          "upsample": 25927,
+          "downsample": 26331,
+          "concat": 26514,
+          "uconv332": 26631,
+          "slice333": 27035,
+          "rpn_5_1_conv": 27158,
+          "rpn_5_2_conv": 27566,
+          "rpn_3_1_conv": 27974,
+          "rpn_1_conv": 28382,
+          "concat2": 28788,
+          "rpn_cls_score1": 28906,
+          "rpn_cls_score1_reshape": 29316,
+          "rpn_cls_prob1": 29449,
+          "rpn_cls_prob1_reshape": 29562,
+          "rpn_cls_score2": 29694,
+          "rpn_cls_score2_reshape": 30104,
+          "rpn_cls_prob2": 30237,
+          "rpn_cls_prob2_reshape": 30350,
+          "rpn_cls_score3": 30482,
+          "rpn_cls_score3_reshape": 30892,
+          "rpn_cls_prob3": 31025,
+          "rpn_cls_prob3_reshape": 31138,
+          "rpn_cls_score4": 31270,
+          "rpn_cls_score4_reshape": 31680,
+          "rpn_cls_prob4": 31813,
+          "rpn_cls_prob4_reshape": 31926,
+          "rpn_cls_score5": 32058,
+          "rpn_cls_score5_reshape": 32468,
+          "rpn_cls_prob5": 32601,
+          "rpn_cls_prob5_reshape": 32714,
+          "rpn_cls_score6": 32846,
+          "rpn_cls_score6_reshape": 33256,
+          "rpn_cls_prob6": 33389,
+          "rpn_cls_prob6_reshape": 33502,
+          "rpn_bbox_pred": 33634,
+          "proposal1": 34043,
+          "proposal2": 34206,
+          "proposal3": 34369,
+          "proposal4": 34532,
+          "proposal5": 34695,
+          "proposal6": 34858
+        }
+      }
+    },
+    "hm_d_nw_sng": {
+      "evidence": "INFERRED",
+      "value": {
+        "network": "PVANET-lite",
+        "target": "XM4",
+        "class_slots": [
+          "__background__",
+          "person",
+          "person_face",
+          null,
+          null,
+          null,
+          null
+        ],
+        "foreground_count": 2,
+        "graph_offset": 256,
+        "graph_bytes": 30688,
+        "layer_count": 97,
+        "layer_name_offsets": {
+          "data": 1125,
+          "conv1": 1346,
+          "conv2": 1747,
+          "conv3": 2148,
+          "inc3a/pool1": 2549,
+          "inc3a/conv1": 2733,
+          "uconv292": 3140,
+          "slice293": 3544,
+          "inc3a/conv3_2": 3667,
+          "inc3a/conv5_2": 4076,
+          "inc3a/conv5_3": 4485,
+          "inc3a": 4894,
+          "inc3b/conv1": 5010,
+          "uconv294": 5417,
+          "slice295": 5821,
+          "inc3b/conv3_2": 5944,
+          "inc3b/conv5_2": 6353,
+          "inc3b/conv5_3": 6762,
+          "inc3b": 7171,
+          "inc3c/conv1": 7287,
+          "uconv296": 7694,
+          "slice297": 8098,
+          "inc3c/conv3_2": 8221,
+          "inc3c/conv5_2": 8630,
+          "inc3c/conv5_3": 9039,
+          "inc3c": 9448,
+          "inc3d/conv1": 9564,
+          "uconv298": 9971,
+          "slice299": 10375,
+          "inc3d/conv3_2": 10498,
+          "inc3d/conv5_2": 10907,
+          "inc3d/conv5_3": 11316,
+          "inc3d": 11725,
+          "inc3e/conv1": 11841,
+          "uconv300": 12248,
+          "slice301": 12652,
+          "inc3e/conv3_2": 12775,
+          "inc3e/conv5_2": 13184,
+          "inc3e/conv5_3": 13593,
+          "inc3e": 14002,
+          "inc4a/pool1": 14118,
+          "inc4a/conv1": 14302,
+          "uconv302": 14709,
+          "slice303": 15113,
+          "inc4a/conv3_2": 15236,
+          "inc4a/conv5_2": 15645,
+          "inc4a/conv5_3": 16054,
+          "inc4a": 16463,
+          "inc4b/conv1": 16579,
+          "uconv304": 16986,
+          "slice305": 17390,
+          "inc4b/conv3_2": 17513,
+          "inc4b/conv5_2": 17922,
+          "inc4b/conv5_3": 18331,
+          "inc4b": 18740,
+          "inc4c/conv1": 18856,
+          "uconv306": 19263,
+          "slice307": 19667,
+          "inc4c/conv3_2": 19790,
+          "inc4c/conv5_2": 20199,
+          "inc4c/conv5_3": 20608,
+          "inc4c": 21017,
+          "inc4d/conv1": 21133,
+          "uconv308": 21540,
+          "slice309": 21944,
+          "inc4d/conv3_2": 22067,
+          "inc4d/conv5_2": 22476,
+          "inc4d/conv5_3": 22885,
+          "inc4d": 23294,
+          "inc4e/conv1": 23410,
+          "uconv310": 23817,
+          "slice311": 24221,
+          "inc4e/conv3_2": 24344,
+          "inc4e/conv5_2": 24753,
+          "inc4e/conv5_3": 25162,
+          "inc4e": 25571,
+          "upsample": 25687,
+          "downsample": 26091,
+          "concat": 26274,
+          "uconv312": 26391,
+          "slice313": 26795,
+          "rpn_5_1_conv": 26918,
+          "rpn_5_2_conv": 27326,
+          "rpn_3_1_conv": 27734,
+          "rpn_1_conv": 28142,
+          "concat2": 28548,
+          "rpn_cls_score1": 28666,
+          "rpn_cls_score1_reshape": 29076,
+          "rpn_cls_prob1": 29209,
+          "rpn_cls_prob1_reshape": 29322,
+          "rpn_cls_score2": 29454,
+          "rpn_cls_score2_reshape": 29864,
+          "rpn_cls_prob2": 29997,
+          "rpn_cls_prob2_reshape": 30110,
+          "rpn_bbox_pred": 30242,
+          "proposal1": 30651,
+          "proposal2": 30814
+        }
+      }
+    },
+    "postboot2": {
+      "evidence": "INFERRED",
+      "value": {
+        "word0_equals_word3": true,
+        "ordered_spans": true,
+        "equal_span_lengths": true
+      }
+    },
+    "postboot3": {
+      "evidence": "INFERRED",
+      "value": {
+        "word0_equals_word3": true,
+        "ordered_spans": true,
+        "equal_span_lengths": true
+      }
+    },
+    "postboot4": {
+      "evidence": "INFERRED",
+      "value": {
+        "word0_equals_word3": true,
+        "ordered_spans": true,
+        "equal_span_lengths": true
+      }
+    },
+    "postboot5": {
+      "evidence": "INFERRED",
+      "value": {
+        "word0_equals_word3": true,
+        "ordered_spans": true,
+        "equal_span_lengths": true
+      }
+    }
+  },
+  "mirrors": [
+    [
+      "eep_ow_a",
+      "eep_ow_b"
+    ],
+    [
+      "eep_act_a",
+      "eep_act_b"
+    ]
+  ],
+  "coprocessors": {
+    "apu0_data_i": {
+      "family": "APU0",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "APU0 internal-data image",
+        "basis": [
+          "apu0_data_i.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "apu0_data_i.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 65295,
+        "ff": 65546
+      }
+    },
+    "apu0_data_e": {
+      "family": "APU0",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "Entire update payload is FF",
+        "basis": [
+          "apu0_data_e.uniform"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "apu0_data_e.uniform"
+        ]
+      },
+      "byte_counts": {
+        "zero": 0,
+        "ff": 131072
+      }
+    },
+    "apu0_code_i": {
+      "family": "APU0",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "APU0 internal-code image with several leading words ending in A7 in file order",
+        "basis": [
+          "apu0_code_i.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "apu0_code_i.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 12429,
+        "ff": 10414
+      }
+    },
+    "apu0_code_e": {
+      "family": "APU0",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "Entire update payload is FF",
+        "basis": [
+          "apu0_code_e.uniform"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "apu0_code_e.uniform"
+        ]
+      },
+      "byte_counts": {
+        "zero": 0,
+        "ff": 65536
+      }
+    },
+    "lns_fpga": {
+      "family": "LNS FPGA",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "Lattice Diamond bitstream for LCMXO2-4000ZE-3CSBGA132",
+        "basis": [
+          "fpga.wrapper",
+          "fpga.vendor",
+          "fpga.arch",
+          "fpga.part",
+          "fpga.tool",
+          "fpga.sync"
+        ]
+      },
+      "architecture": {
+        "evidence": "INFERRED",
+        "value": "Lattice MachXO2 FPGA",
+        "basis": [
+          "fpga.wrapper",
+          "fpga.vendor",
+          "fpga.arch",
+          "fpga.part",
+          "fpga.tool",
+          "fpga.sync"
+        ]
+      },
+      "byte_counts": {
+        "zero": 9442,
+        "ff": 93665
+      }
+    },
+    "usbcharge": {
+      "family": "USBCHARGE",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "Charging-controller firmware with USB HID descriptor evidence",
+        "basis": [
+          "usb.wrapper",
+          "usb.hal",
+          "usb.usbd",
+          "usb.hid",
+          "usb.charging",
+          "usb.port",
+          "usb.hid_descriptors",
+          "usb.thumb_movs",
+          "observation.usbcharge"
+        ]
+      },
+      "architecture": {
+        "evidence": "INFERRED",
+        "value": "STM32L0-family Cortex-M with Thumb instructions",
+        "basis": [
+          "usb.wrapper",
+          "usb.hal",
+          "usb.usbd",
+          "usb.hid",
+          "usb.charging",
+          "usb.port",
+          "usb.hid_descriptors",
+          "usb.thumb_movs",
+          "observation.usbcharge"
+        ]
+      },
+      "byte_counts": {
+        "zero": 7346,
+        "ff": 63056
+      }
+    },
+    "ipu_data": {
+      "family": "IPU",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "Entire update payload is zero",
+        "basis": [
+          "ipu_data.uniform"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "ipu_data.uniform"
+        ]
+      },
+      "byte_counts": {
+        "zero": 262144,
+        "ff": 0
+      }
+    },
+    "ipu_code": {
+      "family": "IPU",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "IPU code payload, shares a 16-byte prefix with RC/NR/HM-C/HR-C code",
+        "basis": [
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 61600,
+        "ff": 113
+      }
+    },
+    "rc_data": {
+      "family": "RC",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "RC data payload with repeated small 32-bit little-endian values",
+        "basis": [
+          "rc_data.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "rc_data.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 262120,
+        "ff": 6
+      }
+    },
+    "rc_code": {
+      "family": "RC",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "RC code payload, shares the IPU code prefix",
+        "basis": [
+          "rc_code.prefix",
+          "ipu_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "rc_code.prefix",
+          "ipu_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 20224,
+        "ff": 1393
+      }
+    },
+    "nr_data": {
+      "family": "NR",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "NR data payload with repeated eight-byte step values at start",
+        "basis": [
+          "nr_data.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "nr_data.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 261662,
+        "ff": 54
+      }
+    },
+    "nr_code": {
+      "family": "NR",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "NR code payload, shares the IPU code prefix",
+        "basis": [
+          "nr_code.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "nr_code.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "hm_c_prog.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 40188,
+        "ff": 963
+      }
+    },
+    "hm_c_prog": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HM-C program payload, shares the IPU code prefix",
+        "basis": [
+          "hm_c_prog.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hm_c_prog.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hr_c_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 63790,
+        "ff": 52
+      }
+    },
+    "hm_d_prog": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HM-D program payload",
+        "basis": [
+          "hm_d_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hm_d_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 253517,
+        "ff": 972
+      }
+    },
+    "hm_c_ddr": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HM-C DDR payload",
+        "basis": [
+          "hm_c_ddr.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hm_c_ddr.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 584982,
+        "ff": 83715
+      }
+    },
+    "hm_d_ddr": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "CDNN runtime strings, layer classes and proposal diagnostics",
+        "basis": [
+          "hm.proposal",
+          "hm.cdnn",
+          "hm.ceva",
+          "hm.xm4",
+          "hm.convolution",
+          "hm.output"
+        ]
+      },
+      "architecture": {
+        "evidence": "INFERRED",
+        "value": "CEVA XM4 target association",
+        "basis": [
+          "hm.proposal",
+          "hm.cdnn",
+          "hm.ceva",
+          "hm.xm4",
+          "hm.convolution",
+          "hm.output"
+        ]
+      },
+      "byte_counts": {
+        "zero": 78462,
+        "ff": 918043
+      }
+    },
+    "hm_d_nw": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "CDNN network image with six foreground labels",
+        "basis": [
+          "nw.magic",
+          "nw.target",
+          "nw.net",
+          "observation.hm_d_nw"
+        ]
+      },
+      "architecture": {
+        "evidence": "INFERRED",
+        "value": "CDNN model for XM4",
+        "basis": [
+          "nw.magic",
+          "nw.target",
+          "nw.net",
+          "observation.hm_d_nw"
+        ]
+      },
+      "byte_counts": {
+        "zero": 369806,
+        "ff": 1114146
+      }
+    },
+    "hm_d_nw_sng": {
+      "family": "HM",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "CDNN network image with two foreground labels",
+        "basis": [
+          "sng.magic",
+          "sng.target",
+          "sng.net",
+          "observation.hm_d_nw_sng"
+        ]
+      },
+      "architecture": {
+        "evidence": "INFERRED",
+        "value": "CDNN model for XM4",
+        "basis": [
+          "sng.magic",
+          "sng.target",
+          "sng.net",
+          "observation.hm_d_nw_sng"
+        ]
+      },
+      "byte_counts": {
+        "zero": 346934,
+        "ff": 1291791
+      }
+    },
+    "hr_c_prog": {
+      "family": "HR",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HR-C program payload, shares the IPU code prefix",
+        "basis": [
+          "hr_c_prog.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hr_c_prog.prefix",
+          "ipu_code.prefix",
+          "rc_code.prefix",
+          "nr_code.prefix",
+          "hm_c_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 6585,
+        "ff": 3074
+      }
+    },
+    "hr_d_prog": {
+      "family": "HR",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HR-D program payload",
+        "basis": [
+          "hr_d_prog.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hr_d_prog.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 259362,
+        "ff": 417
+      }
+    },
+    "hr_c_ddr": {
+      "family": "HR",
+      "evidence": "INFERRED",
+      "payload": {
+        "evidence": "INFERRED",
+        "value": "HR-C DDR payload",
+        "basis": [
+          "hr_c_ddr.prefix"
+        ]
+      },
+      "architecture": {
+        "evidence": "UNKNOWN",
+        "value": null,
+        "basis": [
+          "hr_c_ddr.prefix"
+        ]
+      },
+      "byte_counts": {
+        "zero": 137250,
+        "ff": 4304
+      }
+    }
+  },
+  "runtime": {
+    "rtos_build": {
+      "evidence": "INFERRED",
+      "value": "ThreadX SMP/Cortex-A7/RVDS G5.6.1.5.1 / v2.0rel2.6",
+      "basis": [
+        "rtos.threadx"
+      ]
+    },
+    "postboot1_freertos": {
+      "evidence": "INFERRED",
+      "value": "FreeRTOS V9.0.0 text resource",
+      "basis": [
+        "post1.freertos"
+      ]
+    },
+    "ui_name": {
+      "evidence": "INFERRED",
+      "value": "uiTSK, uiALM, uiCYC and uiMPL each occur once as ASCII in program",
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "task_count": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "task_table": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "rtos_va_low": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program",
+        "post1.load",
+        "post3.load",
+        "post5.load"
+      ]
+    },
+    "rtos_va_high": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program",
+        "post1.load",
+        "post3.load",
+        "post5.load"
+      ]
+    },
+    "linux_physical_banks": {
+      "evidence": "INFERRED",
+      "value": "Two memory nodes in the Linux DTB",
+      "basis": [
+        "dtb.board",
+        "observation.dtb"
+      ]
+    },
+    "data_bss_limits": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program",
+        "partition.postboot3"
+      ]
+    },
+    "font_resources": {
+      "evidence": "INFERRED",
+      "value": "FDL Font signatures and localized menu resources in osdover",
+      "basis": [
+        "font.header",
+        "observation.osdover",
+        "menu.online",
+        "menu.online_zh"
+      ]
+    },
+    "manual_menu": {
+      "evidence": "INFERRED",
+      "value": "Online Manual and 線上手冊 are UTF-16LE labels in osdover",
+      "basis": [
+        "menu.online",
+        "menu.online_zh",
+        "observation.postboot1"
+      ]
+    },
+    "dynamic_text_dispatch": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "post1.vlog709",
+        "menu.online"
+      ]
+    },
+    "api_name_catalog": {
+      "evidence": "INFERRED",
+      "value": "EGL and OpenVG/DMP NUL-delimited API names in program",
+      "basis": [
+        "observation.program",
+        "post1.photo_vg"
+      ]
+    },
+    "framebuffer_address": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "framebuffer_dimensions": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "framebuffer_format": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program"
+      ]
+    },
+    "lut_reader": {
+      "evidence": "INFERRED",
+      "value": "LUT reader diagnostics describe file size and RGB triples. The postboot3 image holds a VLT filename mask.",
+      "basis": [
+        "observation.program",
+        "post3.vlt",
+        "menu.lut",
+        "post1.vlog709"
+      ]
+    },
+    "lut_application": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program",
+        "menu.lut"
+      ]
+    },
+    "firmware_grid_17": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program",
+        "post3.vlt"
+      ]
+    },
+    "iso_selection": {
+      "evidence": "INFERRED",
+      "value": "Dual Native ISO Setting menu label",
+      "basis": [
+        "menu.iso"
+      ]
+    },
+    "af_selection": {
+      "evidence": "INFERRED",
+      "value": "AF Mode menu label",
+      "basis": [
+        "menu.focus"
+      ]
+    },
+    "ibis_selection": {
+      "evidence": "INFERRED",
+      "value": "Image Stabilizer menu label",
+      "basis": [
+        "menu.stabilizer"
+      ]
+    },
+    "libc_rtos_callable_abi": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "rtos.threadx"
+      ]
+    },
+    "cache_maintenance_abi": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "rtos.threadx"
+      ]
+    },
+    "sleep_cleanup_semantics": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.dram_sleep"
+      ]
+    },
+    "companion_7b": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.program",
+        "partition.program"
+      ]
+    },
+    "ipu_high_resolution_composition": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "ipu_code.prefix",
+        "ipu_data.uniform",
+        "hr_c_prog.prefix",
+        "menu.high_resolution"
+      ]
+    },
+    "usb_protocol_commands": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "usb.hid",
+        "usb.hid_descriptors",
+        "usb.charging"
+      ]
+    },
+    "eeprom_header_magic": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.eep_ow_a",
+        "partition.eep_ow_b",
+        "partition.eep_adj",
+        "partition.eep_fix",
+        "partition.eep_act_a",
+        "partition.eep_act_b"
+      ]
+    },
+    "eeprom_inner_checksum": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "observation.eep_ow_a",
+        "observation.eep_ow_b",
+        "observation.eep_adj",
+        "observation.eep_fix",
+        "observation.eep_act_a",
+        "observation.eep_act_b"
+      ]
+    },
+    "eeprom_runtime_va": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.eep_ow_a",
+        "partition.eep_ow_b",
+        "partition.eep_adj",
+        "partition.eep_fix",
+        "partition.eep_act_a",
+        "partition.eep_act_b"
+      ]
+    },
+    "eeprom_active_bank": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.eep_ow_a",
+        "partition.eep_ow_b",
+        "partition.eep_act_a",
+        "partition.eep_act_b"
+      ]
+    },
+    "osdover_runtime_va": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "font.header"
+      ]
+    },
+    "dram_sleep_runtime_va": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.dram_sleep"
+      ]
+    },
+    "hm_c_d_ddr_runtime_va": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.hm_c_ddr",
+        "partition.hm_d_ddr"
+      ]
+    },
+    "fs_parse_path": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_open": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_read": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_write": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_close": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_seek": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    },
+    "fs_mkdir": {
+      "evidence": "UNKNOWN",
+      "value": null,
+      "basis": [
+        "partition.program"
+      ]
+    }
+  },
+  "static_analysis": {
+    "program_symbols": {
+      "evidence": "INFERRED",
+      "assumed_program_link_base": 1245184,
+      "literals": {
+        "uiTSK": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "uiALM": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "uiCYC": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "uiMPL": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "AVIO_ReadLUTFile": {
+          "ascii_occurrences": 1,
+          "standalone_names": 0,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "parse_path": {
+          "ascii_occurrences": 0,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "open": {
+          "ascii_occurrences": 5,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "read": {
+          "ascii_occurrences": 23,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "write": {
+          "ascii_occurrences": 26,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "close": {
+          "ascii_occurrences": 7,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "seek": {
+          "ascii_occurrences": 1,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "mkdir": {
+          "ascii_occurrences": 0,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "eep_ow_a": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 1
+        },
+        "eep_ow_b": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 1
+        },
+        "eep_adj": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "eep_fix": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "eep_act_a": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "eep_act_b": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "dram_sleep": {
+          "ascii_occurrences": 0,
+          "standalone_names": 0,
+          "tested_literals": 0,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 0,
+          "thumb_adr32_patterns": 0
+        },
+        "usbcharge": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 0
+        },
+        "USBCHARGE": {
+          "ascii_occurrences": 1,
+          "standalone_names": 1,
+          "tested_literals": 1,
+          "aligned_le32_refs": 0,
+          "thumb_adr16_patterns": 1,
+          "thumb_adr32_patterns": 1
+        }
+      },
+      "graphics_name_refs": {
+        "eglBindAPI": 1,
+        "eglQueryAPI": 1,
+        "eglWaitGL": 1,
+        "eglQueryFrameDMP": 1,
+        "eglQueryDisplayDMP": 1,
+        "eglDumpReferenceColorBufferDMPX": 1,
+        "eglSurfaceAttrib": 1,
+        "eglGetConfigAttrib": 1,
+        "eglReleaseThread": 1,
+        "eglCreatePixmapSurface": 1,
+        "eglCreatePbufferSurface": 1,
+        "eglGetCurrentSurface": 1,
+        "eglCreateWindowSurface": 1,
+        "eglDestroySurface": 1,
+        "eglQuerySurface": 1,
+        "eglBindTexImage": 1,
+        "eglReleaseTexImage": 1,
+        "eglTerminate": 1,
+        "eglWaitNative": 1,
+        "eglInitialize": 1,
+        "eglChooseConfig": 1,
+        "eglSwapInterval": 1,
+        "eglCreatePbufferFromClientBuffer": 1,
+        "eglGetError": 1,
+        "eglGetConfigs": 1,
+        "eglSwapBuffers": 1,
+        "eglCopyBuffers": 1,
+        "eglGetProcAddress": 1,
+        "eglWaitClient": 1,
+        "eglMakeCurrent": 1,
+        "eglCreateContext": 1,
+        "eglGetCurrentContext": 1,
+        "eglDestroyContext": 1,
+        "eglQueryContext": 1,
+        "eglGetDisplay": 1,
+        "eglGetCurrentDisplay": 1,
+        "vgCreateImageStandardDataDMP": 1,
+        "vgCreateImageDataDMP": 1,
+        "vgDrawPathDataDMP": 1,
+        "vgDrawSubImageDMP": 1,
+        "vgMultiDrawImageDMP": 1,
+        "vgDrawSubImagesDMP": 1,
+        "vgDrawPathDataArraysDMP": 1
+      },
+      "consecutive_eight_byte_record_runs": [
+        36,
+        7
+      ],
+      "distinct_tagged_values": 43,
+      "queries": {
+        "eglQueryAPI": {
+          "evidence": "DISASM_VERIFIED",
+          "isa": "Thumb",
+          "file_start": 2481294,
+          "file_end": 2481322,
+          "link_start": 3726478,
+          "link_end": 3726506,
+          "sha256": "805076070c4712b80a3c879245d76bd2c83b9b590f2697d86050ab0bd2fc799c",
+          "reachable_instructions": 11,
+          "return_sites": 2,
+          "direct_calls": 1
+        },
+        "eglGetError": {
+          "evidence": "DISASM_VERIFIED",
+          "isa": "Thumb",
+          "file_start": 2475644,
+          "file_end": 2475672,
+          "link_start": 3720828,
+          "link_end": 3720856,
+          "sha256": "dded237bff76f6f1438b4c663cc563be041d451da13b2f366faef91f99aa6e38",
+          "reachable_instructions": 11,
+          "return_sites": 1,
+          "direct_calls": 1
+        }
+      },
+      "query_calls_share_target": true,
+      "eep_name_comparison": {
+        "evidence": "DISASM_VERIFIED",
+        "direct_name_calls": 6,
+        "distinct_compared_targets": 1,
+        "usbcharge_label_uses_same_comparison": true,
+        "paired_incrementing_byte_reads": true,
+        "subtracts_input_bytes": true
+      },
+      "task_metadata": {
+        "candidate_suffix_names": {
+          "uiTSK": 1,
+          "eglReleaseThread": 1
+        },
+        "constructor_and_list_names": {
+          "tx_thread_create": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "_tx_thread_create": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "_txe_thread_create": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "tx_application_define": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "_tx_thread_created_count": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "_tx_thread_created_ptr": {
+            "ascii": 0,
+            "utf-16-le": 0
+          },
+          "tx_thread_info_get": {
+            "ascii": 0,
+            "utf-16-le": 0
+          }
+        },
+        "entry_count": {
+          "evidence": "UNKNOWN",
+          "value": null
+        }
+      },
+      "review": {
+        "graphics_tables": [
+          {
+            "evidence": "INFERRED",
+            "family": "egl",
+            "file_start": 13365240,
+            "record_size": 8,
+            "records": [
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetError",
+                "record_offset": 13365240,
+                "name_pointer": 14365560,
+                "thumb_pointer": 3720829,
+                "link_va": 3720828,
+                "file_offset": 2475644,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "10b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetDisplay",
+                "record_offset": 13365248,
+                "name_pointer": 14365735,
+                "thumb_pointer": 3720857,
+                "link_va": 3720856,
+                "file_offset": 2475672,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglInitialize",
+                "record_offset": 13365256,
+                "name_pointer": 14365481,
+                "thumb_pointer": 3720883,
+                "link_va": 3720882,
+                "file_offset": 2475698,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglTerminate",
+                "record_offset": 13365264,
+                "name_pointer": 14365454,
+                "thumb_pointer": 3721765,
+                "link_va": 3721764,
+                "file_offset": 2476580,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetConfigs",
+                "record_offset": 13365272,
+                "name_pointer": 14365572,
+                "thumb_pointer": 3722095,
+                "link_va": 3722094,
+                "file_offset": 2476910,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglChooseConfig",
+                "record_offset": 13365280,
+                "name_pointer": 14365495,
+                "thumb_pointer": 3722435,
+                "link_va": 3722434,
+                "file_offset": 2477250,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetConfigAttrib",
+                "record_offset": 13365288,
+                "name_pointer": 14365258,
+                "thumb_pointer": 3723951,
+                "link_va": 3723950,
+                "file_offset": 2478766,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCreateWindowSurface",
+                "record_offset": 13365296,
+                "name_pointer": 14365362,
+                "thumb_pointer": 3724783,
+                "link_va": 3724782,
+                "file_offset": 2479598,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "3eb5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCreatePbufferSurface",
+                "record_offset": 13365304,
+                "name_pointer": 14365317,
+                "thumb_pointer": 3725281,
+                "link_va": 3725280,
+                "file_offset": 2480096,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "1cb5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCreatePixmapSurface",
+                "record_offset": 13365312,
+                "name_pointer": 14365294,
+                "thumb_pointer": 3725809,
+                "link_va": 3725808,
+                "file_offset": 2480624,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "3eb5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglDestroySurface",
+                "record_offset": 13365320,
+                "name_pointer": 14365385,
+                "thumb_pointer": 3725825,
+                "link_va": 3725824,
+                "file_offset": 2480640,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglQuerySurface",
+                "record_offset": 13365328,
+                "name_pointer": 14365403,
+                "thumb_pointer": 3725961,
+                "link_va": 3725960,
+                "file_offset": 2480776,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglBindAPI",
+                "record_offset": 13365336,
+                "name_pointer": 14365140,
+                "thumb_pointer": 3726413,
+                "link_va": 3726412,
+                "file_offset": 2481228,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglQueryAPI",
+                "record_offset": 13365344,
+                "name_pointer": 14365151,
+                "thumb_pointer": 3726479,
+                "link_va": 3726478,
+                "file_offset": 2481294,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "10b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglWaitClient",
+                "record_offset": 13365352,
+                "name_pointer": 14365634,
+                "thumb_pointer": 3726507,
+                "link_va": 3726506,
+                "file_offset": 2481322,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglReleaseThread",
+                "record_offset": 13365360,
+                "name_pointer": 14365277,
+                "thumb_pointer": 3726543,
+                "link_va": 3726542,
+                "file_offset": 2481358,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCreatePbufferFromClientBuffer",
+                "record_offset": 13365368,
+                "name_pointer": 14365527,
+                "thumb_pointer": 3727745,
+                "link_va": 3727744,
+                "file_offset": 2482560,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "7fb5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglSurfaceAttrib",
+                "record_offset": 13365376,
+                "name_pointer": 14365241,
+                "thumb_pointer": 3727767,
+                "link_va": 3727766,
+                "file_offset": 2482582,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f84f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglBindTexImage",
+                "record_offset": 13365384,
+                "name_pointer": 14365419,
+                "thumb_pointer": 3729179,
+                "link_va": 3729178,
+                "file_offset": 2483994,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglReleaseTexImage",
+                "record_offset": 13365392,
+                "name_pointer": 14365435,
+                "thumb_pointer": 3729259,
+                "link_va": 3729258,
+                "file_offset": 2484074,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglSwapInterval",
+                "record_offset": 13365400,
+                "name_pointer": 14365511,
+                "thumb_pointer": 3729337,
+                "link_va": 3729336,
+                "file_offset": 2484152,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCreateContext",
+                "record_offset": 13365408,
+                "name_pointer": 14365663,
+                "thumb_pointer": 3729515,
+                "link_va": 3729514,
+                "file_offset": 2484330,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglDestroyContext",
+                "record_offset": 13365416,
+                "name_pointer": 14365701,
+                "thumb_pointer": 3730679,
+                "link_va": 3730678,
+                "file_offset": 2485494,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglMakeCurrent",
+                "record_offset": 13365424,
+                "name_pointer": 14365648,
+                "thumb_pointer": 3730817,
+                "link_va": 3730816,
+                "file_offset": 2485632,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetCurrentContext",
+                "record_offset": 13365432,
+                "name_pointer": 14365680,
+                "thumb_pointer": 3731967,
+                "link_va": 3731966,
+                "file_offset": 2486782,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetCurrentSurface",
+                "record_offset": 13365440,
+                "name_pointer": 14365341,
+                "thumb_pointer": 3732059,
+                "link_va": 3732058,
+                "file_offset": 2486874,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetCurrentDisplay",
+                "record_offset": 13365448,
+                "name_pointer": 14365749,
+                "thumb_pointer": 3732197,
+                "link_va": 3732196,
+                "file_offset": 2487012,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "10b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglQueryContext",
+                "record_offset": 13365456,
+                "name_pointer": 14365719,
+                "thumb_pointer": 3732277,
+                "link_va": 3732276,
+                "file_offset": 2487092,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f047",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglWaitGL",
+                "record_offset": 13365464,
+                "name_pointer": 14365163,
+                "thumb_pointer": 3732795,
+                "link_va": 3732794,
+                "file_offset": 2487610,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglWaitNative",
+                "record_offset": 13365472,
+                "name_pointer": 14365467,
+                "thumb_pointer": 3732833,
+                "link_va": 3732832,
+                "file_offset": 2487648,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "70b5",
+                  "mnemonic": "push"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglSwapBuffers",
+                "record_offset": 13365480,
+                "name_pointer": 14365586,
+                "thumb_pointer": 3732963,
+                "link_va": 3732962,
+                "file_offset": 2487778,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglCopyBuffers",
+                "record_offset": 13365488,
+                "name_pointer": 14365601,
+                "thumb_pointer": 3733317,
+                "link_va": 3733316,
+                "file_offset": 2488132,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f74f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglGetProcAddress",
+                "record_offset": 13365496,
+                "name_pointer": 14365616,
+                "thumb_pointer": 3734059,
+                "link_va": 3734058,
+                "file_offset": 2488874,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglQueryDisplayDMP",
+                "record_offset": 13365504,
+                "name_pointer": 14365190,
+                "thumb_pointer": 3734185,
+                "link_va": 3734184,
+                "file_offset": 2489000,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglQueryFrameDMP",
+                "record_offset": 13365512,
+                "name_pointer": 14365173,
+                "thumb_pointer": 3734635,
+                "link_va": 3734634,
+                "file_offset": 2489450,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "eglDumpReferenceColorBufferDMPX",
+                "record_offset": 13365520,
+                "name_pointer": 14365209,
+                "thumb_pointer": 3734823,
+                "link_va": 3734822,
+                "file_offset": 2489638,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f041",
+                  "mnemonic": "stmdb"
+                }
+              }
+            ],
+            "records_sha256": "cb21b813df71d9beea80906b158da6e4fe6d17e43a2792f2153d8f8c2ec92498"
+          },
+          {
+            "evidence": "INFERRED",
+            "family": "vg",
+            "file_start": 13373688,
+            "record_size": 8,
+            "records": [
+              {
+                "evidence": "INFERRED",
+                "name": "vgCreateImageDataDMP",
+                "record_offset": 13373688,
+                "name_pointer": 14367352,
+                "thumb_pointer": 4378239,
+                "link_va": 4378238,
+                "file_offset": 3133054,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f043",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgDrawSubImageDMP",
+                "record_offset": 13373696,
+                "name_pointer": 14367391,
+                "thumb_pointer": 4377747,
+                "link_va": 4377746,
+                "file_offset": 3132562,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9fe4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgDrawSubImagesDMP",
+                "record_offset": 13373704,
+                "name_pointer": 14367429,
+                "thumb_pointer": 4377839,
+                "link_va": 4377838,
+                "file_offset": 3132654,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff5f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgMultiDrawImageDMP",
+                "record_offset": 13373712,
+                "name_pointer": 14367409,
+                "thumb_pointer": 4377941,
+                "link_va": 4377940,
+                "file_offset": 3132756,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f843",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgDrawPathDataDMP",
+                "record_offset": 13373720,
+                "name_pointer": 14367373,
+                "thumb_pointer": 4378025,
+                "link_va": 4378024,
+                "file_offset": 3132840,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgDrawPathDataArraysDMP",
+                "record_offset": 13373728,
+                "name_pointer": 14367448,
+                "thumb_pointer": 4378131,
+                "link_va": 4378130,
+                "file_offset": 3132946,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9ff4f",
+                  "mnemonic": "stmdb"
+                }
+              },
+              {
+                "evidence": "INFERRED",
+                "name": "vgCreateImageStandardDataDMP",
+                "record_offset": 13373736,
+                "name_pointer": 14367323,
+                "thumb_pointer": 4378295,
+                "link_va": 4378294,
+                "file_offset": 3133110,
+                "first_instruction": {
+                  "evidence": "DISASM_VERIFIED",
+                  "hex": "2de9f043",
+                  "mnemonic": "stmdb"
+                }
+              }
+            ],
+            "records_sha256": "8630b02de939d0b777d833a8923cca4b7ee408f2a019e48d32df865232ee2f09"
+          }
+        ],
+        "routines": {
+          "uiTSK": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 980168,
+            "code_ranges": [
+              {
+                "file_start": 980168,
+                "file_end": 980400,
+                "sha256": "f6b0e56ec8fde33162fe049e7d908f59b2037733fc3ce9be4748bd0b6f9d4c8d"
+              }
+            ],
+            "direct_calls": [
+              {
+                "target_file_offset": 2096280,
+                "call_offsets": [
+                  980210
+                ]
+              },
+              {
+                "target_file_offset": 1196256,
+                "call_offsets": [
+                  980368
+                ]
+              },
+              {
+                "target_file_offset": 2096602,
+                "call_offsets": [
+                  980384
+                ]
+              }
+            ],
+            "reachable_instructions": 89,
+            "return_sites": 1
+          },
+          "uiALM": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 979290,
+            "code_ranges": [
+              {
+                "file_start": 979290,
+                "file_end": 979370,
+                "sha256": "cb65a030e63ef51471551d425ee958267ba6cd8284ebbbac0e153546b9f1bd52"
+              }
+            ],
+            "direct_calls": [
+              {
+                "target_file_offset": 2096280,
+                "call_offsets": [
+                  979318
+                ]
+              },
+              {
+                "target_file_offset": 5629040,
+                "call_offsets": [
+                  979362
+                ]
+              }
+            ],
+            "reachable_instructions": 32,
+            "return_sites": 1
+          },
+          "uiCYC": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 979588,
+            "code_ranges": [
+              {
+                "file_start": 979588,
+                "file_end": 979706,
+                "sha256": "73cc20e6e08a08e71f522a2481fea30c42caf4fb075c837871ce479cb526ad12"
+              }
+            ],
+            "direct_calls": [
+              {
+                "target_file_offset": 2096280,
+                "call_offsets": [
+                  979620
+                ]
+              },
+              {
+                "target_file_offset": 5629040,
+                "call_offsets": [
+                  979698
+                ]
+              }
+            ],
+            "reachable_instructions": 48,
+            "return_sites": 1
+          },
+          "uiMPL": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 979892,
+            "code_ranges": [
+              {
+                "file_start": 979892,
+                "file_end": 979996,
+                "sha256": "ea9bf5052bc58924bfad00079c25de295b4e57585b0586ef10e678ff3b346a22"
+              }
+            ],
+            "direct_calls": [
+              {
+                "target_file_offset": 2096280,
+                "call_offsets": [
+                  979926
+                ]
+              },
+              {
+                "target_file_offset": 5628904,
+                "call_offsets": [
+                  979954
+                ]
+              },
+              {
+                "target_file_offset": 2096602,
+                "call_offsets": [
+                  979980
+                ]
+              }
+            ],
+            "reachable_instructions": 40,
+            "return_sites": 1
+          },
+          "AVIO_ReadLUTFile": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 4441486,
+            "code_ranges": [
+              {
+                "file_start": 4441438,
+                "file_end": 4441442,
+                "sha256": "ec0cb1ccc65fcf04954eeefa172d7335b5c2ef1d30820092678e99d6e6199951"
+              },
+              {
+                "file_start": 4441486,
+                "file_end": 4441964,
+                "sha256": "bfa9c3e429626e0c6f16d9b3ea83dd1ef6177d93883a059588608bc8018c8abe"
+              },
+              {
+                "file_start": 4442176,
+                "file_end": 4442328,
+                "sha256": "d523d1504ddb78b28f8cec8cbb80c7468f7108fa527b35c3e3e17f2da4fae847"
+              }
+            ],
+            "direct_calls": [
+              {
+                "target_file_offset": 4440864,
+                "call_offsets": [
+                  4441550,
+                  4441592,
+                  4441624,
+                  4441714,
+                  4441794,
+                  4441828
+                ]
+              },
+              {
+                "target_file_offset": 1736708,
+                "call_offsets": [
+                  4441650,
+                  4441860
+                ]
+              },
+              {
+                "target_file_offset": 4440928,
+                "call_offsets": [
+                  4441932
+                ]
+              }
+            ],
+            "reachable_instructions": 253,
+            "return_sites": 1
+          },
+          "line_scanner": {
+            "evidence": "DISASM_VERIFIED",
+            "entry_offset": 4440864,
+            "code_ranges": [
+              {
+                "file_start": 4440864,
+                "file_end": 4440928,
+                "sha256": "11e1040f999c2fff0f0010bba7cca68f7034dc8325eeda5b168bdb46329c451a"
+              }
+            ],
+            "direct_calls": [],
+            "reachable_instructions": 32,
+            "return_sites": 1
+          }
+        },
+        "literal_uses": {
+          "uiTSK": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "uiTSK\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 980202,
+            "literal_offset": 980620,
+            "instruction_hex": "68a1"
+          },
+          "uiALM": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "uiALM\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 979314,
+            "literal_offset": 979520,
+            "instruction_hex": "33a1"
+          },
+          "uiCYC": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "uiCYC\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 979616,
+            "literal_offset": 979868,
+            "instruction_hex": "3ea1"
+          },
+          "uiMPL": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "uiMPL\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 979922,
+            "literal_offset": 980148,
+            "instruction_hex": "38a1"
+          },
+          "avio_diagnostic": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "AVIO_ReadLUTFile(id:%d addr:%x size:%ld)\r\n\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 4441502,
+            "literal_offset": 4441984,
+            "instruction_hex": "78a1"
+          },
+          "dimension_format": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "%15s %d\u0000",
+            "thumb16_candidates": 2,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 4441648,
+            "literal_offset": 4442032,
+            "instruction_hex": "5fa1"
+          },
+          "rgb_format": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "%d %d %d\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r1",
+            "uses_with_register": 1,
+            "reference_offset": 4441858,
+            "literal_offset": 4442096,
+            "instruction_hex": "3ba1"
+          }
+        },
+        "file_formats": {
+          "evidence": "DISASM_VERIFIED",
+          "size_fields": 2,
+          "size_choices": [
+            9,
+            17
+          ],
+          "rgb_fields": 3,
+          "rgb_upper_clamp": 4032,
+          "clamped_channels": 3,
+          "same_scan_helper": true,
+          "downstream": {
+            "line_scanner": {
+              "evidence": "DISASM_VERIFIED",
+              "target_file_offset": 4440864,
+              "calls": 6
+            },
+            "formatted_scan": {
+              "evidence": "DISASM_VERIFIED",
+              "target_file_offset": 1736708,
+              "calls": 2
+            },
+            "coordinate_lookup": {
+              "evidence": "DISASM_VERIFIED",
+              "target_file_offset": 4440928,
+              "calls": 1
+            }
+          }
+        }
+      }
+    },
+    "section_layout": {
+      "program": {
+        "evidence": "INFERRED",
+        "bytes": 14811136,
+        "starts_with_elf": false,
+        "starts_with_load": false,
+        "ends_in_ff": true,
+        "section_name_counts": {
+          ".data": 0,
+          ".bss": 0,
+          ".shstrtab": 0
+        },
+        "named_data_range": {
+          "evidence": "UNKNOWN",
+          "value": null
+        },
+        "named_bss_range": {
+          "evidence": "UNKNOWN",
+          "value": null
+        },
+        "trailing_ff": {
+          "evidence": "INFERRED",
+          "file_start": 13393920,
+          "file_end": 14811136,
+          "length": 1417216,
+          "previous_octet": 0
+        }
+      },
+      "postboot3": {
+        "evidence": "INFERRED",
+        "bytes": 8257536,
+        "starts_with_elf": false,
+        "starts_with_load": true,
+        "ends_in_ff": true,
+        "section_name_counts": {
+          ".data": 0,
+          ".bss": 0,
+          ".shstrtab": 0
+        },
+        "named_data_range": {
+          "evidence": "UNKNOWN",
+          "value": null
+        },
+        "named_bss_range": {
+          "evidence": "UNKNOWN",
+          "value": null
+        },
+        "trailing_ff": {
+          "evidence": "INFERRED",
+          "file_start": 8132996,
+          "file_end": 8257536,
+          "length": 124540,
+          "previous_octet": 0
+        }
+      }
+    },
+    "ow_trailers": {
+      "evidence": "INFERRED",
+      "pages": 256,
+      "zero_body_pages": 223,
+      "models": {
+        "XMODEM": {
+          "polynomial": 4129,
+          "reflected": false,
+          "init": 0,
+          "xorout": 0,
+          "check_123456789": 12739,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        },
+        "IBM-3740": {
+          "polynomial": 4129,
+          "reflected": false,
+          "init": 65535,
+          "xorout": 0,
+          "check_123456789": 10673,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        },
+        "ARC": {
+          "polynomial": 32773,
+          "reflected": true,
+          "init": 0,
+          "xorout": 0,
+          "check_123456789": 47933,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        },
+        "MODBUS": {
+          "polynomial": 32773,
+          "reflected": true,
+          "init": 65535,
+          "xorout": 0,
+          "check_123456789": 19255,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        },
+        "KERMIT": {
+          "polynomial": 4129,
+          "reflected": true,
+          "init": 0,
+          "xorout": 0,
+          "check_123456789": 8585,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 53,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        },
+        "IBM-SDLC": {
+          "polynomial": 4129,
+          "reflected": true,
+          "init": 65535,
+          "xorout": 65535,
+          "check_123456789": 36974,
+          "matches": {
+            "body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "index_le16_then_body": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            },
+            "body_then_index_le16": {
+              "little": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              },
+              "big": {
+                "zero_body": 0,
+                "nonzero_body": 0
+              }
+            }
+          }
+        }
+      },
+      "first_three_trailers_hex": "e3a5f224277f",
+      "binary_index_faces": {
+        "zero_body": 1122,
+        "zero_body_violations": 1047,
+        "nonzero_tags": 581,
+        "nonzero_tag_violations": 581
+      },
+      "witness_pages": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "witness_tags_le16": [
+        42467,
+        9458,
+        812,
+        58579
+      ],
+      "witness_all_zero_bodies": true,
+      "witness_all_nonzero_tags": true,
+      "witness_xor_le16": 26350,
+      "native_rule": {
+        "evidence": "UNKNOWN",
+        "value": null
+      }
+    },
+    "host_evidence": {
+      "program": {
+        "evidence": "INFERRED",
+        "aligned_words": 3702784,
+        "msb_7b": 1798,
+        "upper_7c15": 1,
+        "upper_7c16": 71,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 1,
+          "usbcharge": 1,
+          "USB micon firm addr mismatch.": 1,
+          "Lens FPGA firm addr mismatch.": 1,
+          "LENSFPGA": 1,
+          "CDU_CH": 0,
+          "VclCduJpegControlDec::": 0,
+          "VclCduJpegControlEnc::": 0,
+          "VCL_DEVICE_INFO_CDU": 0,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 0,
+          "EEPROM DATA INFORMATION": 0
+        }
+      },
+      "postboot1": {
+        "evidence": "INFERRED",
+        "aligned_words": 1179648,
+        "msb_7b": 1200,
+        "upper_7c15": 2,
+        "upper_7c16": 4,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 0,
+          "usbcharge": 0,
+          "USB micon firm addr mismatch.": 0,
+          "Lens FPGA firm addr mismatch.": 0,
+          "LENSFPGA": 0,
+          "CDU_CH": 0,
+          "VclCduJpegControlDec::": 0,
+          "VclCduJpegControlEnc::": 0,
+          "VCL_DEVICE_INFO_CDU": 0,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 1,
+          "EEPROM DATA INFORMATION": 0
+        }
+      },
+      "postboot2": {
+        "evidence": "INFERRED",
+        "aligned_words": 32768,
+        "msb_7b": 0,
+        "upper_7c15": 0,
+        "upper_7c16": 0,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 0,
+          "usbcharge": 0,
+          "USB micon firm addr mismatch.": 0,
+          "Lens FPGA firm addr mismatch.": 0,
+          "LENSFPGA": 0,
+          "CDU_CH": 0,
+          "VclCduJpegControlDec::": 0,
+          "VclCduJpegControlEnc::": 0,
+          "VCL_DEVICE_INFO_CDU": 0,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 0,
+          "EEPROM DATA INFORMATION": 0
+        }
+      },
+      "postboot3": {
+        "evidence": "INFERRED",
+        "aligned_words": 2064384,
+        "msb_7b": 53,
+        "upper_7c15": 0,
+        "upper_7c16": 0,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 0,
+          "usbcharge": 0,
+          "USB micon firm addr mismatch.": 0,
+          "Lens FPGA firm addr mismatch.": 0,
+          "LENSFPGA": 0,
+          "CDU_CH": 2,
+          "VclCduJpegControlDec::": 10,
+          "VclCduJpegControlEnc::": 10,
+          "VCL_DEVICE_INFO_CDU": 2,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 0,
+          "EEPROM DATA INFORMATION": 1
+        },
+        "file_mask_uses": {
+          "vlt_mask": {
+            "evidence": "DISASM_VERIFIED",
+            "text": "\\????????.VLT\u0000",
+            "thumb16_candidates": 1,
+            "decoded_register": "r2",
+            "uses_with_register": 1,
+            "reference_offset": 112382,
+            "literal_offset": 112896,
+            "instruction_hex": "80a2"
+          }
+        },
+        "file_mask_routine": {
+          "evidence": "DISASM_VERIFIED",
+          "entry_offset": 112296,
+          "code_ranges": [
+            {
+              "file_start": 112296,
+              "file_end": 112480,
+              "sha256": "3e40830963afb1d44f89800544103e268bcf611987fc559890510b622fcc8322"
+            }
+          ],
+          "direct_calls": [
+            {
+              "target_file_offset": null,
+              "call_offsets": [
+                112342
+              ]
+            },
+            {
+              "target_file_offset": null,
+              "call_offsets": [
+                112376,
+                112388
+              ]
+            },
+            {
+              "target_file_offset": null,
+              "call_offsets": [
+                112402
+              ]
+            },
+            {
+              "target_file_offset": null,
+              "call_offsets": [
+                112446
+              ]
+            },
+            {
+              "target_file_offset": null,
+              "call_offsets": [
+                112456
+              ]
+            }
+          ],
+          "reachable_instructions": 78,
+          "return_sites": 1
+        }
+      },
+      "postboot4": {
+        "evidence": "INFERRED",
+        "aligned_words": 32768,
+        "msb_7b": 0,
+        "upper_7c15": 0,
+        "upper_7c16": 0,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 0,
+          "usbcharge": 0,
+          "USB micon firm addr mismatch.": 0,
+          "Lens FPGA firm addr mismatch.": 0,
+          "LENSFPGA": 0,
+          "CDU_CH": 0,
+          "VclCduJpegControlDec::": 0,
+          "VclCduJpegControlEnc::": 0,
+          "VCL_DEVICE_INFO_CDU": 0,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 0,
+          "EEPROM DATA INFORMATION": 0
+        }
+      },
+      "postboot5": {
+        "evidence": "INFERRED",
+        "aligned_words": 229376,
+        "msb_7b": 111,
+        "upper_7c15": 1,
+        "upper_7c16": 0,
+        "adjacent_ow_trailers": 0,
+        "adjacent_ow_trailers_swapped": 0,
+        "ascii_occurrences": {
+          "USBCHARGE": 0,
+          "usbcharge": 0,
+          "USB micon firm addr mismatch.": 0,
+          "Lens FPGA firm addr mismatch.": 0,
+          "LENSFPGA": 0,
+          "CDU_CH": 0,
+          "VclCduJpegControlDec::": 0,
+          "VclCduJpegControlEnc::": 0,
+          "VCL_DEVICE_INFO_CDU": 0,
+          "JPU": 0,
+          "LLC_EEPROMWRITE_ERROR": 0,
+          "EEPROM DATA INFORMATION": 0
+        }
+      }
+    },
+    "microcode_prefix": {
+      "evidence": "INFERRED",
+      "members": [
+        "ipu_code",
+        "rc_code",
+        "nr_code",
+        "hm_c_prog",
+        "hr_c_prog"
+      ],
+      "common_bytes": 46,
+      "common_sha256": "d99a4128e1737d59a7c6c08b37d42e61d92f5f78338e0909488431dee19ee49b",
+      "first_16_le32": [
+        0,
+        0,
+        0,
+        2460008448
+      ],
+      "next_octet": {
+        "ipu_code": 0,
+        "rc_code": 160,
+        "nr_code": 160,
+        "hm_c_prog": 160,
+        "hr_c_prog": 160
+      },
+      "aligned_header_occurrences": {
+        "ipu_code": 1,
+        "rc_code": 1,
+        "nr_code": 1,
+        "hm_c_prog": 1,
+        "hr_c_prog": 1
+      },
+      "isa": {
+        "evidence": "UNKNOWN",
+        "value": null
+      }
+    }
+  }
+}
