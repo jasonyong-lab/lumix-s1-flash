@@ -1,5 +1,9 @@
 # LUMIX S1 离机闪光研究
 
+**[手上有初代 S1？来帮忙拍两组三连拍 →](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)**
+
+已经装过 S1 Mod 的朋友，直接用你现在的版本就行。原厂固件也欢迎。拍一面墙，取下引闪器拍一组，装上再拍一组，回帖告诉我们实际拍了几张、哪几张亮了。两组没差别也很有用。
+
 我平时用初代 S1 拍 Cosplay，灯放在机外，手动定功率。拍甩头发、转身这种动作，最在意两件事。按下去能不能赶上想要的那一瞬间？按住拍三张，后两张能不能跟上，灯有没有每张都亮？
 
 这就是我想改 S1 闪光体验的原因。第一步先把时间量清楚。首张慢、连拍变慢、灯没跟上，拍出来都可能是错过了动作，但要改的地方差得很远。
@@ -14,7 +18,7 @@
 
 我这边主要用 20–60 mm 和 V860II-S、N、C。你手上的灯或引闪器不同也欢迎来对照。灯组设成 M 只说明功率由你控制，不能据此判断热靴是不是单触点。没确认就写“不确定”。
 
-如果你也碰到过这个问题，欢迎[开个 Issue 说说拍摄情况](https://github.com/jasonyong-lab/lumix-s1-flash/issues/new?template=flash-report.md)。用原厂固件拍的对照也有用。不用装这个项目，有几张照片、哪一张没亮、取下引闪器后有什么变化，写清楚就行。
+普通对照结果直接放在[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)里，方便大家互相对照。如果某个设置一开就能稳定复现问题，欢迎[单独开个 Issue](https://github.com/jasonyong-lab/lumix-s1-flash/issues/new?template=flash-report.md)，我们可以在里面跟进复测。
 
 ## 现在能测到什么
 

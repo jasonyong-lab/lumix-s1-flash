@@ -1,5 +1,7 @@
 # 单触点 M 档快门与连拍诊断
 
+如果你在用原厂固件或旧版 Mod，直接按[实测汇总帖](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1)里的步骤拍摄和回帖即可。下文的 SYS → TRACE 仅适用于包含闪光记录器的构建。
+
 目标组合为 DC-S1、X3Pro O、离机 V860II-S/N/C，常用 20–60 mm。灯组手动定功率和热靴单触点是两个独立条件。相机菜单里的模式只给样本加标签，不会识别或改变引闪器设置。没核对单触点时将 JSON 的 `single_contact_state` 记为 `unknown`，该轮保留在分组统计，跳过严格配对。
 
 ## 不接 USB 拍一轮
