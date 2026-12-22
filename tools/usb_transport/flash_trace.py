@@ -14,8 +14,10 @@ from pathlib import Path
 
 try:
     from . import flash_manifest as fm
+    from . import frame_identity
 except ImportError:  # direct script / tests add tools/ to sys.path
     import flash_manifest as fm
+    import frame_identity
 
 HEADER_V1 = struct.Struct("<13I")
 HEADER_V2 = struct.Struct("<15I")
@@ -224,6 +226,7 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
         allowed_issues.add("unknown_event_tags")
     good = not set(issues).difference(allowed_issues)
     raw = [e["t"] for e in timed]
+    identity = frame_identity.trace_frames(events, size)
     return dict(version=h["version"], profile=PROFILES[h["profile"]-1], session=h["session"],
                 sources=h["sources"], issues=sorted(set(issues)),
                 caveats=sorted(set(caveats)), size=size, size_source=size_source,
@@ -234,6 +237,8 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
                 dropped_capacity=dropped_capacity, dropped_stop=dropped_stop,
                 mode_changes=mode_changes,
                 usable_callbacks=len(timed), events_unit="ticks", events=events,
+                frames=identity["frames_detail"],
+                frame_identity={k: v for k, v in identity.items() if k != "frames_detail"},
                 full_to_first_cdu=(raw[0]-presses[0]["t"])*scale if good and raw else None,
                 cdu_gaps=[(b-a)*scale for a,b in zip(raw,raw[1:])] if good and len(raw) >= 2 else [],
                 pre_encode_work=stats([e["work"]*scale for e in timed] if good else []),

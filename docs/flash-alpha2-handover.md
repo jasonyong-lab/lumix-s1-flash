@@ -11,16 +11,20 @@
 - 时序健壮性：`flat_clock`、未知事件默认阻断、重复 mode 事件去重、`DRAIN` 可见、`MODE CHANGE` 由模式事件覆盖。
 - 主机读取：`jpg_diag` 先校验本地构建哈希与运行中 resident，再使用新 `g_v2` 偏移；Site C 独立计数。
 - 外部分析：完成 44 个 LUMIX 相关仓库的本地参考抽取；Issue #1 无回复。
+- 帧身份贯穿：新增 `frame_identity.trace_frames`，每帧绑定一次全按的 capture→JPEG→release 身份；缺回调保持未测，回调不造帧，duplicate 只记重试，尾随回调不迁移到下一次按下；`analyze` 以加法字段 `frames`/`frame_identity` 暴露。
 
 ## 修改文件
 
 - `tools/usb_transport/flash_timeline.py`
 - `tools/usb_transport/flash_trace.py`
+- `tools/usb_transport/frame_identity.py`
 - `tools/usb_transport/s1_hw_deploy.py`
 - `tools/usb_transport/tests/test_flash_timeline.py`
 - `tools/usb_transport/tests/test_flash_trace.py`
 - `tools/usb_transport/tests/test_flash_examples.py`
 - `tools/usb_transport/tests/test_flash_policy_properties.py`
+- `tools/usb_transport/tests/test_flash_frame_identity.py`
+- `.github/workflows/flash.yml`
 - `examples/flash/abcd.json`
 - `examples/flash/replay.c`
 - `sdk/runtime/mnt_lut_v2/flash_trace.c`
@@ -46,11 +50,11 @@ python -B ..\00-交接\alpha2_probe.py --strict
 
 本轮结果：
 
-- 全仓回归：246 passed，26 subtests passed。
+- 全仓回归：246 passed，26 subtests passed；2026-12-23 夜间两轮后 Windows 本机为 265 passed / 1 failed（唯一失败是缺 `arm-none-eabi-gcc` 的 Cortex-A7 预算测试）。
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
 - ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
 - SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
-- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`，18 项属性测试通过；CI 门禁清单已加入该文件。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
+- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`（18 项属性测试）与 `frame_identity.py` + `test_flash_frame_identity.py`（12 项帧身份测试）；两者均已加入 CI 门禁清单。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
 - 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
 
