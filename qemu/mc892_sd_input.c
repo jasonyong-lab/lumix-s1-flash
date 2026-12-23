@@ -27,10 +27,13 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <io.h>
+#endif
 
 enum {
     CMD = 0, ARG_LO = 0x10, ARG_HI = 0x18, STOP = 0x20, COUNT = 0x28,
-    RESP_LO = 0x30, RESP_HI = 0x38, INFO1 = 0x70, INFO2 = 0x78, SIZE = 0x98,
+    RESP_LO = 0x30, RESP_HI = 0x38, INFO1 = 0x70, INFO2 = 0x78, SIZE_REG = 0x98,
     MODE = 0x20, DONE = 0x40, DONE_MASK = 0x48, ERR = 0x50, ERR_MASK = 0x58,
     ADDR = 0x80, READ_END = 1u << 17, WRITE_END = 1u << 16
 };
@@ -64,7 +67,7 @@ static void reset_controller(MC892SDInput *s)
 {
     memset(s->host, 0, sizeof(s->host));
     memset(s->dma, 0, sizeof(s->dma));
-    HOST(s, SIZE) = MC892_SD_SECTOR;
+    HOST(s, SIZE_REG) = MC892_SD_SECTOR;
     DMA(s, DONE_MASK) = DMA(s, ERR_MASK) = UINT32_MAX;
     s->pending = s->app_cmd = s->have_mode = s->have_addr = false;
     update_sd_irq(s);
@@ -128,7 +131,12 @@ bool mc892_sd_attach_file(MC892SDInput *s, const char *path, bool writable)
     if (!path) {
         return false;
     }
-    int fd = open(path, (writable ? O_RDWR : O_RDONLY) | O_NONBLOCK | O_CLOEXEC);
+    int flags = writable ? O_RDWR : O_RDONLY;
+#ifdef _WIN32
+    int fd = open(path, flags | _O_BINARY);
+#else
+    int fd = open(path, flags | O_NONBLOCK | O_CLOEXEC);
+#endif
     if (fd < 0) {
         return false;
     }
@@ -160,8 +168,16 @@ static bool media_io(MC892SDInput *s, uint64_t offset, uint8_t *buf,
         return false;
     }
     while (bytes) {
+#ifdef _WIN32
+        if (_lseeki64(s->fd, offset, SEEK_SET) < 0) {
+            return false;
+        }
+        ssize_t n = reading ? _read(s->fd, buf, (unsigned)bytes)
+                            : _write(s->fd, buf, (unsigned)bytes);
+#else
         ssize_t n = reading ? pread(s->fd, buf, bytes, offset)
                             : pwrite(s->fd, buf, bytes, offset);
+#endif
         if (n < 0 && errno == EINTR) {
             continue;
         }
@@ -252,7 +268,7 @@ static void issue_command(MC892SDInput *s)
         s->lba = ((HOST(s, ARG_HI) & 0xffff) << 16) | (HOST(s, ARG_LO) & 0xffff);
         s->blocks = multi ? HOST(s, COUNT) & 0xffff : 1;
         if (!s->blocks || (multi && !(HOST(s, STOP) & 0x100)) ||
-            HOST(s, SIZE) != MC892_SD_SECTOR) {
+            HOST(s, SIZE_REG) != MC892_SD_SECTOR) {
             data_end(s, s->reading, false);
             return;
         }

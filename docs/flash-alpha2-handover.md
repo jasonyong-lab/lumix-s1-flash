@@ -45,6 +45,8 @@
 - `docs/flash-diagnostics.md`
 - `docs/flash-offline-research.md`
 - `docs/flash-mechanism-comparison.md`
+- `docs/flash-qemu-win-build.md`
+- `qemu/build_qemu_mc892_win.sh`
 - `docs/flash-alpha2-handover.md`
 
 ## 验证结果
@@ -64,7 +66,7 @@ python -B ..\00-交接\alpha2_probe.py --strict
 - ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
 - SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
 - 2026-12-23 夜间增量：`test_flash_policy_properties.py` 18 项、`frame_identity.py` + 12 项、`timebase.py` + 8 项、`test_flash_budget_counterexamples.py` 8 项、`gap_grid.py` + `test_flash_gap_grid.py` 12 项；均已加入 CI 门禁清单。
-- 夜间早期日志曾只检查默认 PATH，误报本机缺 `make`/`arm-none-eabi-gcc`/`qemu-system-arm`。ARM 工具链实际位于 `D:/lumixs1/.build-tools/arm13`，本轮已重新执行完整 ARM 构建；`qemu-system-arm` 仍缺失，QEMU 全链路注入未执行。
+- 夜间早期日志曾只检查默认 PATH，误报本机缺 `make`/`arm-none-eabi-gcc`/`qemu-system-arm`。ARM 工具链实际位于 `D:/lumixs1/.build-tools/arm13`，本轮已重新执行完整 ARM 构建。QEMU 已从官方 QEMU 8.2.2 源码构建为 Windows `mc892` 模型，`-M help` 与 TCP qtest 实测通过；构建入口见 `docs/flash-qemu-win-build.md`。完整原厂冷启动仍受明文固件/密钥缺失限制，QEMU 全链路注入未执行。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
 - 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
 

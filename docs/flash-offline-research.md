@@ -13,7 +13,7 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 | 项目 | 许可 | 对本项目的价值 | 不可直接复用 |
 |---|---|---|---|
 | [LumiMod/Luminol](https://github.com/LumiMod/Luminol) | MIT | 插件生命周期、hook_bl、QEMU 时序注入、SP804 时间基、连拍和闪光策略分离 | S5 地址、ABI v3 和硬件行为 |
-| [qh7574/lumix-s1-devkit](https://github.com/qh7574/lumix-s1-devkit) | GPL-2.0-or-later | DC-S1 QEMU、Stage-1/2、S1P 插件、卡启动与 Safe-Updater 结构 | 需自有固件/密钥，GPL 传染边界，未在本机完成 QEMU 冷启动复跑 |
+| [qh7574/lumix-s1-devkit](https://github.com/qh7574/lumix-s1-devkit) | GPL-2.0-or-later | DC-S1 QEMU、Stage-1/2、S1P 插件、卡启动与 Safe-Updater 结构 | 需自有固件/密钥，GPL 传染边界；本机已从源码构建可运行的 Windows `mc892` QEMU（8.2.2，`-M help` 与 TCP qtest 通过），但完整原厂冷启动仍缺明文固件/密钥 |
 | [frxncyyy/nova](https://github.com/frxncyyy/nova) | MIT + Commons Clause | SD 卡 RAM 加载、PC 模拟器、真固件回归、故障自动跳过 | GX80 SoC/地址，Commons Clause 限制销售 |
 | [iampaulc/open-camera-firmware](https://github.com/iampaulc/open-camera-firmware) | MIT | UPD 容器解析、分区/加载地址、只读取证流程 | DC-S1 encMode=3 代码区仍需密钥，不能据容器结构定位闪光函数 |
 | [Siegfried82/lumix-s1m2-research](https://github.com/Siegfried82/lumix-s1m2-research) | 无许可证 | 证据分级、DEAD_ENDS、复现与未恢复范围记录 | S1M2 机型；无许可证，代码不可复用 |
