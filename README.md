@@ -32,7 +32,7 @@ python tools/usb_transport/flash_timeline.py --paired examples/flash/abcd.json
 python tools/usb_transport/flash_timeline.py --paired --strict examples/flash/abcd.json
 ```
 
-[示例输入](examples/flash/abcd.json)使用合成数据。默认配对保留 Alpha 1 的历史口径；`--strict` 会按测试者、设备、采集批次、条件和固定控制域隔开样本，并分别输出 `full_to_exposure`、`gap_12`、`gap_23` 与 `actual_fps`。缺第二帧时不得跨帧计算相邻间隔，缺第三帧时仍保留首张和第一段有效间隔；未测项保持 `null`，不会补零。示例中的首个 B−A 首张差值为 10 ms，仅用于验证算法。
+[示例输入](examples/flash/abcd.json)使用合成数据。默认配对保留 Alpha 1 的历史口径；`--strict` 会按测试者、设备、采集批次、条件和固定控制域隔开样本，并分别输出 `full_to_exposure`、`gap_12`、`gap_23` 与 `actual_fps`。缺第二帧时不得跨帧计算相邻间隔，缺第三帧时仍保留首张和第一段有效间隔；未测项保持 `null`，不会补零。示例中的首个 B−A 首张差值为 10 ms，仅用于验证算法。传入 `--hz` 时，毫秒制 `cdu_gaps` 附带 `cdu_gap_grid`，仅检验 S5 的 59.94 Hz VD 假设（默认 VD=1000/59.94 ms、容差 1 ms），不是 S1 实测结论。
 
 ## 模块索引
 

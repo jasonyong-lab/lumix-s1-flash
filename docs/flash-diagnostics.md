@@ -37,6 +37,8 @@ python tools/usb_transport/flash_trace.py --allow-unknown captures/round1.s1ft
 
 默认只有尺寸不小于 4 MP 的最大回调候选可用于 KEY-JPG/GAPS。若已确认相机的非默认输出尺寸，使用 `--size WIDTH HEIGHT`；`--min-area` 只改变自动推断门槛。未知事件标签默认保留记录但不产出测量值；仅在误报已排除时使用 `--allow-unknown` 复核。
 
+传入 `--hz` 时，毫秒制 `cdu_gaps` 会附带 `cdu_gap_grid`：计算每个间隔相对 S5 59.94 Hz VD（默认 16.683 ms）的最近整数倍与残差，分类为 `on_grid`/`near_grid`/`off_grid`/`mixed`。用 `--vd-ms` 和 `--grid-tolerance-ms` 可检验其他假设。该字段只是假设评分，不是 S1 实测，也不能据此认定机身限速。
+
 ## 对照拍摄
 
 先固定机位、镜头焦距、机械快门、曝光参数、连拍档、照片格式、光圈、LUT 和卡。先 MF 单灯低功率，再分别换预对焦 AF-S、直接全按、AF-C 和三灯。三种尾缀分别记录，实拍前抄下引闪器及各灯固件版本。每种条件先交替跑 A/B，等灯回电后重复，每轮交换拍摄顺序。只有引闪器支持且设置已核实时才补 C/D。

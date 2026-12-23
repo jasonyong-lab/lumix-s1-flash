@@ -15,9 +15,11 @@ from pathlib import Path
 try:
     from . import flash_manifest as fm
     from . import frame_identity
+    from . import gap_grid
 except ImportError:  # direct script / tests add tools/ to sys.path
     import flash_manifest as fm
     import frame_identity
+    import gap_grid
 
 HEADER_V1 = struct.Struct("<13I")
 HEADER_V2 = struct.Struct("<15I")
@@ -116,7 +118,8 @@ def _safe_delta(a, b):
 
 
 def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
-            min_area=MIN_MEASURABLE_AREA, allow_unknown=False):
+            min_area=MIN_MEASURABLE_AREA, allow_unknown=False,
+            vd_ms=gap_grid.VD_MS, grid_tolerance_ms=gap_grid.GRID_TOLERANCE_MS):
     """Analyze one stopped trace.
 
     A float `hz` is an already-calibrated conversion. Passing a `calibration`
@@ -226,6 +229,9 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
         allowed_issues.add("unknown_event_tags")
     good = not set(issues).difference(allowed_issues)
     raw = [e["t"] for e in timed]
+    cdu_gaps = [(b-a)*scale for a,b in zip(raw,raw[1:])] if good and len(raw) >= 2 else []
+    grid_score = (gap_grid.score(cdu_gaps, vd_ms=vd_ms, tolerance_ms=grid_tolerance_ms)
+                  if hz and cdu_gaps else None)
     identity = frame_identity.trace_frames(events, size)
     return dict(version=h["version"], profile=PROFILES[h["profile"]-1], session=h["session"],
                 sources=h["sources"], issues=sorted(set(issues)),
@@ -240,7 +246,7 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
                 frames=identity["frames_detail"],
                 frame_identity={k: v for k, v in identity.items() if k != "frames_detail"},
                 full_to_first_cdu=(raw[0]-presses[0]["t"])*scale if good and raw else None,
-                cdu_gaps=[(b-a)*scale for a,b in zip(raw,raw[1:])] if good and len(raw) >= 2 else [],
+                cdu_gaps=cdu_gaps, cdu_gap_grid=grid_score,
                 pre_encode_work=stats([e["work"]*scale for e in timed] if good else []),
                 exposure_lag=None, sync_lag=None, actual_fps=None)
 
@@ -394,7 +400,7 @@ def register(sub):
     ops.add_parser("stop").add_argument("--out", required=True, type=Path)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", type=Path, nargs="+")
     p.add_argument("--hz", type=float)
@@ -405,8 +411,12 @@ def main():
                    help="minimum inferred JPEG callback area in pixels")
     p.add_argument("--allow-unknown", action="store_true",
                    help="keep metrics when trace contains unknown event kinds")
+    p.add_argument("--vd-ms", type=float, default=gap_grid.VD_MS,
+                   help="hypothesis VD interval in ms (default: S5 59.94 Hz)")
+    p.add_argument("--grid-tolerance-ms", type=float, default=gap_grid.GRID_TOLERANCE_MS,
+                   help="tolerance for CDU gap grid scoring")
     p.add_argument("--events", action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     calibration = json.loads(args.calibration.read_text(encoding="utf-8")) if args.calibration else None
     if calibration and calibration.get("stable") and not args.expected_build_id:
         p.error("stable calibration requires --expected-build-id from the capture build")
@@ -415,7 +425,8 @@ def main():
     for f in args.files:
         r = analyze(f.read_bytes(), args.hz, tuple(args.size) if args.size else None,
                     calibration=calibration, expected_build_id=args.expected_build_id,
-                    min_area=args.min_area, allow_unknown=args.allow_unknown)
+                    min_area=args.min_area, allow_unknown=args.allow_unknown,
+                    vd_ms=args.vd_ms, grid_tolerance_ms=args.grid_tolerance_ms)
         if not args.events:
             r.pop("events")
         runs.append(dict(file=str(f), **r))
@@ -426,7 +437,8 @@ def main():
                        cdu_gap=stats([g for r in group for g in r["cdu_gaps"]]))
                for k, group in groups.items()}
     print(json.dumps(dict(runs=runs, software_markers_only=summary), indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

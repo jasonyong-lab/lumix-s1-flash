@@ -70,6 +70,7 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 4. 时基冻结/漂移注入（2026-12-23 完成）：`timebase.FixedRate`/`Frozen`/`Drift` 构成可替换 tick 源端口，`sampler(source, clock)` 把端口适配给 `flash_trace.calibrate`；以确定性注入检验固定频率（1000 与 32768 Hz 估计成比例）、冻结（`tick_not_advancing`）、漂移（超容差即不稳定）、回绕（半周期内回绕仍稳定）、高频混叠（判 `tick_ambiguous_or_non_monotonic`）；标定不稳定时 `analyze` 回落 raw ticks 并置 `timebase_unverified`，绝不虚构频率。8 项测试通过。
 5. capture_budget/flash_sim 反例（2026-12-23 完成）：用 `capture_budget.py` 与 `flash_sim.py` 的成对具体数字暴露单一指标的误导性——快卡 burst 全速 50 张 vs 闪光回电 2s 在 5s 窗口最多 3 次出光；慢卡 `steady_fps=0.4` 但闪光每 0.1s `fires`；`duration=1s` 只拍 4 张仍有 182MB pending/9.1s drain；`buffer_filled` 仅标存储到顶；reduced 320 GN 缺标定 `fires=True` 但曝光数 None；近过曝/远欠曝皆 `fires`；recycle 尖点 2.0 通过、1.999 阻断。8 项反例测试通过，区分存储背压、物理闪光与机身等待。
 12. 其他松下项目机制对比：从参考库 Luminol（S5 MC801 V2.90）真实源码抽取连拍 `wait_vds`（59.94 Hz VD 量化）、`shot_start/end` 的 busy/wait 拆分、1.6875 MHz SP804 时基、`flash.c` 四闪光模块与键/CDU ABI，与本项目 S1 的 `flash_trace`/`flash_sim`/`capture_budget`/`timebase` 逐项对比，逐条标 [事实/推断/未知] 与可迁移性，写入 `docs/flash-mechanism-comparison.md`。属机制对比与离线假设，不含任何 S1 实机数据。
+13. VD 网格假设评分：`gap_grid.score` 对毫秒制 `cdu_gaps` 计算最近 59.94 Hz VD（1000/59.94 ms）整数倍、残差和精确命中/容差吸附/偏离分类；`analyze` 增加 `cdu_gap_grid` 加法字段，CLI 暴露 `--vd-ms` 与 `--grid-tolerance-ms`。10 项测试覆盖精确、吸附、偏离、混合、空输入和非法值；仅是 S5 机制假设评分，不是 S1 实测量，也不能证明连拍限速。
 6. 在获得机主明确授权后，才进行服务模式只读 RAM 取证、S1 热靴结构定位或 resident A/B 部署。
 
 ## 安全与仓库边界

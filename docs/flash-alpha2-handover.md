@@ -14,12 +14,14 @@
 - 帧身份贯穿：新增 `frame_identity.trace_frames`，每帧绑定一次全按的 capture→JPEG→release 身份；缺回调保持未测，回调不造帧，duplicate 只记重试，尾随回调不迁移到下一次按下；`analyze` 以加法字段 `frames`/`frame_identity` 暴露。
 - 时基注入：新增 `timebase.FixedRate`/`Frozen`/`Drift` 可替换 tick 源端口与 `sampler(source, clock)`，以确定性 host 时钟注入固定频率、冻结、漂移、回绕和高频混叠；标定不稳定时只报 ticks（`timebase_unverified`），稳定时才用 ms。
 - 松下机制对比：`docs/flash-mechanism-comparison.md` 从参考库 Luminol（S5）真实源码抽取连拍 `wait_vds`（59.94 Hz VD）、`shot_start/end` busy-wait 拆分、SP804 时基、`flash.c` 四闪光模块与键/CDU ABI，与本项目 `flash_trace`/`flash_sim`/`capture_budget`/`timebase` 逐项对比；每条标 [事实/推断/未知] 与可迁移性，只给离线假设，不含 S1 实机数据。
+- VD 网格假设评分：新增 `gap_grid.py`，对毫秒制 `cdu_gaps` 输出最近整数 VD 倍数、残差、逐间隔状态和整体分类；`analyze` 增加 `cdu_gap_grid` 加法字段，CLI 增加 `--vd-ms`/`--grid-tolerance-ms`。10 项测试覆盖精确、吸附、不对齐、混合、空输入和非法值。结果仅为 S5 59.94 Hz 假设评分，不是 S1 实测量。
 
 ## 修改文件
 
 - `tools/usb_transport/flash_timeline.py`
 - `tools/usb_transport/flash_trace.py`
 - `tools/usb_transport/frame_identity.py`
+- `tools/usb_transport/gap_grid.py`
 - `tools/usb_transport/timebase.py`
 - `tools/usb_transport/s1_hw_deploy.py`
 - `tools/usb_transport/tests/test_flash_timeline.py`
@@ -29,6 +31,7 @@
 - `tools/usb_transport/tests/test_flash_frame_identity.py`
 - `tools/usb_transport/tests/test_flash_timebase.py`
 - `tools/usb_transport/tests/test_flash_budget_counterexamples.py`
+- `tools/usb_transport/tests/test_flash_gap_grid.py`
 - `.github/workflows/flash.yml`
 - `examples/flash/abcd.json`
 - `examples/flash/replay.c`
@@ -56,11 +59,12 @@ python -B ..\00-交接\alpha2_probe.py --strict
 
 本轮结果：
 
-- 全仓回归：246 passed，26 subtests passed；2026-12-23 夜间三轮后 Windows 本机为 273 passed / 1 failed（唯一失败是缺 `arm-none-eabi-gcc` 的 Cortex-A7 预算测试）。
+- 全仓回归：302 passed，26 subtests passed。
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
 - ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
 - SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
-- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`（18 项属性测试）、`frame_identity.py` + `test_flash_frame_identity.py`（12 项帧身份测试）与 `timebase.py` + `test_flash_timebase.py`（8 项时基注入测试）与 `test_flash_budget_counterexamples.py`（8 项背压/GN 反例测试，证明单一"每秒张数"指标会混淆存储背压、物理闪光与机身窗口）；四者均已加入 CI 门禁清单。本轮 flash 门禁集合 116 passed。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
+- 2026-12-23 夜间增量：`test_flash_policy_properties.py` 18 项、`frame_identity.py` + 12 项、`timebase.py` + 8 项、`test_flash_budget_counterexamples.py` 8 项、`gap_grid.py` + `test_flash_gap_grid.py` 10 项；均已加入 CI 门禁清单。
+- 夜间早期日志曾只检查默认 PATH，误报本机缺 `make`/`arm-none-eabi-gcc`/`qemu-system-arm`。ARM 工具链实际位于 `D:/lumixs1/.build-tools/arm13`，本轮已重新执行完整 ARM 构建；`qemu-system-arm` 仍缺失，QEMU 全链路注入未执行。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
 - 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
 
