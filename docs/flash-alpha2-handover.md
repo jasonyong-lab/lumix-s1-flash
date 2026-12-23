@@ -13,6 +13,7 @@
 - 外部分析：完成 44 个 LUMIX 相关仓库的本地参考抽取；Issue #1 无回复。
 - 帧身份贯穿：新增 `frame_identity.trace_frames`，每帧绑定一次全按的 capture→JPEG→release 身份；缺回调保持未测，回调不造帧，duplicate 只记重试，尾随回调不迁移到下一次按下；`analyze` 以加法字段 `frames`/`frame_identity` 暴露。
 - 时基注入：新增 `timebase.FixedRate`/`Frozen`/`Drift` 可替换 tick 源端口与 `sampler(source, clock)`，以确定性 host 时钟注入固定频率、冻结、漂移、回绕和高频混叠；标定不稳定时只报 ticks（`timebase_unverified`），稳定时才用 ms。
+- 松下机制对比：`docs/flash-mechanism-comparison.md` 从参考库 Luminol（S5）真实源码抽取连拍 `wait_vds`（59.94 Hz VD）、`shot_start/end` busy-wait 拆分、SP804 时基、`flash.c` 四闪光模块与键/CDU ABI，与本项目 `flash_trace`/`flash_sim`/`capture_budget`/`timebase` 逐项对比；每条标 [事实/推断/未知] 与可迁移性，只给离线假设，不含 S1 实机数据。
 
 ## 修改文件
 
@@ -40,6 +41,7 @@
 - `docs/flash-alpha2.md`
 - `docs/flash-diagnostics.md`
 - `docs/flash-offline-research.md`
+- `docs/flash-mechanism-comparison.md`
 - `docs/flash-alpha2-handover.md`
 
 ## 验证结果
