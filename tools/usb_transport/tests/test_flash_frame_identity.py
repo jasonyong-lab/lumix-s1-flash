@@ -73,6 +73,14 @@ def test_callback_does_not_migrate_to_the_next_press():
     assert second["measured"] is False and second["jpeg_tick"] is None
 
 
+def test_late_callback_after_second_press_has_no_confirmed_owner():
+    out = fi.trace_frames([press(20), release(33), press(120), cdu(130), release(140)], size=SIZE)
+    second = out["frames_detail"][1]
+    assert second["invalid_reasons"] == ["multiple_presses_tail_ambiguous"]
+    assert second["jpeg_tick"] == 130 and second["latency_ticks"] is None
+    assert out["complete"] == out["measured"] == 0
+
+
 def test_missing_release_is_reported_but_not_invented():
     out = fi.trace_frames([DOWN, cdu(70)], size=SIZE)
     frame = out["frames_detail"][0]

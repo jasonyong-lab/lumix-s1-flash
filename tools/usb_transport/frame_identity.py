@@ -36,7 +36,7 @@ def _presses_and_releases(events):
     return presses, releases
 
 
-def trace_frames(events, size=None):
+def trace_frames(events, size=None, *, invalid_reasons=()):
     """Return one identity row per capture ticket, never one per callback."""
     presses, releases = _presses_and_releases(events)
     ordered = sorted(events, key=lambda e: e.get("t", 0))
@@ -59,15 +59,21 @@ def trace_frames(events, size=None):
             missing.append("no_release")
         if len(timed) > 1:
             missing.append("extra_callbacks")
+        # A callback in a later window could be queued by an earlier press.
+        # Preserve raw markers for inspection, suppress unsupported timings.
+        reasons = list(invalid_reasons)
+        if index and jpeg and "multiple_presses_tail_ambiguous" not in reasons:
+            reasons.append("multiple_presses_tail_ambiguous")
+        measured = jpeg is not None and not reasons
         frames.append(dict(
             frame_id=index + 1,
             capture_tick=start,
             jpeg_tick=jpeg["t"] if jpeg else None,
             release_tick=release["t"] if release else None,
-            latency_ticks=(jpeg["t"] - start) if jpeg else None,
+            latency_ticks=(jpeg["t"] - start) if measured else None,
             site=jpeg["site"] if jpeg else None,
             status=jpeg["status"] if jpeg else None,
-            measured=jpeg is not None,
+            measured=measured, invalid_reasons=reasons,
             missing=missing,
             retries=len(callbacks) - len(timed),
             extra_ticks=[e["t"] for e in timed[1:]],

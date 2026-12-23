@@ -739,10 +739,54 @@ def paired_summary(runs, strict=False):
     return result
 
 
+def trace_effect(runs):
+    """Compare external timing with TRACE on minus off within one arm."""
+    blocks = {}
+    seen = set()
+    synthetic = None
+    for run in runs:
+        rep = analyze_run(run)
+        if synthetic is not None and synthetic != rep["synthetic"]:
+            raise ValueError("refusing to combine synthetic and real runs")
+        synthetic = rep["synthetic"]
+        if rep["run_id"] in seen:
+            raise ValueError("duplicate run_id")
+        seen.add(rep["run_id"])
+        enabled = run.get("trace_enabled")
+        if not isinstance(enabled, bool) or not rep["pair_id"]:
+            raise ValueError("trace_enabled boolean and pair_id required")
+        key = (_strict_pair_key(rep), rep["arm"], rep["pair_id"])
+        block = blocks.setdefault(key, {})
+        if enabled in block:
+            raise ValueError("duplicate TRACE state in one pair")
+        block[enabled] = rep
+
+    pairs, excluded = [], []
+    for block in blocks.values():
+        sample = next(iter(block.values()))
+        row = dict(pair_id=sample["pair_id"], arm=sample["arm"],
+                   condition_id=sample["condition_id"],
+                   scope={k: sample["meta"].get(k) for k in STRICT_SCOPE_KEYS},
+                   runs={("on" if state else "off"): r["run_id"] for state, r in block.items()})
+        why = "missing_trace_state" if len(block) != 2 else _mismatch(block[False], block[True], True)
+        if why:
+            excluded.append(dict(row, reason=why))
+            continue
+        off, on = block[False], block[True]
+        delta = {}
+        for metric in ("full_to_exposure", *SEGMENT_METRICS):
+            a, b = _burst_value(off, metric), _burst_value(on, metric)
+            delta[metric] = None if a is None or b is None else b - a
+        pairs.append(dict(row, on_minus_off_ms=delta, issues_off=off["issues"], issues_on=on["issues"]))
+    return dict(synthetic=synthetic, pairs=pairs, excluded=excluded)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", type=Path, nargs="+")
-    p.add_argument("--paired", action="store_true", help="paired A/B/C/D summary")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--trace-effect", action="store_true", help="strict within-arm TRACE on minus off")
+    modes.add_argument("--paired", action="store_true", help="paired A/B/C/D summary")
     p.add_argument("--strict", action="store_true",
                    help="with --paired, isolate acquisition scopes and report independent exposure segments")
     args = p.parse_args(argv)
@@ -752,7 +796,10 @@ def main(argv=None):
     for f in args.files:
         data = json.loads(f.read_text(encoding="utf-8"))
         runs.extend(data if isinstance(data, list) else [data])
-    result = paired_summary(runs, strict=args.strict) if args.paired else [analyze_run(r) for r in runs]
+    if args.trace_effect:
+        result = trace_effect(runs)
+    else:
+        result = paired_summary(runs, strict=args.strict) if args.paired else [analyze_run(r) for r in runs]
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False))
     return 0
 

@@ -227,12 +227,13 @@ def analyze(data, hz=None, size=None, calibration=None, expected_build_id=None,
                       "timebase_unverified"}
     if allow_unknown:
         allowed_issues.add("unknown_event_tags")
-    good = not set(issues).difference(allowed_issues)
+    blockers = sorted(set(issues).difference(allowed_issues))
+    good = not blockers
     raw = [e["t"] for e in timed]
     cdu_gaps = [(b-a)*scale for a,b in zip(raw,raw[1:])] if good and len(raw) >= 2 else []
     grid_score = (gap_grid.score(cdu_gaps, vd_ms=vd_ms, tolerance_ms=grid_tolerance_ms)
                   if hz and cdu_gaps else None)
-    identity = frame_identity.trace_frames(events, size)
+    identity = frame_identity.trace_frames(events, size, invalid_reasons=blockers)
     return dict(version=h["version"], profile=PROFILES[h["profile"]-1], session=h["session"],
                 sources=h["sources"], issues=sorted(set(issues)),
                 caveats=sorted(set(caveats)), size=size, size_source=size_source,

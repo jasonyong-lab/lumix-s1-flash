@@ -26,7 +26,8 @@ static const char *review(const struct ft_buffer *t)
     int saw_key = 0, saw_mode = 0;
     panel.count = 0;
     if (t->overflow || t->count > FT_CAPACITY) return "OVERFLOW";
-    if (span >= 0x80000000u) return "CLOCK";
+    if (t->dropped_stop || t->dropped_capacity) return "DROPPED";
+    if (!span || span >= 0x80000000u) return "CLOCK";
     for (uint32_t i = 0; i < t->count; ++i) {
         const struct ft_record *r = &t->events[i];
         uint32_t elapsed = r->tick - t->start_tick;

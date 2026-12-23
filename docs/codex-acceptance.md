@@ -2,6 +2,8 @@
 
 状态：**可验收（离线与仿真部分）**。本清单不把任何未接相机的合成结果当作真实闪光结论。
 
+本轮结果含 2e2b4b5 之后的本地修复与 TRACE 对照分析。下方快照仅标识修复前的远端基线。指定测试不覆盖全部仓库。
+
 ## 仓库快照
 
 - 主仓库：`s1-flash-release`
@@ -42,7 +44,7 @@ python -B research/probes/s1_verify_repo.py links
 预期结果：
 
 ```text
-304 passed, 26 subtests passed
+322 passed, 26 subtests passed
 Unmet targets: 0
 links: PASS
 ```
@@ -69,11 +71,11 @@ mingw32-make -C sdk/runtime/mnt_lut_v2 -j4
 记录值：
 
 ```text
-text = 29204 B
+text = 29232 B
 data = 0 B
 bss = 108960 B
-stage2_v2.bin = 29204 B
-SHA-256 = a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61
+stage2_v2.bin = 29232 B
+SHA-256 = 146ce852833e4714aa9537f8875722d8038fa3d7370d9136ae2c29416be8364a
 ```
 
 ## QEMU 模型

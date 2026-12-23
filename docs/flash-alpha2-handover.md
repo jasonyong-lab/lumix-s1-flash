@@ -61,10 +61,10 @@ python -B ..\00-交接\alpha2_probe.py --strict
 
 本轮结果：
 
-- 全仓回归：304 passed，26 subtests passed。
+- 指定验收套件：322 passed，26 subtests passed。
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
-- ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
-- SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
+- ARM：`text=29232`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29232 B。
+- SHA-256：`146ce852833e4714aa9537f8875722d8038fa3d7370d9136ae2c29416be8364a`。
 - 2026-12-23 夜间增量：`test_flash_policy_properties.py` 18 项、`frame_identity.py` + 12 项、`timebase.py` + 8 项、`test_flash_budget_counterexamples.py` 8 项、`gap_grid.py` + `test_flash_gap_grid.py` 12 项；均已加入 CI 门禁清单。
 - 夜间早期日志曾只检查默认 PATH，误报本机缺 `make`/`arm-none-eabi-gcc`/`qemu-system-arm`。ARM 工具链实际位于 `D:/lumixs1/.build-tools/arm13`，本轮已重新执行完整 ARM 构建。QEMU 已从官方 QEMU 8.2.2 源码构建为 Windows `mc892` 模型，`-M help` 与 TCP qtest 实测通过；构建入口见 `docs/flash-qemu-win-build.md`。完整原厂冷启动仍受明文固件/密钥缺失限制，QEMU 全链路注入未执行。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
@@ -86,6 +86,14 @@ python -B ..\00-交接\alpha2_probe.py --strict
 - 新 S1FT v2 resident 在真实机身上的加载、缓存一致性、USB 停止/导出和面板读数。
 - tick 频率、DVFS 影响、跨 USB 模式连续性和真实 CDU 尺寸分布。
 - `g_v2` 构建校验在真实旧 build 混用时的提示路径。
+
+## TRACE 开关对照
+
+单独执行 `python -B tools/usb_transport/flash_timeline.py --trace-effect examples/flash/trace-effect.json`。合成示例的首张、1→2、2→3 外部曝光差分别为 +2、+3、−1 ms。实际采集使用独立文件和真实外部参考，禁止将示例改标为实测。按同一参与者、设备、批次、条件、闪光组别和 pair_id 各采一轮，run_id 唯一，trace_enabled 分别为 false 和 true，保持同一固件、同一测量装置和严格控制项。交替先后顺序，保留失败轮次和负差值。
+
+输出 on_minus_off_ms 为开启减关闭。缺失曝光只使依赖它的指标为 null。检查 excluded、issues_off 和 issues_on，单对差值不能证明扰动可以忽略。该模式不读取 JPEG 时间作为曝光。
+
+S1FT v2 写者在登记后复核会话，未通过时只撤销登记。通过后若在取时期间遇到停止则计入 dropped_stop。面板遇到丢弃或零跨度时隐藏时间，分别显示 DROPPED 或 CLOCK。主机 frames 中 jpeg_tick 仅保留候选标记，invalid_reasons 非空时不计入 measured 或 complete。
 
 ## 下一阶段优先级
 

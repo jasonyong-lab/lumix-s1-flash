@@ -565,3 +565,48 @@ def test_segmented_exposure_cross_clock_wrap_and_seconds():
     assert pair["gap_12"] == pytest.approx(-20)
     assert pair["gap_23"] == pytest.approx(20)
     assert pair["actual_fps"] == pytest.approx(0)
+
+
+def trace_sample():
+    path = Path(__file__).resolve().parents[3] / "examples/flash/trace-effect.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_trace_effect_cli_and_signed_deltas(capsys):
+    path = Path(__file__).resolve().parents[3] / "examples/flash/trace-effect.json"
+    assert tl.main(["--trace-effect", str(path)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["synthetic"] and not result["excluded"]
+    assert result["pairs"][0]["on_minus_off_ms"] == {
+        "full_to_exposure": 2, "gap_12": 3, "gap_23": -1}
+
+
+def test_trace_effect_missing_exposure_keeps_independent_metrics():
+    off, on = trace_sample()
+    on["frames"][2]["exposure"] = None
+    delta = tl.trace_effect([on, off])["pairs"][0]["on_minus_off_ms"]
+    assert delta == {"full_to_exposure": 2, "gap_12": 3, "gap_23": None}
+
+
+@pytest.mark.parametrize("key", ["participant_id", "card_id", "drive_mode", "camera_build"])
+def test_trace_effect_no_cross_condition_pair(key):
+    off, on = trace_sample()
+    on["meta"][key] = "different"
+    report = tl.trace_effect([off, on])
+    assert not report["pairs"] and report["excluded"]
+
+
+@pytest.mark.parametrize("key,value", [("trace_enabled", 1), ("trace_enabled", False),
+                                       ("synthetic", False), ("pair_id", None)])
+def test_trace_effect_rejects_ambiguous_inputs(key, value):
+    off, on = trace_sample()
+    on[key] = value
+    with pytest.raises(ValueError):
+        tl.trace_effect([off, on])
+
+
+def test_trace_effect_never_compares_different_arms():
+    off, on = strict_sample()
+    off["trace_enabled"], on["trace_enabled"] = False, True
+    result = tl.trace_effect([off, on])
+    assert not result["pairs"] and len(result["excluded"]) == 2

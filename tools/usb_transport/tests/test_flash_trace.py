@@ -283,6 +283,7 @@ def test_arm_deterministic_stop_before_tick(tmp_path):
     h = a.command("status")
     assert h["active"] == 0 and h["writers"] == 0 and h["count"] == 0
     assert h["stop_tick"] == 200
+    assert h["dropped_stop"] == 1
     path = tmp_path/"preempt.s1ft"
     a.command("stop", out=path)
     assert ft.decode(path.read_bytes())[0]["count"] == 0
@@ -888,3 +889,65 @@ def test_arm_records_mode_change_before_shutter(tmp_path):
     assert [(e["t"], e["mode"], e["drive"]) for e in modes] == [(10, 13, 2), (20, 13, 3)]
     r = ft.analyze(path.read_bytes())
     assert "mode_or_drive_changed" in r["issues"]
+
+
+@pytest.mark.parametrize("restart", [False, True])
+def test_stale_reservation_cannot_change_snapshot(restart):
+    import unicorn
+    a = Arm()
+    a.command("start", profile="single-m")
+    cpu, regs = a.cpu, a.regs
+    active = a.sym["g_flash_trace"] + 20
+    seen = []
+
+    def pause_after_read(cpu, addr, size, data):
+        if seen:
+            cpu.emu_stop()
+
+    read = cpu.hook_add(unicorn.UC_HOOK_MEM_READ, lambda *args: seen.append(True),
+                        begin=active, end=active)
+    step = cpu.hook_add(unicorn.UC_HOOK_CODE, pause_after_read)
+    cpu.reg_write(regs.UC_ARM_REG_SP, STACK_MAIN)
+    cpu.reg_write(regs.UC_ARM_REG_LR, RETURN | 1)
+    cpu.emu_start(a.sym["ft_cdu_begin"] | 1, RETURN, count=60000)
+    cpu.hook_del(read)
+    cpu.hook_del(step)
+    cpu.ctl_remove_cache(0xE00000, 0xE40000)
+    saved = cpu.context_save()
+    assert seen and not a.command("status")["writers"]
+    a.tick(100)
+    a.call("ft_shutdown", sp=STACK_NEST)
+    if restart:
+        assert a.call("ft_control", 1, 2, 3, sp=STACK_NEST) == 0
+    before = a.command("status")
+    cpu.context_restore(saved)
+    cpu.emu_start(cpu.reg_read(regs.UC_ARM_REG_PC) | 1, RETURN, count=60000)
+    assert cpu.reg_read(regs.UC_ARM_REG_PC) == RETURN
+    assert cpu.reg_read(regs.UC_ARM_REG_R0) == 0
+    assert a.command("status") == before
+
+
+@pytest.mark.parametrize("flat,expected", [(False, "DROPPED"), (True, "CLOCK")])
+def test_panel_rejects_invalid_timing(flat, expected):
+    a = Arm()
+    a.call("ft_panel_press", 1, 3)
+    a.key(0 if flat else 10, ft.FULL)
+    a.cdu(0 if flat else 20)
+    a.key(0 if flat else 30, up=ft.FULL)
+    if not flat:
+        a.cpu.mem_write(a.sym["g_flash_trace"] + 56, struct.pack("<I", 1))
+    a.call("ft_panel_press", 1, 3)
+    assert panel_text(a, 1) == expected
+    assert panel_text(a, 2) == panel_text(a, 3) == "-"
+
+
+@pytest.mark.parametrize("multi", [False, True])
+def test_identity_rejects_unreliable_timing(multi):
+    events = [DOWN, UP, (120, 1, ft.FULL, 0, 13), (130, *MAIN[1:]),
+              (140, 1, ft.FULL << 16, 0, 13)] if multi else [DOWN, UP, MAIN]
+    report = ft.analyze(capture(events, version=2, dropped_stop=int(not multi)))
+    assert report["full_to_first_cdu"] is None
+    assert report["frame_identity"]["complete"] == report["frame_identity"]["measured"] == 0
+    frame = report["frames"][-1]
+    assert frame["jpeg_tick"] is not None and frame["latency_ticks"] is None
+    assert frame["invalid_reasons"]

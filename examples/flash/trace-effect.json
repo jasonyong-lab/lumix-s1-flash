@@ -1,0 +1,188 @@
+[
+  {
+    "synthetic": true,
+    "run_id": "demo-A-off",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "A",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "none",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "absent",
+      "send_mode": "off",
+      "groups": [],
+      "power": null,
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 40
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 220
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 400
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ],
+    "trace_enabled": false
+  },
+  {
+    "synthetic": true,
+    "run_id": "demo-A-on",
+    "condition_id": "mf-35-single-light",
+    "pair_id": "round-1",
+    "arm": "A",
+    "time_unit": "ms",
+    "clock": "simulated",
+    "meta": {
+      "profile": "none",
+      "camera_build": "simulation-v1",
+      "single_contact_state": "absent",
+      "send_mode": "off",
+      "groups": [],
+      "power": null,
+      "focal_mm": 35,
+      "af_mode": "MF",
+      "shutter": "mechanical 1/160",
+      "lut": false,
+      "participant_id": "p01",
+      "device_id": "body01",
+      "batch_id": "day01",
+      "drive_mode": "M",
+      "image_format": "RAW",
+      "card_id": "card01",
+      "lens": "20-60",
+      "aperture": 5.6,
+      "iso": 100,
+      "shutter_speed": "1/160"
+    },
+    "frames": [
+      {
+        "frame_id": 1,
+        "full_press": {
+          "t": 0
+        },
+        "exposure": {
+          "t": 42
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 2,
+        "full_press": null,
+        "exposure": {
+          "t": 225
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      },
+      {
+        "frame_id": 3,
+        "full_press": null,
+        "exposure": {
+          "t": 404
+        },
+        "sync": null,
+        "lights": {
+          "main": {
+            "state": "disabled"
+          },
+          "rim": {
+            "state": "disabled"
+          },
+          "background": {
+            "state": "disabled"
+          }
+        }
+      }
+    ],
+    "trace_enabled": true
+  }
+]

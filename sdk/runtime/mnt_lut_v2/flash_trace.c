@@ -110,7 +110,9 @@ static struct ft_record *reserve(uint32_t kind)
     if (!id) return 0;
     __atomic_fetch_add(&t->writers, 1u, __ATOMIC_SEQ_CST);
     if (__atomic_load_n(&t->active, __ATOMIC_SEQ_CST) != id) {
-        __atomic_fetch_add(&t->dropped_stop, 1u, __ATOMIC_RELAXED);
+        /* Not admitted: STOP may already have drained this session and
+         * START may have reset the counters. Only undo registration.
+         * After this check writers pins the session through finish(). */
         finish(0);
         return 0;
     }
