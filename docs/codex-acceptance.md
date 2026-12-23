@@ -56,6 +56,7 @@ links: PASS
 - 原生 GCC 与 `arm-none-eabi-*` 必须在 `PATH` 中，否则 `test_s1_ui.py` 的编译类用例失败。本机为 `D:/lumixs1/.build-tools/arm13/arm-gnu-toolchain-13.3.rel1-mingw-w64-i686-arm-none-eabi/bin` 加 `F:/ai-tools/WinLibs/mingw64/bin`。
 - 用户名或 `TEMP` 含非 ASCII 时，GCC 输出路径会被截断成 `pytest-of-??????` 并使链接失败。设 `TEMP`/`TMP` 到纯 ASCII 目录可复现。
 - QEMU HostCore / VIN 的 22 项需要 `MC892_QEMU_BUILD`、`MC892_BOARD_QEMU` 指向本机模型，并把 MSYS2 的 `mingw64/bin` 放进 `PATH` 提供运行期 DLL；`sdk/tests/test_host.py` 还需要带 `pywin32` 的解释器（本机为 `.build-tools/s1-test-venv`），否则 worker 全部报 `PROTOCOL`。
+- `test_verify_repo.py` 的 `RealRepositoryTests` 会校验工作树干净并比对 Luminol 参考克隆；本机参考在 `.build-tools/Luminol-ref-626d372`（HEAD 与脚本期望值一致），但脚本默认路径是 Linux 布局，需显式传参：`python -B research/probes/s1_verify_repo.py hygiene --luminol <该目录>`。工作树若有未提交改动，该用例也会失败。
 
 严格探针关键值：
 
