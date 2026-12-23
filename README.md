@@ -4,7 +4,7 @@
 
 **v0.1.0-alpha.2（开发中）** 面向 MC892 V2.40。新增严格配对、分段曝光统计、逐指标缺帧原因和 S1FT v2 诊断字段；主机、ARM 回调和离线仿真已通过回归。新增诊断功能尚未完成实机验证。本版本不修改快门时序、热靴协议、回电等待或连拍上限，不提供可刷写的固件包。
 
-[实测数据征集 #1](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1) · [采集与分析](docs/flash-diagnostics.md) · [下一阶段开发计划](docs/flash-alpha2.md) · [离线研究边界](docs/flash-offline-research.md) · [Windows QEMU 构建](docs/flash-qemu-win-build.md) · [贡献指南](CONTRIBUTING.md)
+[实测数据征集 #1](https://github.com/jasonyong-lab/lumix-s1-flash/issues/1) · [采集与分析](docs/flash-diagnostics.md) · [下一阶段开发计划](docs/flash-alpha2.md) · [离线研究边界](docs/flash-offline-research.md) · [Windows QEMU 构建](docs/flash-qemu-win-build.md) · [Codex 验收清单](docs/codex-acceptance.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 验证目标
 
