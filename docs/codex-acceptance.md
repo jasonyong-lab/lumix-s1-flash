@@ -50,6 +50,13 @@ Unmet targets: 0
 links: PASS
 ```
 
+本文记录 2026-12-24 在 Windows 10 + Python 3.12 上的复现条件，缺任一项会得到不同数字，但都不代表功能退化：
+
+- `26 subtests passed` 需要 `pytest-subtests`；未安装时同一套件只报 `322 passed`。
+- 原生 GCC 与 `arm-none-eabi-*` 必须在 `PATH` 中，否则 `test_s1_ui.py` 的编译类用例失败。本机为 `D:/lumixs1/.build-tools/arm13/arm-gnu-toolchain-13.3.rel1-mingw-w64-i686-arm-none-eabi/bin` 加 `F:/ai-tools/WinLibs/mingw64/bin`。
+- 用户名或 `TEMP` 含非 ASCII 时，GCC 输出路径会被截断成 `pytest-of-??????` 并使链接失败。设 `TEMP`/`TMP` 到纯 ASCII 目录可复现。
+- QEMU HostCore / VIN 的 22 项需要 `MC892_QEMU_BUILD`、`MC892_BOARD_QEMU` 指向本机模型，并把 MSYS2 的 `mingw64/bin` 放进 `PATH` 提供运行期 DLL；`sdk/tests/test_host.py` 还需要带 `pywin32` 的解释器（本机为 `.build-tools/s1-test-venv`），否则 worker 全部报 `PROTOCOL`。
+
 严格探针关键值：
 
 ```text
@@ -75,9 +82,11 @@ mingw32-make -C sdk/runtime/mnt_lut_v2 -j4
 text = 29232 B
 data = 0 B
 bss = 108960 B
-stage2_v2.bin = 29232 B
+stage2_v2.bin = 29236 B
 SHA-256 = 146ce852833e4714aa9537f8875722d8038fa3d7370d9136ae2c29416be8364a
 ```
+
+`text` 是 `arm-none-eabi-size` 给出的 `.text`+`.rodata` 合计；`.rodata` 按 8 字节对齐后与 `.text` 之间有 4 字节填充，因此 BIN 比 `text` 大 4 字节。
 
 ## QEMU 模型
 

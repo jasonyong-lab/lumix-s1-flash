@@ -63,7 +63,7 @@ python -B ..\00-交接\alpha2_probe.py --strict
 
 - 指定验收套件：322 passed，26 subtests passed。
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
-- ARM：`text=29232`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29232 B。
+- ARM：`text=29232`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29236 B（`.rodata` 对齐填充 4 B）。
 - SHA-256：`146ce852833e4714aa9537f8875722d8038fa3d7370d9136ae2c29416be8364a`。
 - 2026-12-23 夜间增量：`test_flash_policy_properties.py` 18 项、`frame_identity.py` + 12 项、`timebase.py` + 8 项、`test_flash_budget_counterexamples.py` 8 项、`gap_grid.py` + `test_flash_gap_grid.py` 12 项；均已加入 CI 门禁清单。
 - 夜间早期日志曾只检查默认 PATH，误报本机缺 `make`/`arm-none-eabi-gcc`/`qemu-system-arm`。ARM 工具链实际位于 `D:/lumixs1/.build-tools/arm13`，本轮已重新执行完整 ARM 构建。QEMU 已从官方 QEMU 8.2.2 源码构建为 Windows `mc892` 模型，`-M help` 与 TCP qtest 实测通过；构建入口见 `docs/flash-qemu-win-build.md`。完整原厂冷启动仍受明文固件/密钥缺失限制，QEMU 全链路注入未执行。
