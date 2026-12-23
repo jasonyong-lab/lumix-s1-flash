@@ -30,6 +30,7 @@ for probe in (ROOT / "research" / "probes", ROOT / "tools" / "usb_transport"):
         sys.path.insert(0, str(probe))
 
 import flash_trace as ft
+from qemu.gdbstub import RSP, reap
 
 BUILD = Path(os.environ.get("S1_FLASH_TRACE_BUILD")
              or ROOT / "sdk/runtime/mnt_lut_v2/build").resolve()
@@ -52,70 +53,6 @@ def qemu_board():
     return path if path.is_file() else None
 
 
-class RSP:
-    """Minimal GDB-remote client; QEMU's stub already speaks this dialect."""
-
-    def __init__(self, sock):
-        self.sock = sock
-        self.pending = bytearray()
-
-    def _fill(self, length):
-        while len(self.pending) < length:
-            chunk = self.sock.recv(8192)
-            if not chunk:
-                raise EOFError("QEMU gdbstub closed")
-            self.pending.extend(chunk)
-
-    def send(self, command):
-        raw = command.encode()
-        self.sock.sendall(b"$" + raw + b"#" + f"{sum(raw) & 0xFF:02x}".encode())
-        self._fill(1)
-        while self.pending and self.pending[0] not in (ord("+"), ord("-")):
-            self._fill(len(self.pending) + 1)
-        if self.pending.pop(0) != ord("+"):
-            raise OSError(f"bad acknowledgement for {command[:20]!r}")
-
-    def recv(self):
-        while True:
-            self._fill(1)
-            if self.pending[0] != ord("$"):
-                # Asynchronous stop notification byte; resynchronise.
-                self.pending.pop(0)
-                continue
-            while (end := self.pending.find(b"#", 1)) < 0:
-                self._fill(len(self.pending) + 1)
-            self._fill(end + 3)
-            data = self.pending[1:end]
-            del self.pending[:end + 3]
-            self.sock.sendall(b"+")
-            return data.decode()
-
-    def call(self, command):
-        self.send(command)
-        return self.recv()
-
-    def write(self, address, data):
-        for offset in range(0, len(data), 512):
-            chunk = data[offset:offset + 512]
-            reply = self.call(f"M{address + offset:x},{len(chunk):x}:{chunk.hex()}")
-            if reply != "OK":
-                raise OSError(f"memory write failed at {address + offset:#x}: {reply}")
-
-    def read(self, address, length):
-        # The stub advertises PacketSize=1000, so large reads must be chunked.
-        out = bytearray()
-        while len(out) < length:
-            chunk = min(length - len(out), 0x400)
-            raw = self.call(f"m{address + len(out):x},{chunk:x}")
-            if raw.startswith("E"):
-                raise OSError(f"memory read failed at {address + len(out):#x}: {raw}")
-            out.extend(bytes.fromhex(raw))
-        return bytes(out)
-
-    def regs(self):
-        return bytes.fromhex(self.call("g"))
-
-
 @pytest.mark.skipif(qemu_board() is None, reason="MC892 QEMU board build not present")
 @pytest.mark.skipif(not BIN.is_file(), reason="Stage-2 binary not built")
 class FlashTraceBoardTests(unittest.TestCase):
@@ -136,7 +73,8 @@ class FlashTraceBoardTests(unittest.TestCase):
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
             self.port = probe.getsockname()[1]
-        self.proc = subprocess.Popen(            [str(self.qemu), "-M", "mc892", "-accel", "tcg,thread=single", "-S",
+        self.proc = subprocess.Popen(
+            [str(self.qemu), "-M", "mc892", "-accel", "tcg,thread=single", "-S",
              "-display", "none", "-nodefaults",
              "-gdb", f"tcp:127.0.0.1:{self.port},server=on,wait=off"],
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -172,13 +110,7 @@ class FlashTraceBoardTests(unittest.TestCase):
     def stop_board(self):
         if self.proc is None:
             return
-        if self.proc.poll() is None:
-            self.proc.terminate()
-            try:
-                self.proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(timeout=5)
+        reap(self.proc)
         self.proc = None
 
     # -- register plumbing ---------------------------------------------
