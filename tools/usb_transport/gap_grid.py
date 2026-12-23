@@ -29,6 +29,8 @@ def score(gaps_ms, vd_ms=VD_MS, tolerance_ms=GRID_TOLERANCE_MS,
     exact = _positive("exact_ms", exact_ms)
     if exact > tolerance:
         raise ValueError("exact_ms must not exceed tolerance_ms")
+    if tolerance >= vd / 2.0:
+        raise ValueError("tolerance_ms must be less than half vd_ms")
     entries = []
     for index, gap in enumerate(gaps_ms):
         value = _positive(f"gaps_ms[{index}]", gap)
@@ -56,7 +58,9 @@ def score(gaps_ms, vd_ms=VD_MS, tolerance_ms=GRID_TOLERANCE_MS,
     else:
         all_aligned = all(aligned)
         max_residual = max(abs(entry["residual_ms"]) for entry in entries)
-        if all_aligned and max_residual <= exact:
+        if len(entries) == 1:
+            classification = "insufficient_gaps"
+        elif all_aligned and max_residual <= exact:
             classification = "on_grid"
         elif all_aligned:
             classification = "near_grid"
@@ -67,6 +71,7 @@ def score(gaps_ms, vd_ms=VD_MS, tolerance_ms=GRID_TOLERANCE_MS,
     return {
         "hypothesis": "s5_59.94hz_vd",
         "scope": "hypothesis_only_not_s1_measurement",
+        "n": len(entries),
         "vd_ms": vd,
         "tolerance_ms": tolerance,
         "exact_ms": exact,

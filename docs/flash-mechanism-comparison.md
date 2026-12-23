@@ -27,7 +27,7 @@
 
 以下仅为**离线假设**，用于设计将来的实机 A/B，不代表 S1 实机结论：
 
-1. **H1（VD 量化）**：若 S1 连拍帧间间隔聚簇在 16.68 ms 的整数倍附近 [事实来源：S5 `burst.c:5` 的 VD=16.683 ms]，则限速更可能是机内 VD 计数而非纯物理。离线评分器 `gap_grid.score` 已实现：默认 VD=1000/59.94 ms、容差 1 ms，输出每个 gap 的最近倍数、残差和 `on_grid`/`near_grid`/`off_grid`/`mixed`；`flash_trace --hz` 的毫秒结果增加 `cdu_gap_grid` 加法字段，CLI 可用 `--vd-ms` 与 `--grid-tolerance-ms` 复核不同假设。10 项测试覆盖精确命中、容差吸附、不对齐、混合、空输入与非法值。该结果只是假设评分，不是 S1 实测，也不构成快门时序结论。
+1. **H1（VD 量化）**：若 S1 连拍帧间间隔聚簇在 16.68 ms 的整数倍附近 [事实来源：S5 `burst.c:5` 的 VD=16.683 ms]，则限速更可能是机内 VD 计数而非纯物理。离线评分器 `gap_grid.score` 已实现：默认 VD=1000/59.94 ms、容差 1 ms，输出每个 gap 的最近倍数、残差和 `on_grid`/`near_grid`/`off_grid`/`mixed`；单个 gap 返回 `insufficient_gaps`，容差不得达到半个 VD。`flash_trace --hz` 的毫秒结果增加 `cdu_gap_grid` 加法字段，CLI 可用 `--vd-ms` 与 `--grid-tolerance-ms` 复核不同假设。12 项测试覆盖精确命中、容差吸附、不对齐、混合、空输入、非法值及两种防假阳性边界。该结果只是假设评分，不是 S1 实测，也不构成快门时序结论。
 2. **H2（快门类型改变等待）**：机械 vs 电子快门下同一连拍档 `gap_23` 存在系统性差异 [事实来源：S5 `burst.c:8-13`]。可证伪方式：A/B 仅切换快门类型，控制其余全固定。
 3. **H3（busy/wait 拆分必要性）**：现有 `full_to_first_cdu` 与 `cdu_gaps` 不足以定位首个延迟发生在 AF/光圈/快门/同步/JPEG 哪一段 [事实来源：S1 `flash_trace.py:245` 三者为 None]。需引入类似 S5 shot_start/end 的双时间戳分段——但 S1 的对应 hook 地址未知，属[未知]。
 

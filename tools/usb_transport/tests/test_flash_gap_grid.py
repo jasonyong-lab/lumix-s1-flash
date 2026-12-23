@@ -63,6 +63,18 @@ def test_mixed_and_empty_inputs_are_distinct():
     assert empty["per_gap"] == []
 
 
+def test_single_gap_is_insufficient_for_a_cadence_claim():
+    result = gg.score([gg.VD_MS])
+    assert result["n"] == 1
+    assert result["classification"] == "insufficient_gaps"
+    assert result["per_gap"][0]["status"] == "on_grid"
+
+
+def test_tolerance_must_be_less_than_half_vd():
+    with pytest.raises(ValueError, match="half vd"):
+        gg.score([gg.VD_MS], tolerance_ms=gg.VD_MS / 2)
+
+
 @pytest.mark.parametrize("bad", [0, -1, float("nan"), float("inf")])
 def test_invalid_gap_is_rejected(bad):
     with pytest.raises(ValueError):
