@@ -18,3 +18,4 @@ jobs:
       - run: python -m pytest -q qemu/test_gdbstub_transport.py
       - run: python -m pytest -q qemu/test_flash_trace_board.py
       - run: python -m pytest -q qemu/test_vin_recorder_clock.py
+      - run: python -m pytest -q qemu/test_mc892_flash_absence.py

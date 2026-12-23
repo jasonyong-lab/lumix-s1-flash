@@ -59,6 +59,7 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 11. capture_budget/flash_sim 反例：用具体成对数字证明单一"每秒张数"指标会误导——快卡 burst 报 50 张全速，但 flash 回电 2s 在 5s 窗口最多 3 次出光；慢卡把 `steady_fps` 压到 0.4 而闪光每 0.1s 仍 `fires`；`duration=1s` 只拍 4 张却仍留 182MB pending、9.1s drain；`reduced` 320 GN 缺标定 `fires=True` 却无曝光数；近过曝/远欠曝都 `fires`；recycle 尖点 2.0 通过、1.999 阻断。8 项反例测试通过，区分存储背压、物理闪光与机身窗口，仍属合成模型。
 14. QEMU 板级全链路（2026-12-24 完成）：`qemu/test_flash_trace_board.py` 把链接好的 `stage2_v2.bin` 装进 `mc892` 机器（TCG + gdbstub，不使用 Unicorn 的替代内存图），直接调用真实 Thumb 入口 `ft_init`/`ft_control`/`key_filter_hook_c`/`cdu_hook_a_c`，让 S1FT 会话、停止与导出状态机跑在板级模型自己的 RAM 和复位路径上。5 项通过：BIN 原样落在链接地址且 `.bss` 缓冲零填充；START→按键/CDU→STOP 产生可导出 burst；STOP 后事件不增长且重新 START 递增会话；`dropped_stop` 只标记不截断；未知事件标签阻断毫秒制。仅为状态机与内存布局在板级模型上的一致性，模型没有快门、热靴、闪光回电或传感器。
 15. 板级时钟可换性检查（2026-12-24 完成）：`qemu/test_vin_recorder_clock.py` 断言 `mc892` 模型里**两个时钟不同源**——VIN 场中断排在 `QEMU_CLOCK_VIRTUAL`（qtest `clock_step` 推进），而记录器读的是 `MC892_TICK_VA` 这个 guest RAM 字，模型从不写它。因此 QEMU 里的 burst 间隔只能反映注入的 tick，不能当毫秒测量：模型不合成 tick、`ft_port_tick` 是 12 字节的单纯 load、无标定时 `analyze` 不给 `ms`。同时固定了 `allow_unknown` 的真实语义：它放行测量但**不删除** issue，操作者仍能看到数字的依据。5 项通过。
+16. 模型闪光能力缺失守卫（2026-12-24 完成）：`qemu/test_mc892_flash_absence.py` 把「这个模型不能证明闪光」写成可执行断言——设备源码里不存在 X-sync、热靴、出光、回电、灯态等概念（按整词匹配，避免 `ttl` 命中 `LITTLE_ENDIAN`、`strobe` 命中 BIS 选通这类幻影）；`analyze` 报告里没有可被误读为闪光结论的字段；刚起板的模型只有注入的 tick 字，没有第二个承载热靴或灯态的字。若将来有人加桥接，这三项会失败，迫使结论重新推导而不是静默升级。
 
 这些结果只证明主机算法、ARM 回调和仿真链路正确，不证明真实快门延迟、闪光同步或连拍限速。
 
