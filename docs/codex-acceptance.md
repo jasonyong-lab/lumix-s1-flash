@@ -10,7 +10,7 @@
 - 分支：`main`
 - 验收功能基线：`76a4ebe`（`Add Windows MC892 QEMU build support`）
 - 验收文档提交：以 `git log -1` 为准；文档提交不改动功能代码
-- 远端：`origin/main` 已同步，工作树干净
+- 远端：本地已验证的 `5d75531`、`fc108c9` 曾待推送；当前分支状态以 `git status --branch` 为准，工作树无未跟踪文件。
 - 基线：`89180ee`
 - 当前未跟踪文件：无
 - 历史副本：`s1-phase-c`、`s1-flash-lab` 未修改
@@ -45,6 +45,7 @@ python -B research/probes/s1_verify_repo.py links
 
 ```text
 322 passed, 26 subtests passed
+QEMU HostCore / VIN: 22 passed
 Unmet targets: 0
 links: PASS
 ```
