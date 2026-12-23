@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 import json
 from pathlib import Path
-import resource
+import os
 import sys
 from types import ModuleType
 
@@ -66,8 +66,22 @@ def execute(plugin, source, snapshots, output_limit=MAX_REPORT):
 
 def main():
     try:
-        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-        resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+        if os.name == "nt":
+            # Keep the handle alive until the worker exits. Fail closed if
+            # pywin32 is unavailable or the job cannot be assigned.
+            import win32api
+            import win32job
+            job = win32job.CreateJobObject(None, "")
+            kind = win32job.JobObjectExtendedLimitInformation
+            limits = win32job.QueryInformationJobObject(job, kind)
+            limits["BasicLimitInformation"]["LimitFlags"] |= win32job.JOB_OBJECT_LIMIT_PROCESS_MEMORY
+            limits["ProcessMemoryLimit"] = 256 << 20
+            win32job.SetInformationJobObject(job, kind, limits)
+            win32job.AssignProcessToJobObject(job, win32api.GetCurrentProcess())
+        else:
+            import resource
+            resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+            resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
         request = sys.stdin.buffer.read(MAX_REQUEST + 1)
         if len(request) > MAX_REQUEST:
             raise ValueError("request exceeds byte limit")

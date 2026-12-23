@@ -13,7 +13,7 @@ import unittest
 from PIL import Image
 
 import s1_re_index as index
-from .test_osd_sd_input import QemuBoardTestCase, checked, qemu_flags
+from .test_osd_sd_input import QemuBoardTestCase, check_object, checked, host_library, qemu_flags
 
 
 SOURCE = Path(__file__).resolve().with_name("mc892_jpeg_cdu.c")
@@ -38,13 +38,13 @@ IRQ = C.CFUNCTYPE(None, C.c_void_p, C.c_uint, C.c_bool)
 class JPEGCDUTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-jpeg-host-")
+        tmp = tempfile.TemporaryDirectory(prefix="mc892-jpeg-host-")
         cls.addClassCleanup(tmp.cleanup)
         work = Path(tmp.name)
         output = work / "mc892_jpeg_cdu.so"
         checked(["gcc", *WARNINGS, "-DMC892_STANDALONE", "-shared", "-fPIC",
                  SOURCE, "-o", output, "-ljpeg"], work)
-        library = C.CDLL(str(output))
+        library = host_library(cls, output)
         ptr, u32, u64 = C.c_void_p, C.c_uint32, C.c_uint64
         cls.api = {}
         for name, result, *args in (
@@ -335,12 +335,12 @@ class QemuJPEGCDUTests(unittest.TestCase):
                 path = Path(flags[i + 1])
                 if path.is_relative_to(original):
                     flags[i + 1] = str(root / path.relative_to(original))
-        with tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-jpeg-qemu-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="mc892-jpeg-qemu-") as tmp:
             work = Path(tmp)
             obj = work / "mc892_jpeg_cdu.o"
             checked(["gcc", *WARNINGS, *flags, "-c", SOURCE,
                      "-o", obj], work)
-            self.assertEqual(obj.read_bytes()[:4], b"\x7fELF")
+            check_object(self, obj)
 
     def test_header_windows_are_registered_without_overlap(self):
         definitions = {parts[1]: parts[2] for line in SOURCE.with_suffix(".h").read_text().splitlines()

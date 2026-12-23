@@ -112,6 +112,12 @@ def measure(wav, *, streamed=False):
     return dict(sample_rate_hz=rate, sample_frames=frames, channels=channels, channel_delay_ms=delay)
 
 
+class _WavePipe:
+    """Expose only read: Windows pipe handles can falsely report seekable()."""
+    def __init__(self, pipe):
+        self.read = pipe.read
+
+
 def analyze(path):
     if path.suffix.lower() == ".wav":
         with wave.open(str(path), "rb") as wav:
@@ -125,7 +131,7 @@ def analyze(path):
     with TemporaryFile() as stderr, subprocess.Popen(command, stdout=subprocess.PIPE, stderr=stderr) as run:
         problem = None
         try:
-            with wave.open(run.stdout, "rb") as wav:
+            with wave.open(_WavePipe(run.stdout), "rb") as wav:
                 result = measure(wav, streamed=True)
         except (EOFError, ValueError, wave.Error) as error:
             problem = error

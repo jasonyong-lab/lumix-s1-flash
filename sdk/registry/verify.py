@@ -8,6 +8,8 @@ import stat
 import struct
 from zipfile import ZipFile
 
+# Python creates non-inheritable descriptors on Windows as well.
+READ_FLAGS = os.O_RDONLY | (os.O_BINARY if os.name == "nt" else os.O_NONBLOCK | os.O_CLOEXEC)
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent
 MEMBER_SHA256 = "1c54dd84bddb4ebf041713eb47a1d37b6996162479055153a4699459b21ee0bd"
@@ -58,7 +60,7 @@ def check_firmware(path):
             digest.update(chunk)
         require(count == MEMBER_BYTES and digest.hexdigest() == MEMBER_SHA256, "firmware fingerprint mismatch")
 
-    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+    fd = os.open(path, READ_FLAGS)
     with os.fdopen(fd, "rb") as source:
         info = os.fstat(source.fileno())
         require(stat.S_ISREG(info.st_mode) and info.st_size <= MEMBER_BYTES + (2 << 20),

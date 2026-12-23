@@ -21,7 +21,7 @@ def invoke(root, *args):
 
 class TempWorkspace(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(prefix="mc892-p6h-", dir="/tmp")
+        temp = tempfile.TemporaryDirectory(prefix="mc892-p6h-")
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
 

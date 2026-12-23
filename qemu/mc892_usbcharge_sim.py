@@ -164,7 +164,8 @@ def run_connection(peer, device, control_fd=None, *, record_wire=None):
                             peer.sendall(reply)
                             completed_tx += len(reply)
                         continue
-                    data = os.read(control_fd, 256)
+                    data = (control_fd.recv(256) if isinstance(control_fd, socket.socket)
+                            else os.read(control_fd, 256))
                     if not data:
                         selector.unregister(control_fd)
                         continue

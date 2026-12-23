@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 import s1_re_index as index
-from .test_osd_sd_input import QemuBoardTestCase, checked, qemu_flags
+from .test_osd_sd_input import QemuBoardTestCase, check_object, checked, host_library, qemu_flags
 
 SOURCE = Path(__file__).resolve().with_name("mc892_wifi_sdio.c")
 BUILD = Path("/home/user/github-project/lumix/s1/build/mc892-phase6-final")
@@ -58,13 +58,13 @@ def stp_wmt_packet(payload):
 class WifiSDIOTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-wifi-host-")
+        tmp = tempfile.TemporaryDirectory(prefix="mc892-wifi-host-")
         cls.addClassCleanup(tmp.cleanup)
         work = Path(tmp.name)
         output = work / "mc892_wifi_sdio.so"
         checked(["gcc", *WARNINGS, "-DMC892_STANDALONE", "-shared", "-fPIC",
                  SOURCE, "-o", output], work)
-        cls.lib = C.CDLL(str(output))
+        cls.lib = host_library(cls, output)
         cls.api = {}
         ptr, u32, u64 = C.c_void_p, C.c_uint32, C.c_uint64
         for name, result, *args in (
@@ -600,11 +600,11 @@ class QemuWifiSDIOTests(unittest.TestCase):
         for i, flag in enumerate(flags[:-1]):
             if flag == "-isystem" and (path := Path(flags[i + 1])).is_relative_to(original):
                 flags[i + 1] = str(root / path.relative_to(original))
-        with tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-wifi-qemu-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="mc892-wifi-qemu-") as tmp:
             work = Path(tmp)
             obj = work / "mc892_wifi_sdio.o"
             checked(["gcc", *WARNINGS, *flags, "-c", SOURCE, "-o", obj], work)
-            self.assertEqual(obj.read_bytes()[:4], b"\x7fELF")
+            check_object(self, obj)
 
 
 class QemuWifiSDIOBoardTests(QemuBoardTestCase):

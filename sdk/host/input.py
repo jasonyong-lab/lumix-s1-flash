@@ -6,6 +6,8 @@ import os
 import stat
 from types import MappingProxyType
 
+# Python creates non-inheritable descriptors on Windows as well.
+READ_FLAGS = os.O_RDONLY | (os.O_BINARY if os.name == "nt" else os.O_NONBLOCK | os.O_CLOEXEC)
 MAX_INPUT = 16 << 20
 MAX_SNAPSHOTS = 64
 UNKNOWN = "UNKNOWN"
@@ -13,7 +15,7 @@ PROVENANCE_FLAGS = ("debugger_memory_writes", "guest_code_injected")
 
 
 def read_bytes(path, limit=MAX_INPUT):
-    flags = os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC
+    flags = READ_FLAGS
     with os.fdopen(os.open(path, flags), "rb") as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
@@ -91,7 +93,7 @@ def load_snapshot(path, events_path, firmware):
     check_provenance(doc, firmware)
     provenance = "DECLARED_READ_ONLY" if all(doc.get(k) is False for k in PROVENANCE_FLAGS) else UNKNOWN
     if events_path is not None:
-        with os.fdopen(os.open(events_path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC), "rb") as stream:
+        with os.fdopen(os.open(events_path, READ_FLAGS), "rb") as stream:
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                 raise ValueError("observer events must be a regular file")
             line = stream.readline(65537)

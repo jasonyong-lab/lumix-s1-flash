@@ -3,7 +3,7 @@
 import argparse
 import json
 import math
-import socket
+from qemu.local_socket import connect
 import subprocess
 import sys
 import tempfile
@@ -40,9 +40,7 @@ def capture_snapshots(
     with tempfile.TemporaryDirectory(prefix=".qmp-snapshot-", dir=output.parent) as directory:
         staging = Path(directory) / "snapshots"
         staging.mkdir()
-        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
-            peer.settimeout(timeout)
-            peer.connect(str(qmp_socket))
+        with connect(qmp_socket, timeout) as peer:
             with peer.makefile("rwb") as stream:
                 qmp = QMP(stream)
                 for profile, filename in STATES:
@@ -73,7 +71,7 @@ def main(argv=None):
     offline = subparsers.add_parser("offline", help="analyze three existing files")
     add_offline_arguments(offline)
 
-    capture = subparsers.add_parser("capture", help="save three snapshots over a UNIX QMP socket")
+    capture = subparsers.add_parser("capture", help="save three snapshots over a Unix or tcp:127.0.0.1:PORT QMP socket")
     capture.add_argument("--socket", type=Path, required=True)
     capture.add_argument("--address", type=lambda value: int(value, 0), required=True)
     capture.add_argument("--size", type=lambda value: int(value, 0), required=True)
@@ -107,7 +105,7 @@ def main(argv=None):
             args.socket, args.output_dir, address=args.address, size=args.size,
             apply_profile=apply_profile, wait_for_steady=wait_for_steady, timeout=args.timeout,
         )
-        print(json.dumps([str(path) for path in paths], indent=2))
+        print(json.dumps([path.as_posix() for path in paths], indent=2))
     except (EOFError, OSError, QMPError, ValueError, subprocess.SubprocessError) as error:
         parser.error(str(error))
 

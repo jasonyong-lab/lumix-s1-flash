@@ -202,6 +202,17 @@ class IsolatedCortexA7Tests(PluginFixtures):
         super().setUpClass()
         qemu = Path(os.environ.get("MC892_RUNTIME_QEMU", DEFAULT_QEMU)).resolve(strict=True)
         command = command_line(qemu, paused=True)
+        qmp_address, gdb_address = cls.work / "qmp.sock", cls.work / "gdb.sock"
+        if os.name == "nt":
+            import socket
+            # Only the synthetic VM uses loopback. Keep retail runs on Unix.
+            with socket.socket() as monitor, socket.socket() as debugger:
+                monitor.bind(("127.0.0.1", 0))
+                debugger.bind(("127.0.0.1", 0))
+                qmp_address = f"tcp:127.0.0.1:{monitor.getsockname()[1]}"
+                gdb_address = f"tcp:127.0.0.1:{debugger.getsockname()[1]}"
+                command[command.index("-qmp") + 1] = qmp_address + ",server=on,wait=off"
+                command[command.index("-gdb") + 1] = gdb_address + ",server=on,wait=off"
         log = (cls.work / "qemu.log").open("wb")
         cls.addClassCleanup(log.close)
         proc = subprocess.Popen(command, cwd=cls.work, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
@@ -214,9 +225,9 @@ class IsolatedCortexA7Tests(PluginFixtures):
         cls.addClassCleanup(reap)
         stack = ExitStack()
         cls.addClassCleanup(stack.close)
-        peer = stack.enter_context(_connect(cls.work / "qmp.sock", proc))
+        peer = stack.enter_context(_connect(qmp_address, proc))
         cls.qmp = QMP(stack.enter_context(peer.makefile("rwb")))
-        cls.rsp = RSP(stack.enter_context(_connect(cls.work / "gdb.sock", proc)))
+        cls.rsp = RSP(stack.enter_context(_connect(gdb_address, proc)))
         cls.rsp.call("?")
         cls.rsp.register_map()
         cls.enable_fixture_mmu()

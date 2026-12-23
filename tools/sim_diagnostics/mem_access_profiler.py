@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 
-TEMP_DIR = Path("/tmp/sim_diag")
+TEMP_DIR = Path(tempfile.gettempdir()) / "sim_diag"
 GDB_CANDIDATES = ("gdb-multiarch", "arm-none-eabi-gdb", "gdb")
 MODES = ("watch", "rwatch", "awatch")
 SAMPLE_START = re.compile(
@@ -93,20 +93,29 @@ def summarize_samples(samples: list) -> dict:
 def run_gdb(gdb: str, script: str, timeout: float) -> tuple:
     TEMP_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        mode="w", encoding="ascii", dir=TEMP_DIR, prefix="profile-", suffix=".gdb"
+        mode="w", encoding="ascii", dir=TEMP_DIR, prefix="profile-", suffix=".gdb",
+        delete=False,
     ) as commands:
-        commands.write(script)
-        commands.flush()
         try:
-            process = subprocess.run(
-                [gdb, "--nx", "--batch", "-x", commands.name],
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
-            )
-            return process.stdout, process.returncode, False
-        except subprocess.TimeoutExpired as exc:
-            return exc.output or b"", None, True
-        except OSError as exc:
-            return f"{exc}\n".encode("utf-8", errors="replace"), None, False
+            commands.write(script)
+            commands.close()
+            return _run_script(gdb, commands.name, timeout)
+        finally:
+            commands.close()
+            Path(commands.name).unlink(missing_ok=True)
+
+
+def _run_script(gdb, path, timeout):
+    try:
+        process = subprocess.run(
+            [gdb, "--nx", "--batch", "-x", path],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
+        )
+        return process.stdout, process.returncode, False
+    except subprocess.TimeoutExpired as exc:
+        return exc.output or b"", None, True
+    except OSError as exc:
+        return f"{exc}\n".encode("utf-8", errors="replace"), None, False
 
 
 def parse_address(value: str) -> int:

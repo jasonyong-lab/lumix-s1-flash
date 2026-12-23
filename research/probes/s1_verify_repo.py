@@ -678,6 +678,8 @@ def tests(root, filters, dry_run, qemu_build, board_qemu):
     missing = [pattern for pattern, valid in matched.items() if not valid]
     suites = []
     env = os.environ | {"PYTHON_COLORS": "0", "NO_COLOR": "1"}
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [
+        str(root / "research" / "probes"), env.get("PYTHONPATH")]))
     for flag, value in (("MC892_QEMU_BUILD", qemu_build), ("MC892_BOARD_QEMU", board_qemu)):
         if value is not None:
             env[flag] = str(value.resolve())

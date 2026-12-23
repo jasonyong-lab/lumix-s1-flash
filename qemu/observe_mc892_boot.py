@@ -1611,13 +1611,13 @@ def _connect(path, process, timeout=8):
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError("QEMU exited before its GDB socket became ready")
-        client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        client.settimeout(5)
+        if __package__:
+            from .local_socket import connect
+        else:
+            from local_socket import connect
         try:
-            client.connect(str(path))
-            return client
+            return connect(path)
         except (FileNotFoundError, ConnectionRefusedError):
-            client.close()
             time.sleep(0.04)
     raise TimeoutError("timed out waiting for QEMU's GDB socket")
 

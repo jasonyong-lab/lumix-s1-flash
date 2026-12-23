@@ -28,6 +28,7 @@ SOURCES = [HERE / "mc892_osd_gpu.c", HERE / "mc892_sd_input.c"]
 if not __package__:
     sys.path.insert(0, str(HERE.parent))
 import s1_dmp_gpu as dmp
+from qemu.local_socket import endpoint
 from qemu.fixtures.dmp_t4a1c import CAPTURE_SHA256, capture_path
 
 DMP_TARGET = 0x08CBE800
@@ -641,6 +642,33 @@ int main(int argc, char **argv)
 """
 
 
+def host_library(case, path):
+    """Load a temporary host build and release it before directory cleanup."""
+    import ctypes
+    if os.name == "nt":
+        import _ctypes
+        import shutil
+        # Resolve runtime DLLs from the same directory as the host compiler.
+        with os.add_dll_directory(str(Path(shutil.which("gcc")).parent)):
+            library = ctypes.CDLL(str(path))
+        case.addClassCleanup(_ctypes.FreeLibrary, library._handle)
+        return library
+    return ctypes.CDLL(str(path))
+
+
+def check_object(case, path):
+    data = path.read_bytes()
+    if os.name == "nt":
+        # MinGW x86-64 COFF: machine type, section count, optional header size.
+        case.assertEqual(data[:2], b"\x64\x86")
+        sections = int.from_bytes(data[2:4], "little")
+        case.assertGreater(sections, 0)
+        case.assertEqual(data[16:18], b"\x00\x00")
+        case.assertGreaterEqual(len(data), 20 + 40 * sections)
+    else:
+        case.assertEqual(data[:4], b"\x7fELF")
+
+
 def checked(args, cwd, stdin=None):
     run = subprocess.run(args, cwd=cwd, text=True, input=stdin, capture_output=True,
                          env={**os.environ, "TMPDIR": str(cwd)}, timeout=45)
@@ -652,7 +680,7 @@ def checked(args, cwd, stdin=None):
 class HostCoreTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-core-")
+        cls.tmp = tempfile.TemporaryDirectory(prefix="mc892-core-")
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.work = Path(cls.tmp.name)
         cls.exe = cls.work / "core"
@@ -908,7 +936,7 @@ class QemuSyntaxTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.flags = qemu_flags(qemu_build_root())
-        cls.tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-syntax-")
+        cls.tmp = tempfile.TemporaryDirectory(prefix="mc892-syntax-")
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.work = Path(cls.tmp.name)
 
@@ -954,11 +982,19 @@ class QemuBoardTestCase(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
         self.qmp_socket = self.work / "qm"
+        qt, qm = "unix:qt", "unix:qm"
+        if os.name == "nt":
+            with socket.socket() as test, socket.socket() as monitor:
+                test.bind(("127.0.0.1", 0))
+                monitor.bind(("127.0.0.1", 0))
+                qt = f"tcp:127.0.0.1:{test.getsockname()[1]}"
+                qm = self.qmp_socket = f"tcp:127.0.0.1:{monitor.getsockname()[1]}"
+        family, target = endpoint(qt if os.name == "nt" else self.work / "qt")
         errors = self.work / "qemu.log"
         with errors.open("wb") as log:
             proc = subprocess.Popen([self.qemu, "-M", self.machine, "-accel", "qtest",
                  "-nodefaults", "-display", "none", "-qtest-log", os.devnull,
-                 "-qtest", "unix:qt,server=on,wait=off", "-qmp", "unix:qm,server=on,wait=off"],
+                 "-qtest", qt + ",server=on,wait=off", "-qmp", qm + ",server=on,wait=off"],
                 cwd=self.work, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
 
         def stop():
@@ -971,15 +1007,16 @@ class QemuBoardTestCase(unittest.TestCase):
                     proc.wait(timeout=4)
 
         self.addCleanup(stop)
-        self.peer = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.addCleanup(self.peer.close)
-        self.peer.settimeout(5)
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline and proc.poll() is None:
+            self.peer = socket.socket(family, socket.SOCK_STREAM)
+            self.peer.settimeout(5)
             try:
-                self.peer.connect(os.fspath(self.work / "qt"))
+                self.peer.connect(target)
+                self.addCleanup(self.peer.close)
                 break
             except (FileNotFoundError, ConnectionRefusedError):
+                self.peer.close()
                 time.sleep(0.025)
         else:
             self.fail(f"QEMU qtest socket unavailable, exit={proc.poll()}\n{errors.read_text()}")
@@ -1462,7 +1499,7 @@ class QemuBoardTests(QemuBoardTestCase):
 
 class ScreenTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-screen-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="mc892-screen-")
         self.addCleanup(self.tmp.cleanup)
         self.work = Path(self.tmp.name)
 
@@ -1615,8 +1652,11 @@ class ScreenTests(unittest.TestCase):
                 stream.write(json.dumps({**reply, "id": cmd["id"]}).encode() + b"\r\n")
                 stream.flush()
 
-        with socket.socket(socket.AF_UNIX) as listener, ThreadPoolExecutor(1) as pool:
-            listener.bind(str(path))
+        unix = hasattr(socket, "AF_UNIX")
+        with socket.socket(socket.AF_UNIX if unix else socket.AF_INET) as listener, ThreadPoolExecutor(1) as pool:
+            listener.bind(str(path) if unix else ("127.0.0.1", 0))
+            if not unix:
+                path = f"tcp:127.0.0.1:{listener.getsockname()[1]}"
             listener.listen(1)
             listener.settimeout(4)
             for reject in (False, True):

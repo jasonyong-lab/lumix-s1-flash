@@ -14,6 +14,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research' / 'probes'))
 
+from qemu.local_socket import connect
 from s1_input_map import (
     ADC_CHANNELS as CHANNELS, ADC_KEYS, DRIVE_ADC, DRIVE_DIAL_SAMPLES,
     GPIO_PADS as PADS, MODE_DIAL_SAMPLES, PAD_KEYS, SELECTOR_ADC,
@@ -224,9 +225,7 @@ def qmp_exchange(stream, request, reply_limit=65536):
 
 
 def send_control(address, request, *, reply_limit=65536):
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as peer:
-        peer.settimeout(5)
-        peer.connect(os.fspath(address))
+    with connect(address) as peer:
         with peer.makefile("rwb") as stream:
             if "QMP" not in qmp_read(stream):
                 raise ValueError("missing QMP greeting")

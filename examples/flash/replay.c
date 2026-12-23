@@ -2,6 +2,11 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#include <sys/stat.h>
+#endif
 #include <string.h>
 #include "flash_panel.h"
 
@@ -49,7 +54,16 @@ int main(int argc, char **argv)
     check(FT_RECORD, "RAW JPG");
     check(FT_FIRST, "50");
     check(FT_GAPS, "200/210");
+#ifdef _WIN32
+    /* Older MinGW runtimes reject C11 fopen mode x. Keep exclusive creation. */
+    int fd = _open(argv[1], _O_BINARY | _O_WRONLY | _O_CREAT | _O_EXCL,
+                   _S_IREAD | _S_IWRITE);
+    if (fd < 0) return 3;
+    FILE *out = _fdopen(fd, "wb");
+    if (!out) _close(fd);
+#else
     FILE *out = fopen(argv[1], "wbx");
+#endif
     if (!out) return 3;
     size_t size = offsetof(struct ft_buffer, events) + g_flash_trace.count * sizeof(struct ft_record);
     if (fwrite(&g_flash_trace, 1, size, out) != size || fclose(out)) return 4;

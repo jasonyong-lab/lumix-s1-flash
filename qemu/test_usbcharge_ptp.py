@@ -192,6 +192,7 @@ class USBChargeTests(unittest.TestCase):
         self.assertEqual(set(rows[0]), {"time_ns", "event", "opcode", "rx_bytes", "tx_bytes"})
         self.assertEqual(rows[-1]["partial_rx_bytes"], 1)
 
+    @unittest.skipUnless(hasattr(socket, "AF_UNIX"), "requires Unix socket path ownership and POSIX pipes")
     def test_unix_socket_end_to_end_with_live_notification(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "charge.sock"
@@ -227,6 +228,26 @@ class USBChargeTests(unittest.TestCase):
             finally:
                 os.close(control_read)
                 os.close(control_write)
+
+    def test_live_notification_over_socketpair(self):
+        host, device = socket.socketpair()
+        reader, writer = socket.socketpair()
+        rows = []
+        with host, device, reader, writer, ThreadPoolExecutor(1) as pool:
+            host.settimeout(3)
+            task = pool.submit(usb.run_connection, device, usb.USBCharge(record=rows.append), reader)
+            try:
+                host.sendall(bytes.fromhex("03 00 00 00 0c 00 00 00"))
+                self.assertEqual(recv_exact(host, 12), bytes.fromhex("03 00 02 00 00 0c 00 00 00 00 00 00"))
+                writer.sendall(b"31 a5\n")
+                self.assertEqual(recv_exact(host, 2), bytes.fromhex("31 a5"))
+                host.sendall(bytes.fromhex("31 00 00 00 10 00 00 00"))
+                self.assertEqual(recv_exact(host, 1), b"\x10")
+            finally:
+                host.shutdown(socket.SHUT_WR)
+                task.result(timeout=3)
+        self.assertEqual([r["event"] for r in rows],
+                         ["command", "command", "notification", "notification_reply", "command", "disconnect"])
 
     def test_socket_receipt_counts_bytes_delivered_and_partial_request(self):
         host, peer = socket.socketpair()
@@ -435,8 +456,15 @@ class PTPTests(unittest.TestCase):
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         ) as mock:
             try:
-                self.assertTrue(select.select([mock.stdout], [], [], 5)[0], "mock did not announce its port")
-                announcement = json.loads(os.read(mock.stdout.fileno(), 512))
+                # Windows select() accepts sockets only. The mock also has a
+                # bounded accept timeout so the reader cannot outlive it.
+                with ThreadPoolExecutor(1) as reader:
+                    line = reader.submit(mock.stdout.readline)
+                    try:
+                        announcement = json.loads(line.result(timeout=5))
+                    except TimeoutError:
+                        mock.kill()
+                        raise
                 self.assertEqual(announcement["mode"], "mock")
                 self.assertGreater(announcement["port"], 0)
                 probe = subprocess.run(

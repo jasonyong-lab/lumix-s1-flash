@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from struct import Struct
 import subprocess
-from tempfile import NamedTemporaryFile
+from tempfile import TemporaryDirectory
 
 from ram_xref_indexer import Window
 
@@ -169,12 +169,12 @@ def disassemble_thumb(data, base_addr, start, end, scratch_dir):
     """Disassemble a half-open window with objdump and remove its temporary blob."""
     if not (base_addr <= start < end <= base_addr + len(data) and start % 2 == 0):
         raise ValueError("invalid disassembly bounds")
-    with NamedTemporaryFile(dir=scratch_dir, suffix=".bin") as blob:
-        blob.write(data[start - base_addr:end - base_addr])
-        blob.flush()
+    with TemporaryDirectory(dir=scratch_dir) as directory:
+        blob = Path(directory) / "window.bin"
+        blob.write_bytes(data[start - base_addr:end - base_addr])
         result = subprocess.run(
             ["arm-none-eabi-objdump", "-D", "-b", "binary", "-m", "arm", "-M", "force-thumb",
-             f"--adjust-vma={start:#x}", blob.name],
+             f"--adjust-vma={start:#x}", str(blob)],
             check=True, capture_output=True, text=True,
         )
     return result.stdout

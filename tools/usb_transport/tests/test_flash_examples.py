@@ -20,6 +20,11 @@ def test_firmware_round_trip(tmp_path):
         "examples/flash/replay.c", "-o", exe)
     trace = tmp_path / "synthetic.s1ft"
     run(exe, trace)
+    original = trace.read_bytes()
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        run(exe, trace)
+    assert error.value.returncode == 3
+    assert trace.read_bytes() == original
     rep = json.loads(run(sys.executable, "tools/usb_transport/flash_trace.py", trace))["runs"][0]
     assert rep["full_to_first_cdu"] == 50 and rep["unit"] == "ticks"
     assert rep["cdu_gaps"] == [200, 210] and rep["actual_fps"] is None

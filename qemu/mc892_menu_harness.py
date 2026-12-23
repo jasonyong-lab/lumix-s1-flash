@@ -15,6 +15,7 @@ if not __package__:
 
 from qemu.mc892_screen import BPP, DISPLAY, INPUT, MENU_KEYS, export_frame, rgb_row
 from qemu.observe_mc892_boot import QMP
+from qemu.local_socket import connect
 from s1_input_map import ADC_KEYS
 
 
@@ -97,9 +98,7 @@ def main():
     parser.add_argument("png", type=Path)
     args = parser.parse_args()
     try:
-        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            client.settimeout(5)
-            client.connect(str(args.socket))
+        with connect(args.socket) as client:
             with client.makefile("rwb") as stream:
                 stats = capture_frame(QMP(stream), args.png, args.background,
                                       threshold=args.threshold, fmt=args.format, repeat=args.repeat)

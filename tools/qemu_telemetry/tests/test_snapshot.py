@@ -48,15 +48,17 @@ def test_qmp_snapshot_sequence_and_atomic_publication(tmp_path, monkeypatch, fai
 
     def capture():
         return capture_snapshots(
-            "qmp.sock", output, address=0x81000000, size=12,
+            address_arg, output, address=0x81000000, size=12,
             apply_profile=lambda profile: history.append(("apply", profile)),
             wait_for_steady=lambda profile: history.append(("steady", profile)),
             timeout=3,
         )
 
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+    unix = hasattr(socket, "AF_UNIX")
+    with socket.socket(socket.AF_UNIX if unix else socket.AF_INET) as listener:
         listener.settimeout(3)
-        listener.bind("qmp.sock")
+        listener.bind("qmp.sock" if unix else ("127.0.0.1", 0))
+        address_arg = "qmp.sock" if unix else f"tcp:127.0.0.1:{listener.getsockname()[1]}"
         listener.listen()
         with ThreadPoolExecutor(max_workers=1) as executor:
             server = executor.submit(serve, listener)

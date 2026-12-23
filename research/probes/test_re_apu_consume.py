@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-import resource
 import socket
 import struct
 import subprocess
@@ -296,9 +295,11 @@ def dispatch_probe(code):
 class RetailConsume(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        limits = resource.getrlimit(resource.RLIMIT_CORE)
-        resource.setrlimit(resource.RLIMIT_CORE, (0, limits[1]))
-        cls.addClassCleanup(resource.setrlimit, resource.RLIMIT_CORE, limits)
+        if os.name == "posix":
+            import resource
+            limits = resource.getrlimit(resource.RLIMIT_CORE)
+            resource.setrlimit(resource.RLIMIT_CORE, (0, limits[1]))
+            cls.addClassCleanup(resource.setrlimit, resource.RLIMIT_CORE, limits)
         cls.parts, _ = coproc.read_segments(coproc.stock.default_firmware(),
                                             coproc.stock.DEFAULT_KEY_FILE,
                                             names=("apu0_code_i", "apu0_data_i"))

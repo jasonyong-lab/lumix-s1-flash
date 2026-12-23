@@ -12,7 +12,7 @@ from unittest.mock import Mock, call
 from . import mc892_usb_host as usb
 from .mc892_ptp_bridge import device_info_fixture
 from .mc892_ptp_peer import decode_usb_container, encode_usb_container
-from .test_osd_sd_input import QemuBoardTestCase, checked, qemu_flags
+from .test_osd_sd_input import QemuBoardTestCase, check_object, checked, host_library, qemu_flags
 
 
 SOURCE = Path(__file__).resolve().with_name("mc892_dwc3.c")
@@ -46,7 +46,7 @@ def trb_address(ep):
 class Dwc3DeviceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-dwc3-host-")
+        tmp = tempfile.TemporaryDirectory(prefix="mc892-dwc3-host-")
         cls.addClassCleanup(tmp.cleanup)
         cwd = Path(tmp.name)
         lib = cwd / "mc892_dwc3.so"
@@ -54,7 +54,7 @@ class Dwc3DeviceTests(unittest.TestCase):
             "gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DMC892_STANDALONE",
             "-shared", "-fPIC", SOURCE, "-o", lib,
         ], cwd)
-        cls.lib = C.CDLL(str(lib))
+        cls.lib = host_library(cls, lib)
         ptr, u32, u64, size = C.c_void_p, C.c_uint32, C.c_uint64, C.c_size_t
         signatures = {
             "new": (ptr, DMA, IRQ, ptr),
@@ -725,10 +725,9 @@ class QemuDwc3BoardTests(QemuBoardTestCase):
         self.assertEqual(self.state(), initial)
 
     def usb_host(self):
-        peer = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        from .local_socket import connect
+        peer = connect(self.qmp_socket)
         self.addCleanup(peer.close)
-        peer.settimeout(5)
-        peer.connect(os.fspath(self.qmp_socket))
         stream = peer.makefile("rwb")
         self.addCleanup(stream.close)
         return usb.USBHost(usb.QMP(stream).command)
@@ -922,7 +921,7 @@ class USBHostTests(unittest.TestCase):
 class QemuDwc3CompileTests(unittest.TestCase):
     def test_qemu_8_2_2_object_has_no_warnings(self):
         root = Path(os.environ.get("MC892_QEMU_BUILD", QEMU_BUILD))
-        with tempfile.TemporaryDirectory(dir="/tmp", prefix="mc892-dwc3-qemu-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="mc892-dwc3-qemu-") as tmp:
             work = Path(tmp)
             obj = work / "mc892_dwc3.o"
             checked([
@@ -930,7 +929,7 @@ class QemuDwc3CompileTests(unittest.TestCase):
                 "-Wmissing-prototypes", "-Wstrict-prototypes", "-Wredundant-decls",
                 *qemu_flags(root), "-c", SOURCE, "-o", obj,
             ], work)
-            self.assertEqual(obj.read_bytes()[:4], b"\x7fELF")
+            check_object(self, obj)
 
 
 if __name__ == "__main__":
