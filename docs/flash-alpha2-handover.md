@@ -27,6 +27,7 @@
 - `tools/usb_transport/tests/test_flash_policy_properties.py`
 - `tools/usb_transport/tests/test_flash_frame_identity.py`
 - `tools/usb_transport/tests/test_flash_timebase.py`
+- `tools/usb_transport/tests/test_flash_budget_counterexamples.py`
 - `.github/workflows/flash.yml`
 - `examples/flash/abcd.json`
 - `examples/flash/replay.c`
@@ -57,7 +58,7 @@ python -B ..\00-交接\alpha2_probe.py --strict
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
 - ARM：`text=29204`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29204 B。
 - SHA-256：`a61e1e7e57def6dfe81d1f16024587568ad8e48ee4a3cf7f007232f896a20b61`。
-- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`（18 项属性测试）、`frame_identity.py` + `test_flash_frame_identity.py`（12 项帧身份测试）与 `timebase.py` + `test_flash_timebase.py`（8 项时基注入测试）；三者均已加入 CI 门禁清单。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
+- 2026-12-23 夜间增量：新增 `test_flash_policy_properties.py`（18 项属性测试）、`frame_identity.py` + `test_flash_frame_identity.py`（12 项帧身份测试）与 `timebase.py` + `test_flash_timebase.py`（8 项时基注入测试）与 `test_flash_budget_counterexamples.py`（8 项背压/GN 反例测试，证明单一"每秒张数"指标会混淆存储背压、物理闪光与机身窗口）；四者均已加入 CI 门禁清单。本轮 flash 门禁集合 116 passed。Windows 本机缺 `make`、`arm-none-eabi-gcc`、`qemu-system-arm`，全仓收集受 Unix-only 依赖阻断，Linux CI 侧尚需复跑。
 - replay 示例、S1FT v1 解码、v2 解码、预遍反例、缩略图、溢出、停止竞争、模式事件均已进入正式测试。
 - 严格分组对数值类型规范化；不同控制域使用同一 `pair_id` 时分别成为独立组，不会交叉配对或误报重复组别。
 
