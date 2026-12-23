@@ -53,9 +53,13 @@ def qemu_board():
     return path if path.is_file() else None
 
 
-@pytest.mark.skipif(qemu_board() is None, reason="MC892 QEMU board build not present")
-@pytest.mark.skipif(not BIN.is_file(), reason="Stage-2 binary not built")
-class FlashTraceBoardTests(unittest.TestCase):
+class BoardHarness:
+    """Board plumbing shared with other modules; holds no test methods.
+
+    Kept out of the TestCase so a module that only needs the plumbing does not
+    re-collect (and re-run) the cases defined here.
+    """
+
     @classmethod
     def setUpClass(cls):
         cls.qemu = qemu_board()
@@ -63,9 +67,13 @@ class FlashTraceBoardTests(unittest.TestCase):
         if len(cls.image) > 48980:
             raise AssertionError("Stage-2 image exceeds the verified text budget")
         cls.syms = {}
+        cls.symbol_sizes = {}
         for line in SYMS.read_text().splitlines():
             fields = line.split()
             cls.syms[fields[-1]] = int(fields[0], 16)
+            # `nm -n -S` prints "<addr> <size> <type> <name>".
+            if len(fields) == 4:
+                cls.symbol_sizes[fields[-1]] = int(fields[1], 16)
         cls.proc = None
 
     # -- board lifecycle ------------------------------------------------
@@ -174,6 +182,11 @@ class FlashTraceBoardTests(unittest.TestCase):
         self.assertEqual(version, 2)
 
     # -- cases ---------------------------------------------------------
+
+
+@pytest.mark.skipif(qemu_board() is None, reason="MC892 QEMU board build not present")
+@pytest.mark.skipif(not BIN.is_file(), reason="Stage-2 binary not built")
+class FlashTraceBoardTests(BoardHarness, unittest.TestCase):
     def test_board_holds_the_linked_image_and_serves_its_buffer(self):
         """The board accepts the exact BIN and answers the address query."""
         self.start_board()
