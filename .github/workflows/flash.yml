@@ -14,3 +14,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi
       - run: make -j4 -C sdk/runtime/mnt_lut_v2
       - run: python -m pytest -q tools/usb_transport/tests/test_flash_timeline.py tools/usb_transport/tests/test_flash_examples.py tools/usb_transport/tests/test_flash_trace.py tools/usb_transport/tests/test_flash_policy_properties.py tools/usb_transport/tests/test_flash_frame_identity.py tools/usb_transport/tests/test_flash_timebase.py tools/usb_transport/tests/test_flash_budget_counterexamples.py tools/usb_transport/tests/test_flash_gap_grid.py
+      # Needs the locally built mc892 board; skips cleanly when it is absent.
+      - run: python -m pytest -q qemu/test_flash_trace_board.py

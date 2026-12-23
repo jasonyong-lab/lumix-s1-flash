@@ -15,6 +15,7 @@
 - 时基注入：新增 `timebase.FixedRate`/`Frozen`/`Drift` 可替换 tick 源端口与 `sampler(source, clock)`，以确定性 host 时钟注入固定频率、冻结、漂移、回绕和高频混叠；标定不稳定时只报 ticks（`timebase_unverified`），稳定时才用 ms。
 - 松下机制对比：`docs/flash-mechanism-comparison.md` 从参考库 Luminol（S5）真实源码抽取连拍 `wait_vds`（59.94 Hz VD）、`shot_start/end` busy-wait 拆分、SP804 时基、`flash.c` 四闪光模块与键/CDU ABI，与本项目 `flash_trace`/`flash_sim`/`capture_budget`/`timebase` 逐项对比；每条标 [事实/推断/未知] 与可迁移性，只给离线假设，不含 S1 实机数据。
 - VD 网格假设评分：新增 `gap_grid.py`，对毫秒制 `cdu_gaps` 输出最近整数 VD 倍数、残差、逐间隔状态和整体分类；`analyze` 增加 `cdu_gap_grid` 加法字段，CLI 增加 `--vd-ms`/`--grid-tolerance-ms`。12 项测试覆盖精确、吸附、不对齐、混合、空输入、非法值、单 gap 不足和半 VD 容差保护。结果仅为 S5 59.94 Hz 假设评分，不是 S1 实测量。
+- QEMU 板级全链路：新增 `qemu/test_flash_trace_board.py`，把 `stage2_v2.bin` 装入 `mc892` 机器（TCG + gdbstub），直接调用真实 Thumb 入口跑 S1FT 会话/停止/导出状态机；5 项通过。此前只有 Unicorn 版本，使用替代内存图，不涉及板级 RAM 与复位路径。
 
 ## 修改文件
 
@@ -47,6 +48,7 @@
 - `docs/flash-mechanism-comparison.md`
 - `docs/flash-qemu-win-build.md`
 - `qemu/build_qemu_mc892_win.sh`
+- `qemu/test_flash_trace_board.py`
 - `docs/flash-alpha2-handover.md`
 
 ## 验证结果
