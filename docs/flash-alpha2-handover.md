@@ -63,7 +63,7 @@ python -B ..\00-交接\alpha2_probe.py --strict
 
 本轮结果：
 
-- 指定验收套件：322 passed，26 subtests passed。
+- 指定验收套件：344 passed，26 subtests passed（QEMU 板级扩展合计 60 passed）。
 - `alpha2_probe.py --strict`：`Unmet targets: 0`。
 - ARM：`text=29232`，`data=0`，`bss=108960`，`stage2_v2.bin` 大小 29236 B（`.rodata` 对齐填充 4 B）。
 - SHA-256：`146ce852833e4714aa9537f8875722d8038fa3d7370d9136ae2c29416be8364a`。
