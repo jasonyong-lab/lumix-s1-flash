@@ -63,6 +63,10 @@ class BoardHarness:
     @classmethod
     def setUpClass(cls):
         cls.qemu = qemu_board()
+        # Composition users do not inherit FlashTraceBoardTests' pytest marks.
+        # Keep their source-only checks runnable without a board or a linked image.
+        if cls.qemu is None:
+            return
         cls.image = BIN.read_bytes()
         if len(cls.image) > 48980:
             raise AssertionError("Stage-2 image exceeds the verified text budget")
@@ -78,6 +82,8 @@ class BoardHarness:
 
     # -- board lifecycle ------------------------------------------------
     def start_board(self):
+        if self.qemu is None:
+            raise unittest.SkipTest("MC892 QEMU board build not present")
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
             self.port = probe.getsockname()[1]

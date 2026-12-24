@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FLASH · DC-S1 连拍检查</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" width="28"><path fill="currentColor" d="M10 2h13L13 13h8L5 27l4-11H4z"/></svg>FLASH <span>DC-S1</span></div>
+    <nav aria-label="工作区">
+      <button id="logsTab" aria-pressed="true">拍摄记录</button>
+      <button id="jpgTab" aria-pressed="false">三张照片</button>
+      <button id="cardTab" aria-pressed="false">安装检查</button>
+    </nav>
+    <span class="local"><i></i> 本机离线处理</span>
+  </div>
+</header>
+<main>
+  <div id="alert" role="alert" hidden></div>
+  <section id="logs">
+    <div class="intro">
+      <div><h1>连拍回看</h1><p>从全按到首个 JPEG 主图候选，逐段核对机内处理时间。</p></div>
+      <div class="actions">
+        <button class="plain" id="demo">查看模拟数据</button>
+        <button class="primary" id="choose">＋　导入 .SFT</button>
+        <input id="files" type="file" multiple accept=".SFT,.sft" hidden>
+      </div>
+    </div>
+    <div id="empty" class="empty">
+      <svg viewBox="0 0 72 61" width="67" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="5" y="17" width="49" height="37" rx="5" fill="white"/><path d="M12 11h45q4 0 4 4v32 M19 5h43q5 0 5 5v31" />
+        <path d="M15 36h7l4-9 7 18 4-9h8" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h2>将插件记录拖到这里</h2>
+      <p>在相机的 FLASH 页停止记录，选择「导出到卡」。<br>把卡根目录的 FLxxxxxx.SFT 拷到电脑，可一次导入多份。</p>
+      <button class="link" id="noLog">只有照片，比较三张亮度 →</button>
+    </div>
+    <div id="workspace" hidden>
+      <aside class="panel">
+        <div class="asideHead"><strong id="listTitle">拍摄记录</strong><button id="clear" class="link">清空</button></div>
+        <div id="list"></div>
+      </aside>
+      <div id="detail"></div>
+    </div>
+    <div class="notes">
+      <p><b>TK</b> 表示相机系统时钟刻度，导入时保持原值。主图候选来自 JPEG 处理回调，不能用它判定曝光时刻、实际帧率、灯是否回电或漏闪。</p>
+      <p><b>对照方式</b> 分别拍一组 A 和 B，选择 B 记录，再指定同一场景、相同设置的 A 记录。全按一次、主图候选均为三张且数据可比时显示差值。</p>
+    </div>
+  </section>
+
+  <section id="jpg" hidden>
+    <div class="intro">
+      <div><h1>三张照片</h1><p>比较同一机位、固定曝光的三张 JPEG。无需安装插件或导出日志。</p></div>
+      <div class="actions">
+        <button class="plain" id="clearJpg" hidden>清空照片</button>
+        <button class="primary" id="chooseJpg">＋　选择三张 JPEG</button>
+        <input id="photos" type="file" multiple accept="image/jpeg,.jpg,.jpeg" hidden>
+      </div>
+    </div>
+    <div id="photoArea" aria-live="polite"></div>
+    <div class="notes">
+      <p><b>绿框范围</b> 为画面中央四分之一宽、四分之一高。浏览器将这一区域缩为 8 × 8，按 RGB 加权计算亮度参考值，范围为 0 至 255。只能在这组三张内比较。</p>
+      <p><b>解读限制</b> 曝光参数、画面移动、照片格调、环境光和遮挡都会改变数值。此处和机内 Y 的取样方法不同，请分开看。变暗时请核对原片和闪光灯状态。</p>
+    </div>
+  </section>
+  <section id="card" hidden>
+    <div class="intro">
+      <div><h1>安装前检查</h1><p>适用于已能运行 Lutista+ Core 2.3 或 2.4 的初代 DC-S1 V2.40。插件使用槽 4。</p></div>
+      <div class="actions">
+        <button class="primary" id="chooseCard">＋　选择卡上文件</button>
+        <input id="cardFiles" type="file" multiple accept=".BIN,.LST,.S1P" hidden>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>保留原有插件清单</h2>
+      <p class="summary">从同一张卡的根目录一次选中 <b>S1_DK.BIN</b>、<b>S1_PLUG.LST</b> 和所有 <b>.S1P</b>。检查器只读这些文件，不访问相机，不自动修改卡。请先备份卡上原件。</p>
+      <div id="cardStatus" aria-live="polite"></div>
+    </div>
+    <div class="notes">
+      <p><b>第一次试用</b> 在电脑上保存合并清单。相机关机、读写结束后，手动将发行包中的 FLASH.S1P 和新清单放入测试卡根目录，清单名须恰为 S1_PLUG.LST。重新启动后从「设置 → 其他 → 在线使用手册」进入 FLASH。</p>
+      <p><b>撤回</b> 关机后恢复原清单，移走本次新增的 FLASH.S1P。检查通过仅表示所选文件的格式、摘要、版本标记和槽位符合预期，无法证明机身兼容性或文件来源。旧版独立运行时不可混用。</p>
+    </div>
+    <div class="panel"><h3>本包 FLASH.S1P 的 SHA-256</h3><p class="summary hash" id="expected"></p></div>
+  </section>
+  <footer>FLASH.S1P · 0.1.1 <span>所有文件在浏览器内处理，刷新页面即可清空。</span></footer>
+</main>
+<script>/* PARSER */</script>
+<script>/* CARD */</script>
+<script>const expected = "FLASH_DIGEST";
+const simulated = /* SAMPLES */;
+/* APP */</script>
+</body>
+</html>

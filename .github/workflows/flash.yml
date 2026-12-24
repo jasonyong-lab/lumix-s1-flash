@@ -19,3 +19,28 @@ jobs:
       - run: python -m pytest -q qemu/test_flash_trace_board.py
       - run: python -m pytest -q qemu/test_vin_recorder_clock.py
       - run: python -m pytest -q qemu/test_mc892_flash_absence.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned Lutista+ Core 2.4 sources
+        uses: actions/checkout@v4
+        with:
+          repository: qh7574/s1-mod-lutista-plus
+          ref: 163abd86e7273b00b19bd986963ab252d912a342
+          path: .sdk/2.4
+          persist-credentials: false
+          sparse-checkout: |
+            firmware/abi
+            firmware/core
+      - name: Fetch pinned Lutista+ Core 2.3 sources
+        uses: actions/checkout@v4
+        with:
+          repository: qh7574/s1-mod-lutista-plus
+          ref: 3f1656d60098f7a8e3982d09e9295153ce28971a
+          path: .sdk/2.3
+          persist-credentials: false
+          sparse-checkout: |
+            firmware/abi
+            firmware/core
+      - name: Run one FLASH.S1P on both ARM Core versions
+        run: python -B plugins/flash_s1p/verify.py --sdk .sdk/2.4 --compat-sdk .sdk/2.3

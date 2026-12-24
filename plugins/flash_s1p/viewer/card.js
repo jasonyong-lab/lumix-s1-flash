@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Card preflight works on explicitly selected in-memory copies only. */
+"use strict";
+function makeCardCheck(sft,expected) {
+  const coreName="S1_DK.BIN", listName="S1_PLUG.LST", plugin="FLASH.S1P";
+  const arena=0xe50000, base=arena+4*65536;
+  const check=(ok,msg)=>{if (!ok) throw new Error(msg);};
+  const hex=bytes=>Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("");
+  async function digest(bytes) {
+    check(globalThis.crypto?.subtle,"浏览器不支持本地 SHA-256。请用新版 Chrome 或 Edge 在本机打开。");
+    return hex(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes)));
+  }
+  function parseListing(input) {
+    check(input.length<=511, "清单超过加载器的 511 字节读取上限。");
+    const raw=String.fromCharCode(...input);
+    check(!raw.includes("\0") && !/\r(?!\n)/.test(raw), "请使用 LF 或 CRLF 的纯文本清单。");
+    const files=[];
+    for (const line of raw.split(/\r?\n/)) {
+      const item=line.split("#",1)[0].replace(/^[\t ]+|[\t ]+$/g,"");
+      if (!item) continue;
+      check(/^[a-z0-9_-]{1,8}\.s1p$/i.test(item), "清单条目需为 8.3 插件文件名，首行也请检查 BOM。");
+      const name=item.toUpperCase();
+      check(!files.includes(name), "清单包含重复项 "+name);
+      files.push(name);
+    }
+    check(files.length<=16,"清单超出 16 个插件槽。");
+    return files;
+  }
+  function append(input) {
+    const suffix=new TextEncoder().encode((input.length && input[input.length-1]!==10 ? "\r\n":"")+plugin+"\r\n");
+    const out=new Uint8Array(input.length+suffix.length);
+    out.set(input); out.set(suffix,input.length);
+    check(out.length<=511,"合并后超过 511 字节，请先缩短注释。");
+    return out;
+  }
+  async function inspectImage(name,data,core) {
+    const need=(pass,message)=>check(pass,name+"　"+message);
+    need(data.length>=66,"文件过短。");
+    const view=new DataView(data.buffer,data.byteOffset,data.length);
+    const u=off=>view.getUint32(off,true);
+    const minor=view.getUint16(6,true);
+    need(u(0)===(core?0x4b443153:0x4c503153) && view.getUint16(4,true)===2 && !u(28),
+      "格式、ABI 主版本或标志不支持。");
+    const addr=u(8), entry=u(12), size=u(16), span=u(20)+size;
+    const slot=(addr-arena)/65536;
+    need(core ? addr===0xe00000 : Number.isInteger(slot)&&slot>=0&&slot<16, "装载位置无效。");
+    need(size+64===data.length && span<=(core?262144:65536) && entry>=addr &&
+        entry<addr+size && (entry&1),"长度、预留空间或入口错误。");
+    const payload=data.subarray(64);
+    need(sft.crc32(payload)===u(24) && (await digest(payload))===hex(data.subarray(32,64)),
+      "CRC 或 SHA-256 校验失败。");
+    if (core) {
+      // The pinned Core declares minor 3 in its file header and 4 at runtime.
+      const matches=new TextDecoder("latin1").decode(payload).match(/LUTISTA_CORE_2_(3|4)\x00/);
+      need([3,4].includes(minor) && matches, "未找到已验证的 Lutista+ Core 2.3 或 2.4 标记。");
+      return {name,minor,slot,span,runtime:Number(matches[1])};
+    } else need(minor<=4, "插件声明的 ABI 高于 2.4。");
+    if (name===plugin) {
+      need(addr===base && (await digest(data))===expected,"与此发行包不一致，请先核对已有 FLASH 和备份。");
+    }
+    return {name,minor,slot,span};
+  }
+  async function inspect(files) {
+    const map=new Map();
+    for (const file of files) {
+      const name=file.name.toUpperCase();
+      if (![coreName,listName].includes(name) && !name.endsWith(".S1P")) continue;
+      check(!map.has(name),"选中了多个同名文件 "+name);
+      map.set(name,file);
+    }
+    const bytes=async name=>{
+      check(map.has(name),"缺少 "+name+"，请从同一张卡选择清单和所列文件。");
+      const f=map.get(name);
+      check(f.size<=(name===listName?511:name===coreName?262208:65600),name+"　文件过大。");
+      return new Uint8Array(await f.arrayBuffer());
+    };
+    const list=await bytes(listName), names=parseListing(list);
+    const core=await inspectImage(coreName,await bytes(coreName),true);
+    const slots=new Map(), images=[];
+    for (const name of names) {
+      const img=await inspectImage(name,await bytes(name),false);
+      check(img.minor<=core.runtime,name+"　所需 ABI 高于当前 Core。");
+      check(!slots.has(img.slot),"槽 "+img.slot+" 重复，涉及 "+slots.get(img.slot)+" 和 "+name);
+      slots.set(img.slot,name);
+      images.push(img);
+    }
+    const installed=names.includes(plugin);
+    if (!installed) {
+      check(!slots.has(4),"槽 4 已被 "+slots.get(4)+" 占用，请勿覆盖。");
+      check(names.length<16,"插件槽已满。");
+      if (map.has(plugin)) await inspectImage(plugin,await bytes(plugin),false);
+    }
+    const result=installed?null:append(list);
+    return {core,images,installed,result,pluginPresent:map.has(plugin),
+            warning:names.length>=12?"当前已列出至少 12 个插件，需核对 Core 的 12 个菜单名额。":""};
+  }
+  return {inspect,parseListing,inspectImage};
+}
+if (typeof module!=="undefined") module.exports=makeCardCheck;
