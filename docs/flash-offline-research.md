@@ -26,7 +26,10 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 
 事实：
 
-- DC-S1 V2.40 的程序组件受 5 轮 AES-128-CBC 和 ECDSA P-256 保护；公开工具不能离线产出程序明文反编译。
+- DC-S1 V2.40 的程序组件受 **5 轮 AES-128-CBC（第 5 轮无 MixColumns，非标准 AES）** 和 ECDSA P-256 保护。
+- **2026-12-24 更正**：使用官方邮件提供的 S1 KEY，`inspect_container.py --key-file` 对 `S1___V24.bin` 报 `verified_entries: 53`、`skipped_entries: 0`。此前"公开工具不能离线产出程序明文"的结论已作废。
+- 此前被视为"已按已知函数字节核对为密文"的 `ocf-archive/lumix-dc-s1-firmware-tools/decrypted_partitions/*.bin`，实测**是容器原样的字节切片**：`S1___V24.bin[97792:101888]` 与 `03_program.bin[:4096]` 逐字节相同。该目录名属误名，不能作为"密文已确认"的证据。
+- 64 B ECDSA P-256 签名位于 `[0x220,0x260)`，**只覆盖头部镜像**（`data[:0x40] == data[0x2A0:0x2E0]`），不覆盖任何组件明文。
 - Luminol 的连拍、闪光和 TTL 结论来自 S5，不能仅凭同族 SoC 迁移到 S1。
 - 本仓库现有记录器只读按键与 CDU 回调，不读取真实曝光、同步沿或灯亮脉冲。
 - 截至 2026-12-22，Issue #1 没有社区回复或可分析轮次。
@@ -36,6 +39,8 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 - S1 可能同样存在可用的 27 MHz SP804 类时基，但地址、分频、DVFS 和回放状态均未确认。
 - Luminol 的 `wait_vd`、shot start/end 和热靴状态结构在 S1 上应有对应实现，但不能复用 S5 数值。
 - S1 的 CDU 预遍、预览和缩略图可通过尺寸、stride、bitstream 和扩展标记组合分类；需要真机状态分布验证。
+- **闪光相关字符串不在 `program`，而在 `postboot5`**（实测）：`FLASH[IN] : %d` @明文偏移 `0x26c44`、`menu_item_id_flash*` 11 条 @`0x33628` 起、`backlight_strobe` @`0x9bc44`。`program` 只含 1 处 `KEY_SHUTTER_HALF/FULL` 与 `KEY_EXPOSE`。此前在 `program` 内搜 `flash` 零命中，是方向错误而非功能不存在。
+- `postboot5` 以 `LOAD` 起头，头部 `w0=w3=0x552f70c`、`w4=0x1c986d4`；但字符串字面量指针投票的最高分落在 `0x1be4d00` 附近，两者不一致。**运行基址尚未确定。**
 
 未知：
 
@@ -43,6 +48,9 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 - 连拍限速由曝光间隔、写入背压、JPEG 队列或热靴状态中的哪一项触发。
 - 记录器在多核、缓存和停止竞争下的真实开销与快照一致性。
 - 单触点是否被机身识别为独立模式，以及其固定等待的退出条件。
+- `postboot5` 的运行基址，以及 `FLASH[IN]` 的调用点与热靴状态字地址（基址未定，无法反查 literal pool）。
+- 64 B 签名的信任根与精确覆盖范围（仅测出"头镜像一致"这一必要条件）。
+- 热靴单触点与多触点对应的状态字取值。
 
 ## 已执行的离线实验
 
@@ -61,6 +69,8 @@ P0 依次为：降低闪光状态下首张快门响应延迟；定位连拍限�
 15. 板级时钟可换性检查（2026-12-24 完成）：`qemu/test_vin_recorder_clock.py` 断言 `mc892` 模型里**两个时钟不同源**——VIN 场中断排在 `QEMU_CLOCK_VIRTUAL`（qtest `clock_step` 推进），而记录器读的是 `MC892_TICK_VA` 这个 guest RAM 字，模型从不写它。因此 QEMU 里的 burst 间隔只能反映注入的 tick，不能当毫秒测量：模型不合成 tick、`ft_port_tick` 是 12 字节的单纯 load、无标定时 `analyze` 不给 `ms`。同时固定了 `allow_unknown` 的真实语义：它放行测量但**不删除** issue，操作者仍能看到数字的依据。5 项通过。
 16. 模型闪光能力缺失守卫（2026-12-24 完成）：`qemu/test_mc892_flash_absence.py` 把「这个模型不能证明闪光」写成可执行断言——设备源码里不存在 X-sync、热靴、出光、回电、灯态等概念（按整词匹配，避免 `ttl` 命中 `LITTLE_ENDIAN`、`strobe` 命中 BIS 选通这类幻影）；`analyze` 报告里没有可被误读为闪光结论的字段；刚起板的模型只有注入的 tick 字，没有第二个承载热靴或灯态的字。若将来有人加桥接，这三项会失败，迫使结论重新推导而不是静默升级。
 17. 采集前计划校验（2026-12-24 完成）：新增 `tools/usb_transport/flash_plan.py`，在**开拍前**判定一份采集计划能否产生可用结论，而 `analyze_run` 只在事后拒收坏数据。阻断项：空计划、缺/重复 `run_id`、缺 `synthetic` 声明、合成数据混入实拍、作用域键缺失、arm 与其应有设置不符（A=absent/off、B=single/one-shoot、C=multi/one-shoot、D=multi/all-shoot）、同一 pair 内重复同一 arm、pair 内控制项漂移、`pair_id` 无 `condition_id`、有 `clock_anchors` 却无 `clock`。警告项：控制项未设、单帧 run（不可能有 gap）、帧号不连续。22 项测试；CLI 对 `examples/flash/abcd.json` 正确报 `BLOCK synthetic_in_real_plan x4`。
+18. 官方 KEY 真实解密（2026-12-24 完成）：用官方邮件提供的 S1 KEY 解 `S1___V24.bin`，53/53 分区 SHA-256 全通过，得 90,220,544 B 真明文。实测修正项：① 加密为 5 轮 AES 变体（第 5 轮无 MixColumns），非标准 AES；② `ocf-archive/decrypted_partitions` 是容器切片而非解密产物；③ 闪光字符串在 `postboot5` 而非 `program`；④ 64 B ECDSA 签名只覆盖头部镜像。产物含原厂代码，只落 `.tmp`，不入仓库。
+19. Lutista+ 底座评估（2026-12-24 完成）：克隆 `qh7574/s1-mod-lutista-plus`（GPL-2.0，已可刷入实机）。它把本项目缺的接口都做成了 ABI：`S1_KEY_ID_SHUTTER_HALF/FULL`、`0x005E00E0` 编码器前回调 + `S1PhotoSlice.phys_step`（`>1` 即速率控制预遍，不必再靠面积阈值猜）、`ui_register_lv_hud`、`s1_kv`、77.16 Hz 原厂验证时基、`dram_sleep`(`0x00384BC4`) 关机全量卸载。**硬冲突**：它的 Stage-2 占 `0x00E00000..0x00E40000` 全 256 KiB，本项目 `stage2_v2` 基址 `0x00E040AC`、bss 到 `0x00E38000`，两者重叠；hook 目标也不同。同机不能并存，本项目须改写为 `.S1P` 插件而非独立 Stage-2。
 
 这些结果只证明主机算法、ARM 回调和仿真链路正确，不证明真实快门延迟、闪光同步或连拍限速。
 
