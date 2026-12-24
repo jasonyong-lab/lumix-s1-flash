@@ -126,7 +126,7 @@ def make_release(sdk, compat):
     stage.mkdir()
     shutil.copy2(OUT / "FLASH.S1P", stage / "FLASH.S1P")
     shutil.copy2(OUT / "FLASH.html", stage / "FLASH.html")
-    for name in ("README.md", "QUICKSTART.txt", "DEVELOPMENT.md"):
+    for name in ("README.md", "DATA.md", "QUICKSTART.txt", "DEVELOPMENT.md"):
         shutil.copy2(HERE / name, stage / name)
     shutil.copy2(repo_file("LICENSES", "GPL-2.0.txt"), stage / "COPYING")
     (stage / "NOTICE.txt").write_text(NOTICE.format(version=VERSION), encoding="utf-8", newline="\n")
