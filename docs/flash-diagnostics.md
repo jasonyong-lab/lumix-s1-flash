@@ -52,6 +52,15 @@ python tools/usb_transport/flash_trace.py --allow-unknown captures/round1.s1ft
 
 以 [abcd.json](../examples/flash/abcd.json) 为模板。每次全按分配唯一的 `run_id`。同一条件用同一 `condition_id`，把机身设置、灯尾缀、无线模式之外的固定条件写清。相邻对照轮共享 `pair_id`，每组每轮最多一次。实拍用 `synthetic: false`，不能与示例混合。不同测量设备用不同 `clock` 名称，只有已确认等速且有对应同步点时才提供 `clock_anchors`。例如 `[{"from":"cam","to":"scope","from_t":100,"to_t":5}]` 只校正偏移，不能校正漂移。
 
+开拍前先校验计划，避免拍完才发现这一轮无法配对：
+
+```sh
+python tools/usb_transport/flash_plan.py captures/plan.json
+python tools/usb_transport/flash_plan.py --json captures/plan.json
+```
+
+阻断项包括 `run_id` 缺失或重复、缺少 `synthetic` 声明、合成数据混入实拍、`meta` 里缺 `participant_id`/`device_id`/`batch_id`、arm 与其应有设置不符、同一 `pair_id` 内重复同一 arm、同一 pair 内控制项漂移、有 `clock_anchors` 却没有 `clock`。警告项（不阻断，但会削弱数字的可读性）包括控制项留空、只有单帧因而没有间隔、帧号不连续。退出码非零表示存在阻断项。
+
 时间戳用同一外部时基记录全按、真实曝光、同步参考和各灯主闪。没有可靠曝光参考就填 null，快门声和 JPEG 都不能替代它。帧号从 1 起，保留失败帧。灯状态分为 lit、missed、unmeasured 和 disabled。漏闪率分母只有确认亮和确认漏的样本。预闪单独标记为 preflash。曝光帧率仅在三次连续、可比较且严格递增的真实曝光下计算，为 2 除以首末曝光相隔秒数。
 
 ## 指标解释与判定规则
