@@ -4,13 +4,14 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### 本地 review1 精简卡
+### review2 精简卡
 
-使用 Wi-Fi fork 的本地提交 `7aa2e4d`，不设置默认采集域名。运行该 fork 的 `tools/build_lutista.py`，再在本目录用该 fork 作为 `--sdk`、旧 Core 2.4 作为 `--compat-sdk` 运行 `verify.py --web`。下面的 `SD` 代表此次构建的 `out/sd_card` 目录，`DEST` 为独立的电脑端输出目录，切勿指向卡。
+使用 Wi-Fi fork 的提交 `208fdb910991957e2a40af1f6d15b1bf2f467606`，不设置默认采集域名。运行该 fork 的 `tools/build_lutista.py`，再在本目录用该 fork 作为 `--sdk`、旧 Core 2.4 作为 `--compat-sdk` 运行 `verify.py --web`。下面的 `SD` 代表此次构建的 `out/sd_card` 目录，`DEST` 为独立的电脑端输出目录，切勿指向卡。
 
 ```sh
 python -B review_bundle.py SD DEST
 python -B tests/review_profiles.py SD DEST
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review2.zip
 ```
 
 脚本固定核对本次复核的四个二进制文件，要求 Core、FLASH 和 REMOTE 与仿真输入匹配。更换工具链或默认域名将影响摘要，须重新复核。离线包只列 FLASH，Wi-Fi 包只列 REMOTE 和 FLASH。两包的 CHECK.html 都在电脑上离线检查所选文件。通用的 FLASH.html 只解析插件结构与清单，不验证 ELF 配对。复核测试不执行真实 Linux 服务启动，不包含任何机身刷写。
@@ -21,8 +22,8 @@ python -B tests/review_profiles.py SD DEST
 - 在 GitHub 检出本仓库时，源码位于 `plugins/flash_s1p`。测试使用最新 Core 2.5 与旧 Core 2.4 两份独立源码树。可以按下方命令下载，也可用 `--sdk` 和 `--compat-sdk` 指向已有源码树。可执行测试无需相机、固件原件、卡或密钥。
 
 ```sh
-git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk25
-git -C build/sdk25 checkout --detach 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6
+git clone https://github.com/jasonyong-lab/s1-mod-lutista-plus.git build/sdk25
+git -C build/sdk25 checkout --detach 208fdb910991957e2a40af1f6d15b1bf2f467606
 git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk24
 git -C build/sdk24 checkout --detach 163abd86e7273b00b19bd986963ab252d912a342
 python -m pip install unicorn==2.1.4

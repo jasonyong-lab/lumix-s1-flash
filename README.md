@@ -9,6 +9,12 @@
 
 <p align="center"><b><a href="plugins/flash_s1p/DATA.md">用法 · 导出 · 回传（完整步骤）</a></b> · <a href="plugins/flash_s1p/QUICKSTART.txt">三分钟上手</a> · <a href="plugins/flash_s1p/README.md">完整说明书</a> · <a href="https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta">下载 v0.2.0-beta</a></p>
 
+## review2 复核版与后端取数
+
+[下载复核版和分析工具](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.2) · [后端导出说明](collector/AGENT-EXPORT.md)
+
+首次测试请使用独立卡的 **01-Offline**，通过后再试 **02-WiFi**。复核版不默认加载 BACKUP、UNLOCK、LUT 或 TOOLS。两份包只适用于已有兼容引导的初代 DC-S1 V2.40，不能作为机内升级固件刷入。请从电脑使用对应的 CHECK.html 核对卡文件。Wi-Fi 通用包不预填域名，不含授权码，必须配套替换 REMOTE.S1P 与 S1_WEB.ELF。旧六插件发行仍保留，BACKUP 可能在启动时自动导出机身校准数据。尚未完成真机验收。
+
 ## 数据流：从哪里记，导到哪里，发到哪里
 
 ```text

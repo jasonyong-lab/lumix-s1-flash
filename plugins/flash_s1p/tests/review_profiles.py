@@ -11,12 +11,12 @@ import zlib
 
 from arm import Core, OUT, STATE, CAM
 from web import browser
-from review_bundle import profile
+from review_bundle import archive_name, profile
 
 
 def check_archive(sd, target, wifi):
     name = "02-WiFi" if wifi else "01-Offline"
-    with zipfile.ZipFile(target / ("FLASH-" + name + "-review1.zip")) as z:
+    with zipfile.ZipFile(target / archive_name(profile(sd, wifi), wifi)) as z:
         card = {n[8:]: z.read(n) for n in z.namelist() if n.startswith("sd_card/")}
         assert card == profile(sd, wifi)
         page = z.read("CHECK.html").decode()

@@ -1,5 +1,9 @@
 # FLASH 无线采集（0.2.0-beta）
 
+## review2 复核
+
+用户选择的记录、发送前重读的内容与回执摘要必须相同。上传按钮只在用户同意后生效。服务器仍使用原写入 API，取数由管理员使用[私有导出工具](../collector/AGENT-EXPORT.md)。通用包默认地址为空，带预设地址的私有构建在每次打开页面时优先使用构建时地址。旧会话未绑定完整路径的授权码需要重新输入。
+
 ## 目标与边界
 
 用户把 `.SFT` 写到启动卡根目录后，不必拔卡：相机运行 Lutista+ 的 `REMOTE`/`S1_WEB.ELF`，手机或电脑浏览器打开 `http://<相机IP>:8080/flash`，页面同源读取 SFT、本地校验，由用户勾选同意并点击上传，浏览器以 HTTPS 发到项目采集端。**不会自动上传，不会删除/修改相机文件，不读取照片，不把写令牌放在 URL。**
@@ -14,7 +18,7 @@
 
 1. **相机页面**：`s1-flash-release` 对应的 fork [`jasonyong-lab/s1-mod-lutista-plus`](https://github.com/jasonyong-lab/s1-mod-lutista-plus) 的 `firmware/linux/web/flash.html`，构建时 gzip 嵌入 `S1_WEB.ELF`；`GET /flash`（以及 `/flash.html`）返回页面，并带 `X-Frame-Options: DENY`、`frame-ancestors 'none'`、`Referrer-Policy: no-referrer`。REMOTE 首页顶栏有入口。
 2. **读取/校验**：只列 `dir===0`、名称 `^FL[0-9A-F]{6}\.SFT$`、目录大小数值 84..16,468 的普通文件；从启动盘（`/api/status.drive` 的 A 或 B）读取。所有相机/采集请求有 AbortController 超时（状态/目录/文件 8s，上传 20s），响应体流式设硬上限（SFT ≤16,468 B，回执/错误 ≤4096 B，目录 JSON ≤1 MiB）；超时/超限可重试且 finally 恢复页面状态。校验 SFT1 magic/version/header_size/row_size/count/精确长度/尾 CRC32 以及 `flags≤0xFF`、`options≤0x0F`。坏文件显示原因且禁止上传。初始列表校验只保留元数据不缓存 bytes；上传前重读并验证将要发送的同一份字节。
-3. **凭证/隐私**：服务器地址只接受 HTTPS（仅 `http://127.0.0.1`/`localhost` 用于本机开发）；拒绝用户名/密码、query、fragment、控制字符。上传授权码是项目分发的只写 Bearer，也是必填项，不当作身份/管理员凭据；只存当前标签页 `sessionStorage` 的 `{origin,token}` 并绑定采集 origin；初始化发现旧版 localStorage token 会删除；修改到另一个 origin 会清空旧码，绝不发给新主机；上传中禁用改设置/清除。请求 `credentials:"omit"`、`redirect:"error"`、`referrerPolicy:"no-referrer"`。元数据是可选白名单字段（schema、匿名代号、灯/引闪器型号、功率、ISO、备注），在 `X-Flash-Meta` 中 UTF-8 JSON→base64url；不建议/不要求真实姓名或序列号。
+3. **凭证/隐私**：服务器地址只接受 HTTPS（仅 `http://127.0.0.1`/`localhost` 用于本机开发）；拒绝用户名/密码、query、fragment、控制字符。上传授权码是项目分发的只写 Bearer，也是必填项，不当作身份/管理员凭据；只存当前标签页 `sessionStorage` 的 `{origin,base,token}` 并绑定采集地址及路径；初始化发现旧版 localStorage token 会删除；修改到另一个 origin 会清空旧码，绝不发给新主机；上传中禁用改设置/清除。请求 `credentials:"omit"`、`redirect:"error"`、`referrerPolicy:"no-referrer"`。元数据是可选白名单字段（schema、匿名代号、灯/引闪器型号、功率、ISO、备注），在 `X-Flash-Meta` 中 UTF-8 JSON→base64url；不建议/不要求真实姓名或序列号。
 4. **采集服务器** [`collector/server.py`](../collector/server.py)：独立服务，默认只监听 `127.0.0.1:8787`，必须经 Caddy/nginx 的 HTTPS 反代对外；只有 health 与写 session 接口，无公开读取/列表/删除。启动必须配置至少一个写入 token（环境变量/参数，不写日志）。见 [collector/README.md](../collector/README.md)。
 
 ## HTTP 契约
@@ -44,7 +48,7 @@
 已在本机离线/仿真中验证：
 
 - FLASH：真实 Core2.5 + 五个上游插件 + FLASH 六插件 Unicorn 加载 `(6,0)`、19 项 ARM 回归全过；同一二进制在真实 2.4/2.5 旧/新源码对照通过；Node/Chrome 查看器全过。
-- 页面/构建：`S1_WEB.ELF` 76,260 B（staging 上限 262,144），内嵌 gzip `/flash` 约 22.8 KB；fork 的 13 项回归通过：mock 相机 + mock 采集端无头 Chrome 上传、坏 CRC/截断/超限/坏 Content-Length 拒绝、未同意不发送、401/503 可重试、幂等 duplicate、token 脱敏、超时解除 busy、session-only 且 origin 绑定（A→B 不带旧码）、反 iframe 头等。
+- 页面/构建：`S1_WEB.ELF` 76,260 B（staging 上限 262,144），内嵌 gzip `/flash` 约 22.8 KB；fork 的 14 项回归通过：mock 相机 + mock 采集端无头 Chrome 上传、坏 CRC/截断/超限/坏 Content-Length 拒绝、未同意不发送、401/503 可重试、幂等 duplicate、token 脱敏、超时解除 busy、session-only 且 origin 绑定（A→B 不带旧码）、反 iframe 头等。
 - 采集端：47 项 stdlib HTTP 测试通过（限速/并发/坏输入/元数据/Windows 独占绑定/绝对请求 deadline/连接上限/时间戳单调性），独立红队问题已修复；并做过最终加固后的真实 `collector/server.py` 进程 + 真实 `flash.html` 无头 Chrome 跨源上传两份 340 B `.SFT`，DB 两行、文件 SHA 一致、日志无 token（本机 HTTP，非 TLS）。
 - 未验证：真实相机、真实 Wi-Fi AP/STA 路由/手机浏览器、生产 HTTPS/证书/反代、真机 CORS 预检、真实域名持久化与大规模滥用压力。真机首次只验证导出、打开页面、显示校验；确认无误才上传合成/测试数据。
 
@@ -54,5 +58,5 @@
 2. 打开 REMOTE Wi-Fi（先开原厂蓝牙，关飞行模式），浏览器打开首页→点 FLASH→显示版本/无外链；验证列表只含根目录 `FLxxx.SFT`。
 3. 分别测试空列表、有效合成记录、坏 CRC 文件、17KB 伪造文件：只允许有效项，不自动 POST；未勾同意按钮不可点。
 4. 用测试 token 和 HTTPS 测试域名上传：检查预检 204、POST 201、回执 id/SHA 与服务器文件一致；重传 200 duplicate；401/断网/超时后页面恢复可重试且不锁死；不删除卡文件。
-5. 验证断网、AP 无上联、改服务器 origin 后旧 token 不带出；查看 token 不出现于 URL/日志；关标签后 sessionStorage 清除。
+5. 验证断网、AP 无上联、改服务器 origin 或路径后旧 token 不带出；查看 token 不出现于 URL/日志；关标签后 sessionStorage 清除。
 6. 记录真实相机固件、Core/插件版本、浏览器、链路（AP/STA）、HTTP 状态与数据 SHA，回报 Issue #1。

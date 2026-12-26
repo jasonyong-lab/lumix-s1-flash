@@ -2,6 +2,10 @@
 
 面向 LUMIX S1 FLASH `.SFT` 导出的最小写入型采集端。它是**单个 Python 3.12 文件**，只用标准库，无第三方包；提供健康检查、写入型 Bearer token、SFT1/CRC 校验、可选元数据校验、SHA-256 去重、SQLite 元数据、内容寻址原始文件和两层滑动窗口限速，并限制慢速连接的总生存期、header 预算和全局/每 IP 并发连接数。没有读取/管理/下载接口，管理只能由有数据目录权限的运维在本机完成。
 
+## 管理员取数
+
+[下载分析包与 Agent 交接](AGENT-EXPORT.md) 提供本机只读导出、单回执导出和已授权后台的 ZIP 下载流。服务端仅需 `export_agent.py`，不改现有 HTTP 路由。下载工具和演示包见 [review2 测试版](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.2)。
+
 ## 1. 启动
 
 从仓库根目录运行（`--data` 不能指向 Web 根目录或公开共享目录）：
@@ -235,9 +239,9 @@ python -c "import sqlite3; c=sqlite3.connect(r'collector/data/collector.sqlite3'
 ```powershell
 python collector/test_collector.py -v
 # 等价发现方式：
-python -m unittest discover -s collector -p "test_collector.py" -v
+python -m unittest discover -s collector -p "test_*.py" -v
 ```
 
-本次交付实际运行 **47 个测试全部通过**（Python 3.12.10）；覆盖 health、预检 CORS、缺失/错误/重复 token、201/重复 200、原始字节/权限/SQLite、全部 SFT 坏格式、长度/传输编码/类型、元数据合法边界与非法矩阵、解析层坏请求、404/405/501/500、每 IP 与全局 429、并发同 SHA 与并发不同 SHA、真实子进程下 stderr/响应不泄密。安全回归还覆盖：Windows 预占端口启动失败与监听后不可被 `SO_REUSEADDR` 劫持；请求行/头/body 逐字节 trickle 的绝对总时长受限、慢速连接不超出全局/每 IP worker 名额且超限快速 `503`；header 行数/总字节超限 `431`；并发/墙钟回拨下 `last_seen >= first_seen`（含锁门确定性探针）。
+本次交付实际运行 **53 个测试通过**（含 6 项私有导出测试）（Python 3.12.10）；覆盖 health、预检 CORS、缺失/错误/重复 token、201/重复 200、原始字节/权限/SQLite、全部 SFT 坏格式、长度/传输编码/类型、元数据合法边界与非法矩阵、解析层坏请求、404/405/501/500、每 IP 与全局 429、并发同 SHA 与并发不同 SHA、真实子进程下 stderr/响应不泄密。安全回归还覆盖：Windows 预占端口启动失败与监听后不可被 `SO_REUSEADDR` 劫持；请求行/头/body 逐字节 trickle 的绝对总时长受限、慢速连接不超出全局/每 IP worker 名额且超限快速 `503`；header 行数/总字节超限 `431`；并发/墙钟回拨下 `last_seen >= first_seen`（含锁门确定性探针）。
 
 **已知边界**：单机单库 MVP，不支持多节点共享数据目录/对象存储、读取后台、用户级配额、自动保留清理或持久化限速；限速和连接名额是每进程内存状态。SQLite 文件损坏/磁盘满等基础设施故障应由监控告警和备份恢复流程处理。没有内置 TLS、WAF 或 DDoS 防护，必须按 §4 部署。

@@ -25,8 +25,8 @@ jobs:
       - name: Fetch pinned Lutista+ Core 2.5 sources
         uses: actions/checkout@v4
         with:
-          repository: qh7574/s1-mod-lutista-plus
-          ref: 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6
+          repository: jasonyong-lab/s1-mod-lutista-plus
+          ref: 208fdb910991957e2a40af1f6d15b1bf2f467606
           path: .sdk/2.5
           persist-credentials: false
       - name: Fetch pinned Lutista+ Core 2.4 sources for upgrade contrast
@@ -41,4 +41,8 @@ jobs:
       - name: Test zero-dependency FLASH collector
         env:
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python -B -m unittest discover -s collector -p 'test_collector.py'
+        run: python -B -m unittest discover -s collector -p 'test_*.py'
+      - name: Verify Agent export and offline analysis
+        run: |
+          python -B collector/check_export_demo.py "$RUNNER_TEMP/simulated.zip"
+          python -I -B collector/export_agent.py "$RUNNER_TEMP/simulated.zip" --analyze
