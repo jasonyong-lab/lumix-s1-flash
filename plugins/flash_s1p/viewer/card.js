@@ -3,7 +3,8 @@
 "use strict";
 function makeCardCheck(sft,expected) {
   const coreName="S1_DK.BIN", listName="S1_PLUG.LST", plugin="FLASH.S1P";
-  const arena=0xe50000, base=arena+4*65536;
+  const arena=0xe50000, slotSize=65536, ownSlot=5, base=arena+ownSlot*slotSize;
+  const latest=5, first=3;
   const check=(ok,msg)=>{if (!ok) throw new Error(msg);};
   const hex=bytes=>Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("");
   async function digest(bytes) {
@@ -42,7 +43,7 @@ function makeCardCheck(sft,expected) {
     need(u(0)===(core?0x4b443153:0x4c503153) && view.getUint16(4,true)===2 && !u(28),
       "格式、ABI 主版本或标志不支持。");
     const addr=u(8), entry=u(12), size=u(16), span=u(20)+size;
-    const slot=(addr-arena)/65536;
+    const slot=(addr-arena)/slotSize;
     need(core ? addr===0xe00000 : Number.isInteger(slot)&&slot>=0&&slot<16, "装载位置无效。");
     need(size+64===data.length && span<=(core?262144:65536) && entry>=addr &&
         entry<addr+size && (entry&1),"长度、预留空间或入口错误。");
@@ -50,11 +51,15 @@ function makeCardCheck(sft,expected) {
     need(sft.crc32(payload)===u(24) && (await digest(payload))===hex(data.subarray(32,64)),
       "CRC 或 SHA-256 校验失败。");
     if (core) {
-      // The pinned Core declares minor 3 in its file header and 4 at runtime.
-      const matches=new TextDecoder("latin1").decode(payload).match(/LUTISTA_CORE_2_(3|4)\x00/);
-      need([3,4].includes(minor) && matches, "未找到已验证的 Lutista+ Core 2.3 或 2.4 标记。");
+      // Some pinned builds declare the ABI floor in their file header while
+      // the embedded runtime marker states the service table they expose.
+      // Only the verified 2.3/2.4/2.5 markers are accepted, and the header
+      // may not claim more than the runtime marker.
+      const matches=new TextDecoder("latin1").decode(payload).match(/LUTISTA_CORE_2_(3|4|5)\x00/);
+      need(minor>=first && minor<=latest && matches && minor<=Number(matches[1]),
+        "未找到已验证的 Lutista+ Core 2.3、2.4 或 2.5 标记，或文件头 ABI 不一致。");
       return {name,minor,slot,span,runtime:Number(matches[1])};
-    } else need(minor<=4, "插件声明的 ABI 高于 2.4。");
+    } else need(minor<=latest, "插件声明的 ABI 高于 2.5。");
     if (name===plugin) {
       need(addr===base && (await digest(data))===expected,"与此发行包不一致，请先核对已有 FLASH 和备份。");
     }
@@ -86,7 +91,7 @@ function makeCardCheck(sft,expected) {
     }
     const installed=names.includes(plugin);
     if (!installed) {
-      check(!slots.has(4),"槽 4 已被 "+slots.get(4)+" 占用，请勿覆盖。");
+      check(!slots.has(ownSlot),"槽 "+ownSlot+" 已被 "+slots.get(ownSlot)+" 占用，请勿覆盖。");
       check(names.length<16,"插件槽已满。");
       if (map.has(plugin)) await inspectImage(plugin,await bytes(plugin),false);
     }

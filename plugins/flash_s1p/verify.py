@@ -14,6 +14,7 @@ from s1p import parse
 
 sys.path.insert(0, str(HERE / "tests"))
 from core import build_core
+from upstream import build_upstream_plugins
 
 
 def host_test(sdk):
@@ -47,7 +48,7 @@ def check_pack():
         if not 20<=offset<24:
             raise ValueError("unrecognized corrupted slot field " + str(offset))
         # BSS is bounded by the loader but is outside the payload checksum.
-    print("PASS slot 4, exact payload, invalid header/entry and payload cases")
+    print("PASS slot 5, exact payload, invalid header/entry and payload cases")
 
 
 def verify(sdk, web=False, compat=None):
@@ -62,8 +63,11 @@ def verify(sdk, web=False, compat=None):
             check_pack()
             host_test(sdk)
             build_core(sdk)
+            # Six-slot integration uses the five stock 2.5 plugins, built by
+            # upstream's own packer from the read-only SDK into build/upstream.
+            build_upstream_plugins(sdk)
             if compat:
-                build_core(compat,"core23")
+                build_core(compat,"core24")
         finally:
             for k,v in old.items():
                 if v is None:
@@ -89,6 +93,7 @@ if __name__=="__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sdk", type=Path, default=DEFAULT_SDK)
     ap.add_argument("--web", action="store_true", help="also run isolated headless Chrome tests")
-    ap.add_argument("--compat-sdk",type=Path,help="earlier upstream Core 2.3 source tree")
+    ap.add_argument("--compat-sdk",type=Path,
+                    help="optional earlier upstream Core 2.4 source tree for upgrade comparison")
     args=ap.parse_args()
     verify(args.sdk.resolve(),args.web,args.compat_sdk.resolve() if args.compat_sdk else None)

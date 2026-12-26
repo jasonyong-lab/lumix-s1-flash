@@ -5,7 +5,7 @@
 
 #define FL_MAGIC 0x31544653u  /* SFT1, little endian */
 #define FL_VERSION 1u
-#define FL_BUILD 0x00010001u
+#define FL_BUILD 0x00020000u   /* 0.2.0-beta: ABI 2.5 / slot 5 */
 #define FL_CAP 512u
 #define FL_MASK 0xB00u
 #define FL_UNKNOWN 0xffffffffu

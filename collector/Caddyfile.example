@@ -1,0 +1,9 @@
+# Example only. Replace the reserved placeholder with the real collector hostname
+# via the FLASH_COLLECT_DOMAIN environment variable. Point DNS and ACME at it.
+# Keep the Python collector bound to 127.0.0.1:8787 behind this TLS proxy.
+#
+# Add gateway/client-IP rate limiting (Caddy module or a preceding proxy/WAF)
+# and a body-size cap; the collector's in-process limiter is only one layer.
+{$FLASH_COLLECT_DOMAIN:collect.example.invalid} {
+	reverse_proxy 127.0.0.1:8787
+}

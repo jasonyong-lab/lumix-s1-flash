@@ -22,25 +22,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fetch pinned Lutista+ Core 2.4 sources
+      - name: Fetch pinned Lutista+ Core 2.5 sources
+        uses: actions/checkout@v4
+        with:
+          repository: qh7574/s1-mod-lutista-plus
+          ref: 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6
+          path: .sdk/2.5
+          persist-credentials: false
+      - name: Fetch pinned Lutista+ Core 2.4 sources for upgrade contrast
         uses: actions/checkout@v4
         with:
           repository: qh7574/s1-mod-lutista-plus
           ref: 163abd86e7273b00b19bd986963ab252d912a342
           path: .sdk/2.4
           persist-credentials: false
-          sparse-checkout: |
-            firmware/abi
-            firmware/core
-      - name: Fetch pinned Lutista+ Core 2.3 sources
-        uses: actions/checkout@v4
-        with:
-          repository: qh7574/s1-mod-lutista-plus
-          ref: 3f1656d60098f7a8e3982d09e9295153ce28971a
-          path: .sdk/2.3
-          persist-credentials: false
-          sparse-checkout: |
-            firmware/abi
-            firmware/core
-      - name: Run one FLASH.S1P on both ARM Core versions
-        run: python -B plugins/flash_s1p/verify.py --sdk .sdk/2.4 --compat-sdk .sdk/2.3
+      - name: Run one slot-5 FLASH.S1P on Core 2.5 and 2.4 upgrade contrast
+        run: python -B plugins/flash_s1p/verify.py --sdk .sdk/2.5 --compat-sdk .sdk/2.4
+      - name: Test zero-dependency FLASH collector
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -B -m unittest discover -s collector -p 'test_collector.py'

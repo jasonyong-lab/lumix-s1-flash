@@ -16,7 +16,7 @@ import zipfile
 from build import DEFAULT_SDK, HERE, OUT, tool
 from verify import verify
 
-VERSION = "0.1.1-beta"
+VERSION = "0.2.0-beta"
 PACKAGE = f"FLASH.S1P-{VERSION}"
 ZIP_NAME = PACKAGE + ".zip"
 DIST = HERE / "dist"
@@ -27,15 +27,15 @@ SOURCE_FILES = (
     "luma.c", "observe.c", "runtime.c", "plugin.ld",
 )
 
-NOTICE = """FLASH.S1P {version} — DC-S1 离机闪光助手
+NOTICE = """FLASH.S1P {version} — DC-S1 离机闪光数据记录插件
 
 本发行包新增的插件源码、离线查看器、测试与构建脚本：
     GPL-2.0-only，完整许可见 COPYING。
 
-随包提供的 SDK 头文件来自 qh7574/s1-mod-lutista-plus
-（commit 163abd86e7273b00b19bd986963ab252d912a342），
-位于 references/lutista-plus/，适用 GPL-2.0-or-later，
-原许可见 references/lutista-plus/LICENSE。上游项目及其作者
+随包提供的 SDK 头文件来自 qh7574/s1-mod-lutista-plus 的本地 fork
+（main 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6），
+位于 references/lutista-plus-fork/，适用 GPL-2.0-or-later，
+原许可见 references/lutista-plus-fork/LICENSE。上游项目及其作者
 不为本插件、真机适用性或运行结果作担保。
 
 机内引导来自 qh7574/lumix-s1-devkit，卡端 Core 与 SDK 来自
@@ -132,9 +132,12 @@ def make_release(sdk, compat):
     (stage / "NOTICE.txt").write_text(NOTICE.format(version=VERSION), encoding="utf-8", newline="\n")
     copy_sources(stage)
     upstream = sdk.resolve()
-    shutil.copytree(upstream / "firmware" / "abi",
-                    stage / "references" / "lutista-plus" / "firmware" / "abi")
-    shutil.copy2(upstream / "LICENSE", stage / "references" / "lutista-plus" / "LICENSE")
+    # Keep the bundled SDK at the path build.py discovers by default.  The
+    # archive rebuild below has no checkout around it: a differently named
+    # references/ directory makes a verified release fail at the last step.
+    bundled_sdk = stage / "references" / "lutista-plus-fork"
+    shutil.copytree(upstream / "firmware" / "abi", bundled_sdk / "firmware" / "abi")
+    shutil.copy2(upstream / "LICENSE", bundled_sdk / "LICENSE")
     archive_path = DIST / ZIP_NAME
     write_zip(stage, archive_path)
     rebuild_from_zip(archive_path, blob)
@@ -150,10 +153,10 @@ def make_release(sdk, compat):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--sdk", type=Path, default=DEFAULT_SDK, help="Lutista+ Core 2.4 source tree")
-    ap.add_argument("--compat-sdk", type=Path, required=True, help="Lutista+ Core 2.3 source tree")
+    ap.add_argument("--sdk", type=Path, default=DEFAULT_SDK, help="Lutista+ Core 2.5 source tree")
+    ap.add_argument("--compat-sdk", type=Path, help="optional earlier Core 2.4 source tree")
     args = ap.parse_args()
     try:
-        make_release(args.sdk.resolve(), args.compat_sdk.resolve())
+        make_release(args.sdk.resolve(), args.compat_sdk.resolve() if args.compat_sdk else None)
     except (OSError, ValueError, RuntimeError) as exc:
         sys.exit(str(exc))

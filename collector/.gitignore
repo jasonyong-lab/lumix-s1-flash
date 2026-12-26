@@ -1,0 +1,12 @@
+# Runtime data: never commit collected sessions, metadata, or SQLite sidecars.
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local Python/test artifacts.
+__pycache__/
+*.py[cod]
+.venv/

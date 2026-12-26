@@ -77,18 +77,18 @@ test("Time wrapping, invalid flags and profile mismatches",()=>{
   assert.equal(sft.compare(tie,y),null);
 });
 
-function imageBlob(data,slot) {
+function imageBlob(data,slot,headerMinor=3) {
   // Test-only in-memory layout fixtures, never written to a card.
   const h=Buffer.alloc(64),core=slot===undefined;
   const base=core?0xe00000:0xe50000+slot*65536;
-  const fields=[core?0x4b443153:0x4c503153,0x00030002,base,base+1,data.length,16,sft.crc32(data)];
+  const fields=[core?0x4b443153:0x4c503153,(headerMinor<<16)|2,base,base+1,data.length,16,sft.crc32(data)];
   fields.forEach((x,i)=>h.writeUInt32LE(x,4*i));
   sha(data).copy(h,32);
   return Buffer.concat([h,data]);
 }
 const dk=img("S1_DK.BIN",imageBlob(read("core/test.raw")));
 const list=t=>img("S1_PLUG.LST",t);
-const p=(name,n)=>img(name,imageBlob(Buffer.alloc(16,0xfe),n));
+const p=(name,n,minor=3)=>img(name,imageBlob(Buffer.alloc(16,0xfe),n,minor));
 const lut=p("LUT.S1P",0);
 const f=img("FLASH.S1P",flash);
 test("Merge preserves comments, existing plugins and line endings",async()=>{
@@ -105,7 +105,9 @@ test("Merge preserves comments, existing plugins and line endings",async()=>{
 test("Missing files, duplicates, wrong core, busy slots and overlong lists fail closed",async()=>{
   for (const set of [
     [list("")],[dk],[dk,list("LUT.S1P")],[dk,list("lut.s1p\nLUT.S1P"),lut],
-    [dk,list("OTHER.S1P"),p("OTHER.S1P",4)],[dk,list("LUT.S1P\nx.s1p"),lut,p("x.s1p",0)],
+    [dk,list("OTHER.S1P"),p("OTHER.S1P",5)],[dk,list("LUT.S1P\nx.s1p"),lut,p("x.s1p",0)],
+    [dk,list("OTHER.S1P\nFLASH.S1P"),p("OTHER.S1P",5),f],
+    [dk,list("NEXT.S1P"),p("NEXT.S1P",6,6)],
     [dk,list(""),p("FLASH.S1P",4)],[dk,list(""),f,f],
     [dk,list("#"+"x".repeat(503))],[dk,list("#"+"z".repeat(512))],
     [dk,list("\ufeffLUT.S1P"),lut],[dk,list("a/evil.s1p")],[dk,list("X.S1P\rb.s1p")],
@@ -114,6 +116,45 @@ test("Missing files, duplicates, wrong core, busy slots and overlong lists fail 
     [dk,list("x.S1P"),img("x.s1p",Buffer.alloc(64))],
     [dk,list("x.S1P"),p("x.s1p",16)]
   ]) await assert.rejects(()=>card.inspect(set));
+});
+
+test("Core 2.5 keeps slot 5 for FLASH while upstream slots 3 and 4 stay occupied",async()=>{
+  const core25=img("S1_DK.BIN",imageBlob(read("core/test.raw"),undefined,5));
+  const names=["LUT.S1P","UNLOCK.S1P","TOOLS.S1P","REMOTE.S1P","BACKUP.S1P"];
+  const existing=names.map((name,i)=>p(name,i));
+  const result=await card.inspect([core25,list(names.join("\n")),...existing]);
+  assert.equal(result.core.minor,5);
+  assert.equal(result.core.runtime,5);
+  assert.equal(result.installed,false);
+  assert.deepEqual(result.images.map(x=>x.slot),[0,1,2,3,4]);
+  assert.equal(Buffer.from(result.result).toString(),names.join("\n")+"\r\nFLASH.S1P\r\n");
+  const six=await card.inspect([core25,list(result.result),...existing,f]);
+  assert.equal(six.installed,true);
+  assert.equal(six.result,null);
+  assert.deepEqual(six.images.map(x=>x.slot),[0,1,2,3,4,5]);
+  assert.equal(six.images[5].minor,3);
+});
+
+test("Card ABI gate recognizes 2.3 through 2.5 and rejects unknown or inconsistent versions",async()=>{
+  const core25=img("S1_DK.BIN",imageBlob(read("core/test.raw"),undefined,5));
+  const next=p("NEXT.S1P",6,5);
+  const ok=await card.inspect([core25,list("NEXT.S1P"),next]);
+  assert.equal(ok.images[0].minor,5);
+  const core24=img("S1_DK.BIN",imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_4\0"),undefined,3));
+  await assert.rejects(()=>card.inspect([core24,list("NEXT.S1P"),next]));
+  const flashOn24=await card.inspect([core24,list(""),f]);
+  assert.equal(flashOn24.core.runtime,4);
+  assert.equal(flashOn24.installed,false);
+  for (const payload of [
+    imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_6\0"),undefined,5),
+    imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_5\0"),undefined,6),
+    imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_4\0"),undefined,5),
+    imageBlob(Buffer.from("LUTISTA_CORE_2_5"),undefined,5),
+    imageBlob(Buffer.from("nothing"),undefined,5)
+  ]) await assert.rejects(()=>card.inspect([img("S1_DK.BIN",payload),list("")]));
+  const wrongMajor=Buffer.from(imageBlob(Buffer.alloc(16),6,5));
+  wrongMajor.writeUInt16LE(3,4);
+  await assert.rejects(()=>card.inspect([core25,list("NEXT.S1P"),img("NEXT.S1P",wrongMajor)]));
 });
 
 test("Optional event sampling reports a bracket, no-change and mismatched settings",()=>{

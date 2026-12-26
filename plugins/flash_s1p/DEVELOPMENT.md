@@ -1,37 +1,38 @@
-# FLASH.S1P 0.1.1 构建与验证
+# FLASH.S1P 0.2.0-beta 构建与验证
 
 ## 复跑入口
 
 开发依赖为 Python 3.12、Arm GNU Toolchain 13.3.Rel1、带 POSIX threads 的原生 GCC、Unicorn 2.1.4 与 Node.js 22+。运行界面测试还需 Chrome、Chromium 或 Edge。交付的插件和单文件查看器本身不需要这些开发工具。建议把源码和交叉工具链解到无空格的英文短路径。以下命令在源码目录执行，Windows 可以把 `python` 换成 `py -3.12`。
 
-- 发行包的 `source` 目录包含源码，旁边的 `references/lutista-plus` 提供编译所需的 SDK 头文件。在 `source` 运行 `python -B build.py` 即可重建插件，交叉工具链须在 PATH 中。
-- 在 GitHub 检出本仓库时，源码位于 `plugins/flash_s1p`。测试使用两份独立的上游源码。可以按下方命令下载，也可用 `--sdk` 和 `--compat-sdk` 指向已有源码树。可执行测试无需相机、固件原件、卡或密钥。
+- 发行包的 `source` 目录包含源码，旁边的 `references/lutista-plus-fork` 提供编译所需的 SDK 头文件。在 `source` 运行 `python -B build.py` 即可重建插件，交叉工具链须在 PATH 中。发布脚本现在也在这个路径放头文件，因此解包后的“从包内源码重建”能真实跑通。
+- 在 GitHub 检出本仓库时，源码位于 `plugins/flash_s1p`。测试使用最新 Core 2.5 与旧 Core 2.4 两份独立源码树。可以按下方命令下载，也可用 `--sdk` 和 `--compat-sdk` 指向已有源码树。可执行测试无需相机、固件原件、卡或密钥。
 
 ```sh
+git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk25
+git -C build/sdk25 checkout --detach 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6
 git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk24
 git -C build/sdk24 checkout --detach 163abd86e7273b00b19bd986963ab252d912a342
-git -C build/sdk24 worktree add --detach ../sdk23 3f1656d60098f7a8e3982d09e9295153ce28971a
 python -m pip install unicorn==2.1.4
-python -B build.py --sdk build/sdk24
-python -B verify.py --sdk build/sdk24 --compat-sdk build/sdk23 --web
-python -B release.py --sdk build/sdk24 --compat-sdk build/sdk23
+python -B build.py --sdk build/sdk25
+python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
+python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 20,260 B、SHA-256 `92b42159d18cfad4ad585882fc5d7065b24a3f5d7d6ba07b9b26d60734e287c6`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 
 | 组件 | 作用 |
 |---|---|
 | [qh7574/lumix-s1-devkit](https://github.com/qh7574/lumix-s1-devkit) | 既有机内引导底座 |
-| [Lutista+ Core 2.3](https://github.com/qh7574/s1-mod-lutista-plus/tree/3f1656d60098f7a8e3982d09e9295153ce28971a) | 兼容测试。以 `sched_post_deferred` 为 API 前缀边界 |
-| [Lutista+ Core 2.4](https://github.com/qh7574/s1-mod-lutista-plus/tree/163abd86e7273b00b19bd986963ab252d912a342) | 编译头文件、完整测试和物理键读取。SDK 新字段追加到表尾。这个构建的 Core 文件头仍可能写 2.3 |
+| [Lutista+ Core 2.5（上游 main 447233b）](https://github.com/qh7574/s1-mod-lutista-plus/tree/447233bfe2fcf6dc70c77f3115c5e119a62c3bf6) | 本版编译头、完整测试与新目标。SDK 新增远程 UI 反射函数只在尾部追加；上游五插件占槽0–4 |
+| [Lutista+ Core 2.4（163abd86）](https://github.com/qh7574/s1-mod-lutista-plus/tree/163abd86e7273b00b19bd986963ab252d912a342) | 仅保留同一二进制的升级对照。0.2.0-beta 不再承诺 2.3 |
 | FLASH.S1P | 手动试闪测时、功率与 ISO 换算、节奏提示、按键学习、事件捕获、统计和导出 |
 | FLASH.html | 离线解码、手选 A/B、浏览器 JPEG 亮度对照和清单合并 |
 
 ### 接口与装载
 
-`S1PL` 头为 64 B 小端 `<IHHIIIIII32s`，最低 ABI 2.3。槽 4 从 `0x00E90000` 开始，Thumb 入口 `0x00E90001`，64 KiB 预算包含完整负载、对齐空隙和 BSS。Core 以 CRC32 和 SHA-256 检查负载。外部文件的 SHA-256 和发行包清单覆盖文件头在内的整个文件，这些摘要只检验一致性。启动时读取 SDK 版本、结构长度及所需函数指针，2.3 不解引用 2.4 新字段。不同主版本、结构过短或缺必要服务时返回失败，由 Core 回滚。没有单独启动的常驻任务。
+`S1PL` 头为 64 B 小端 `<IHHIIIIII32s`，最低 ABI 前缀仍为 2.3。**槽 5 从 `0x00EA0000` 开始，Thumb 入口 `0x00EA0001`**，64 KiB 预算包含完整负载、对齐空隙和 BSS。Core 以文件头声明地址计算槽号，不按清单序号；上游 Core 2.5 的槽 3/4 由 REMOTE/BACKUP 使用，槽 5 是新增 FLASH 位置。Core 以 CRC32 和 SHA-256 检查负载。外部文件的 SHA-256 和发行包清单覆盖文件头在内的整个文件，这些摘要只检验一致性。启动时读取 SDK 版本、结构长度及所需函数指针。**ABI 头保留旧前缀不等于本版承诺旧 Core；0.2.0-beta 的实际目标/验证是 Core 2.5（另有 2.4 升级对照），2.3 没有本版的测试承诺。** 不同主版本、结构过短或缺必要服务时返回失败，由 Core 回滚。没有单独启动的常驻任务。
 
 插件通过 Core 注册菜单、键事件、照片处理、uiTSK 计时器和退出回调。按键回调始终返回 PASS。插件未安装私有钩子、改写指令、调用底层快门函数、写入热靴寄存器或注入虚拟按键。注册照片服务时 Core 可能安装自己的共享处理钩子，默认照片处理关闭。关闭插件功能不代表退回原厂环境。机内菜单配置保存由 Core 负责，Core 可能在退出菜单时写入配置文件。插件日志仅在明确确认后写入。
 
@@ -67,11 +68,13 @@ python -B release.py --sdk build/sdk24 --compat-sdk build/sdk23
 ## 测试范围
 
 - `tests/engine.c` 用真实 C 引擎测试票号隔离、边界、反例、并发和功率选择。64 轮双生产者各填满 512 条。该测试不代表相机上的并发开销。
-- `tests/core.py` 从上游原始源码构建测试 ELF。`tests/arm.py` 在 Unicorn Cortex-A7 中执行 ARM Core、真实清单加载器和待发布文件。模拟内存、卡、图像缓冲、时钟与输入，替换硬件钩子安装、堆初始化、部分文件与缓存服务、哈希服务和屏幕刷新。执行菜单状态机、按键分发、照片服务、计时、导出和退出。未执行真实显示硬件、光机或引闪链路。
-- `tests/compat.py` 和 `tests/compat.test.js` 在两个指定上游版本上用同一份插件验证。附加的模拟扩展表只检验兼容前缀，不为将来版本背书。
+- `tests/core.py` 从上游原始源码构建测试 ELF。`tests/arm.py` 在 Unicorn Cortex-A7 中执行 ARM Core、真实清单加载器和待发布文件。模拟内存、卡、图像缓冲、时钟与输入，替换硬件钩子安装、部分文件与缓存服务、哈希服务、屏幕刷新和 Core2.5 新增的 stock RTOS DRAM 分配/DMA 地址边界。执行菜单状态机、按键分发、照片服务、计时、导出和退出。新增 5 个上游插件夹具由上游自己的 `build_blob` 编到忽略的 `build/upstream`，与真实 Core2.5、FLASH 共六插件加载；只证明启动/注册/标题/卸载，不证明各上游插件硬件功能。未执行真实显示硬件、光机或引闪链路，也不代表真机通过。
+- `tests/compat.py` 和 `tests/compat.test.js` 用同一份插件在真实 Core 2.4 旧树与 Core 2.5 上验证；启动时用附加上限探测前缀兼容，不为未发布版本背书。Node 查看器测试同时核对槽5、2.5 ABI 与拒绝旧槽4包/未知 Core。
 - `tests/viewer.test.js` 使用实际 ARM 仿真导出的合成记录做数据一致性和反例测试。`tests/web.py` 用单独临时浏览器配置检查查看器、窄屏、JPEG 和清单功能。
 - 后续真机验收先比无插件、插件空闲、记录开启三种状态下的普通单拍和三连拍，核对照片数、文件完整性、菜单与按键行为。之后再逐项开提示、亮度和观察。只有同一时基的实际全按、曝光、同步及独立光脉冲测量才能判定提速或漏闪。
 
 ## 许可
 
 本目录中新增的 FLASH 插件、查看器、测试与脚本适用 GPL-2.0-only。发行包 `COPYING` 包含许可全文。随包提供的上游 SDK 头文件来自 qh7574 的 Lutista+ 指定版本，保留原声明，适用上游 GPL-2.0-or-later。上游 Core 测试映像不随包发布。项目与 Panasonic 及闪光灯厂商无官方隶属关系。
+
+无线 `/flash` 页面、`S1_WEB.ELF` 构建与采集服务的实现/测试在仓库 [`collector/`](../../collector/)、[`docs/flash-wifi-upload.md`](../../docs/flash-wifi-upload.md) 与 [jasonyong-lab/s1-mod-lutista-plus](https://github.com/jasonyong-lab/s1-mod-lutista-plus) 的 `feature/flash-wifi` 分支。

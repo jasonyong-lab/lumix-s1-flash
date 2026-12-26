@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 ENTRY(plugin_init)
-MEMORY { slot (rwx) : ORIGIN = 0x00e90000, LENGTH = 64K }
+MEMORY { slot (rwx) : ORIGIN = 0x00ea0000, LENGTH = 64K }
 PHDRS { code PT_LOAD FLAGS(5); vars PT_LOAD FLAGS(6); }
 SECTIONS
 {

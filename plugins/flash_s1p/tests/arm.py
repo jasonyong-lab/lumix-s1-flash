@@ -9,12 +9,13 @@ import struct
 import unittest
 import zlib
 
-from unicorn import Uc, UcError, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE
+from unicorn import (Uc, UcError, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE,
+                     UC_HOOK_MEM_READ_UNMAPPED)
 from unicorn.arm_const import (UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC,
     UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_CPU_ARM_CORTEX_A7)
 
 from core import OUT, syms
-from s1p import BASE, SLOT, parse
+from s1p import ARENA, BASE, SLOT, parse
 
 ENV, CORE, STATE = 0xDFC000, 0xE00000, 0xE41000
 WORK, STACK, RET = 0x3000000, 0x3040000, 0x3008000
@@ -23,21 +24,50 @@ REG = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3]
 CAM = "B:\\"
 PLUGIN = CAM + "FLASH.S1P"
 FILES = CAM + "S1_PLUG.LST"
+# Stock RTOS allocator entry points used by Core 2.5. Core 2.5 calls these
+# with tag=1: heap fallback 2 MiB/flags 0x0400 (cached Pool 3), and the KV,
+# LUT, REMOTE and BACKUP bounce buffers with flags 0x0800 (uncached Pool 1).
+DRAM_ALLOC, DRAM_FREE = 0x005E96E0, 0x005E979A
+DRAM_GET_ADDR, DRAM_GET_SIZE, DMA_TO_CPU_VA = 0x005E991A, 0x005E995A, 0x004CB980
+# s1_heap.c: Pool 3 DMA 0x86100000..0x960FFFFF -> cached VA 0x06100000..
+# s1_photo.c/s1_kv.c: Pool 1 DMA 0x96100000..0xEFFFFFFF -> uncached VA
+# 0x16100000..0x6FFFFFFF. Both are dma-0x80000000. The MMU also maps Bank-1
+# uncached DMA 0x02000000..0x7FFFFFFF to VA dma+0x80000000; dram_to_va()
+# models the full verified table even though these allocators use Pool 3/1.
+DRAM_CACHED_VA, DRAM_UNCACHED_VA = 0x06100000, 0x16100000
+DRAM_WINDOW = 0x1000000  # mapped prefix of each pool, sufficient for boot
+DRAM_ALIGN = 128         # stock alloc: (size + 127) & ~127 for tag=1
+DRAM_POOLS = {
+    "pool3": (0x86100000, DRAM_CACHED_VA, 0x10000000),
+    "pool1": (0x96100000, DRAM_UNCACHED_VA, 0x59000000),
+}
+DRAM_FLAGS = {0x0400: "pool3", 0x0800: "pool1", 0: "pool1"}
 
 
 class Core:
-    def __init__(self, blob=None, listing=b"# SDK integration\r\nFLASH.S1P\r\n", variant="core"):
+    def __init__(self, blob=None, listing=b"# SDK integration\r\nFLASH.S1P\r\n", variant="core",
+                 plugins=None):
         self.blob = blob if blob is not None else (OUT / "FLASH.S1P").read_bytes()
         self.s = syms(OUT / variant / "test.elf")
         self.f = syms(OUT / "FLASH.elf")
         self.fs = {FILES: listing, PLUGIN: self.blob}
+        for name, data in (plugins or {}).items():
+            assert name not in ("FLASH.S1P",) and name.upper().endswith(".S1P")
+            self.fs[CAM + name] = data
         self.handles = {}
+        self.dram = {}
+        self.dram_next = 0
+        self.dram_pools = {name: {"next": 0, "free": []} for name in DRAM_POOLS}
         self.operations = []
         self.u = u = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
         u.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A7)
         for addr, size in ((ENV, 0xF51000 - ENV), (WORK, 0x40000), (0x26C0000, 0x50000),
                            (0x554000, 0x2000), (0x584000, 0x1000), (0x2900000, 0x1000),
-                           (0xA1000000, 0x4000000)):
+                           (0xA1000000, 0x4000000),
+                           (DRAM_CACHED_VA, DRAM_WINDOW), (DRAM_UNCACHED_VA, DRAM_WINDOW),
+                           (DRAM_ALLOC & ~0xFFF, 0x2000), (DMA_TO_CPU_VA & ~0xFFF, 0x1000),
+                           (0x013F0000, 0x1000),  # PB3 "LOAD" magic absent in this fixture
+                           (0x002B3000, 0x1000)):  # stock words zero: fingerprint hooks stay off
             u.mem_map(addr, size)
         u.mem_write(CORE, (OUT / variant / "test.raw").read_bytes())
         u.mem_write(BASE, b"\xAD" * SLOT)
@@ -48,22 +78,46 @@ class Core:
         env = [0x56453153, 2, 76, 1 << 16] + [0] * 7 + callbacks + [WORK + 0x4000, 2048, 0]
         self.write32(ENV, *env)
         hooks = {
-            "s1_heap_init": lambda *_: 0,  # no platform DRAM allocator in this test
             "s1_hook_inline": self.install, "s1_hook_bl": self.install,
             "s1_fs_file_exists": lambda p, *_: int(self.string(p) in self.fs),
             "s1_fs_dir_exists": lambda *_: 0,
+            # No subdirectories exist in this flat virtual card. Returning
+            # zero entries is the success result of an empty directory.
+            "s1_fs_dir_list": lambda *_: 0,
             0x58421C: lambda *_: 0,  # platform screen invalidate
             0x554058: lambda *a: self.open(*a), 0x55420A: lambda *a: self.close(*a),
             0x554218: lambda *a: self.read_file(*a),
             0x554248: lambda *a: self.write_file(*a), 0x5542FC: lambda *a: self.size(*a),
             callbacks[3]-1: lambda p, n, *_: zlib.crc32(self.bytes(p, n)),
             callbacks[4]-1: self.sha,
+            # Core 2.5's real heap, KV bounce buffer and BACKUP staging ask
+            # the stock RTOS allocator for blocks. Model the documented
+            # handle/DMA/uncached-VA boundary, not a private Core table.
+            DRAM_ALLOC: self.dram_alloc, DRAM_FREE: self.dram_free,
+            DRAM_GET_ADDR: self.dram_get_addr, DRAM_GET_SIZE: self.dram_get_size,
+            DMA_TO_CPU_VA: self.dram_to_va,
         }
         for va in callbacks[:3]:
             hooks[va-1] = lambda *_: 0
         for name, fn in hooks.items():
             addr = self.s[name] if isinstance(name, str) else name
             u.hook_add(UC_HOOK_CODE, self.intercept, fn, addr, addr)
+        self.stock_pages = set()
+        # Upstream plugins validate stock-firmware instruction fingerprints
+        # before installing optional hooks. Retail code is not loaded here:
+        # reads of its low VA window see zero, so those optional hooks stay
+        # off. Instruction fetches or writes never use this fallback.
+        if plugins:
+            u.hook_add(UC_HOOK_MEM_READ_UNMAPPED, self.stock_read, None, 0x00130000, 0x09FFFFFF)
+
+    def stock_read(self, u, access, address, size, value, ctx):
+        page = address & ~0xFFF
+        if page < 0x00130000 or page > 0x09FFF000:
+            return False
+        if page not in self.stock_pages:
+            self.stock_pages.add(page)
+            u.mem_map(page, 0x1000)
+        return True
 
     def bytes(self, p, n):
         return bytes(self.u.mem_read(p, n))
@@ -105,6 +159,92 @@ class Core:
     def sha(self, p, n, dst, _):
         self.u.mem_write(dst, hashlib.sha256(self.bytes(p, n)).digest())
         return 0
+
+    def dram_alloc(self, size, tag, flags, *_):
+        """Model the stock handle allocator's tag=1 Pool 3 / Pool 1 paths.
+
+        The stock allocator rounds the request up to 128 bytes. Its pool
+        selector maps flags 0x0400 to cached Pool 3 and 0x0800 to uncached
+        Pool 1 (with Pool 2 fallback on exhaustion; both pools are nearly
+        empty here). flags=0 also starts in uncached Pool 1 per s1_heap.c.
+        Only the mapped prefix of each large pool is modelled.
+        """
+        if tag != 1:
+            raise ValueError(f"unmodelled stock DRAM tag {tag:#x} (Core 2.5 callers use 1)")
+        if flags not in DRAM_FLAGS:
+            raise ValueError(f"unmodelled stock DRAM flags {flags:#x}")
+        span = (size + (DRAM_ALIGN - 1)) & ~(DRAM_ALIGN - 1)
+        if span == 0 or span > DRAM_WINDOW:
+            return 0xFFFFFFFF
+        name = DRAM_FLAGS[flags]
+        dma_base, va_base, pool_size = DRAM_POOLS[name]
+        limit = min(pool_size, DRAM_WINDOW)
+        pool = self.dram_pools[name]
+        offset = None
+        pool["free"].sort()
+        for i, (start, length) in enumerate(pool["free"]):
+            if length >= span:
+                offset = start
+                rest = length - span
+                if rest:
+                    pool["free"][i] = (start + span, rest)
+                else:
+                    pool["free"].pop(i)
+                break
+        if offset is None:
+            offset = pool["next"]
+            if offset + span > limit:
+                return 0xFFFFFFFF
+            pool["next"] += span
+        if self.dram_next >= 4096:
+            raise ValueError("too many live stock DRAM handles")
+        self.dram_next += 1
+        handle = 0x1000 + self.dram_next
+        va = va_base + offset
+        self.u.mem_write(va, b"\0" * span)
+        self.dram[handle] = {"pool": name, "offset": offset, "dma": dma_base + offset,
+                             "va": va, "size": span, "requested": size, "tag": tag,
+                             "flags": flags}
+        return handle
+
+    def dram_free(self, handle, *_):
+        if handle not in self.dram:
+            raise ValueError(f"stock DRAM free of unknown handle {handle:#x}")
+        rec = self.dram.pop(handle)
+        spans = self.dram_pools[rec["pool"]]["free"]
+        spans.append((rec["offset"], rec["size"]))
+        spans.sort()
+        merged = []
+        for start, length in spans:
+            if merged and merged[-1][0] + merged[-1][1] == start:
+                merged[-1] = (merged[-1][0], merged[-1][1] + length)
+            else:
+                merged.append((start, length))
+        spans[:] = merged
+        return 0
+
+    def dram_get_addr(self, handle, *_):
+        if handle not in self.dram:
+            raise ValueError(f"stock DRAM get_addr of unknown handle {handle:#x}")
+        return self.dram[handle]["dma"]
+
+    def dram_get_size(self, handle, *_):
+        if handle not in self.dram:
+            raise ValueError(f"stock DRAM get_size of unknown handle {handle:#x}")
+        return self.dram[handle]["size"]
+
+    def dram_to_va(self, dma, *_):
+        """The verified MC892 MMU window table (s1_photo.c, 0x00D18358)."""
+        dma &= 0xFFFFFFFF
+        if 0x82000000 <= dma < 0x96100000:
+            return dma - 0x80000000  # cached Bank-0 alias
+        if 0x96100000 <= dma < 0xF0000000:
+            return dma - 0x80000000  # uncached Bank-0 alias
+        if 0x02000000 <= dma < 0x80000000:
+            return dma + 0x80000000  # uncached Bank-1 alias
+        if dma >= 0xF0000000:
+            return dma              # already-translated high uncached VA
+        raise ValueError(f"DMA address outside the verified MMU windows: {dma:#x}")
 
     def open(self, h, p, disp, mode):
         path = self.string(p)
@@ -151,7 +291,7 @@ class Core:
         u.reg_write(UC_ARM_REG_SP, STACK)
         u.reg_write(UC_ARM_REG_LR, RET | 1)
         try:
-            u.emu_start(addr | 1, RET, count=3000000)
+            u.emu_start(addr | 1, RET, count=20000000)
         except UcError as exc:
             raise RuntimeError(f"{function} PC={u.reg_read(UC_ARM_REG_PC):#x} "
                                f"LR={u.reg_read(UC_ARM_REG_LR):#x}: {exc}") from exc
@@ -291,6 +431,86 @@ class TestArm(unittest.TestCase):
         self.assertEqual(c.bytes(BASE, len(img.data)), img.data)
         self.assertEqual(c.bytes(BASE+len(img.data)+img.bss, 16), b"\xAD"*16)
         self.assertEqual(c.word(c.s["s_active_count"]), 0)
+
+    def test_stock_dram_pools_alignment_and_reuse(self):
+        # s1_heap.c: flags 0x0400 -> Pool 3 cached. s1_kv/LUT/BACKUP:
+        # flags 0x0800 -> Pool 1 uncached. Requests are rounded to 128 B.
+        c = Core()
+        h_cached = c.dram_alloc(0x1234, 1, 0x0400)
+        self.assertEqual(c.dram_get_size(h_cached), 0x1280)
+        self.assertEqual(c.dram_get_addr(h_cached), 0x86100000)
+        self.assertEqual(c.dram_to_va(0x86100000), 0x06100000)
+        self.assertEqual(c.dram[h_cached]["va"], 0x06100000)
+        h_uc = c.dram_alloc(0x1234, 1, 0x0800)
+        self.assertEqual(c.dram_get_size(h_uc), 0x1280)
+        self.assertEqual(c.dram_get_addr(h_uc), 0x96100000)
+        self.assertEqual(c.dram_to_va(0x96100000), 0x16100000)
+        self.assertEqual(c.dram[h_uc]["va"], 0x16100000)
+        h_next = c.dram_alloc(0x4000, 1, 0x0800)
+        self.assertEqual(c.dram_get_addr(h_next), 0x96101280)
+        self.assertEqual(c.dram_get_size(h_next), 0x4000)
+        # The whole MMU table, not just addresses owned by live handles.
+        self.assertEqual(c.dram_to_va(0x50000000), 0xD0000000)
+        self.assertEqual(c.dram_to_va(0x82000000), 0x02000000)
+        self.assertEqual(c.dram_to_va(0x960FFFFF), 0x160FFFFF)
+        self.assertEqual(c.dram_to_va(0xEFFFFFFF), 0x6FFFFFFF)
+        self.assertEqual(c.dram_to_va(0xF8000000), 0xF8000000)
+        for bad in (0, 0x01FFFFFF, 0x80000000, 0x81FFFFFF):
+            with self.assertRaises(ValueError):
+                c.dram_to_va(bad)
+        with self.assertRaises(ValueError):
+            c.dram_alloc(128, 1, 0x2000)
+        with self.assertRaises(ValueError):
+            c.dram_alloc(128, 5, 0x0800)
+        # Free is handle checked, reclaims and coalesces; allocation reuses it.
+        c.dram_free(h_uc)
+        self.assertNotIn(h_uc, c.dram)
+        with self.assertRaises(ValueError):
+            c.dram_free(h_uc)
+        h_reuse = c.dram_alloc(0x1000, 1, 0x0800)
+        self.assertEqual(c.dram_get_addr(h_reuse), 0x96100000)
+        c.dram_free(h_reuse)
+        c.dram_free(h_next)
+        h_merged = c.dram_alloc(0x5000, 1, 0x0800)
+        self.assertEqual(c.dram_get_addr(h_merged), 0x96100000)
+        self.assertEqual(c.dram_get_size(h_merged), 0x5000)
+        # flags=0 starts in uncached Pool 1 per the stock selector comment.
+        c.dram_free(h_merged)
+        h_default = c.dram_alloc(0x80, 1, 0)
+        self.assertEqual(c.dram_get_addr(h_default), 0x96100000)
+        self.assertEqual(c.dram_to_va(0x96100000), 0x16100000)
+
+    def test_real_core25_five_upstream_plus_flash(self):
+        names = ("LUT.S1P", "UNLOCK.S1P", "TOOLS.S1P", "REMOTE.S1P", "BACKUP.S1P")
+        built = {name: (OUT / "upstream" / name).read_bytes() for name in names}
+        listing = b"# v2.5 default five + FLASH\r\n" + "".join(n+"\r\n" for n in names).encode()
+        listing += b"FLASH.S1P\r\n"
+        c = Core(listing=listing, plugins=built)
+        # BACKUP only registers its tab at boot when S1_BAK.BIN already exists;
+        # otherwise it performs a 512 KiB stock-EEPROM/RTOS-crypto export.
+        c.fs[CAM + "S1_BAK.BIN"] = b""
+        c.load()
+        self.assertEqual((c.word(STATE+20), c.word(STATE+24)), (6, 0), c.log)
+        handles = sorted((r["flags"], r["size"], r["dma"], r["va"])
+                         for r in c.dram.values())
+        self.assertEqual(handles, [
+            (0x0400, 2 * 1024 * 1024, 0x86100000, 0x06100000),
+            (0x0800, 8 * 1024, 0x96100000, 0x16100000),
+            (0x0800, 16 * 1024, 0x96102000, 0x16102000),
+        ])
+        self.assertNotIn("SLOT_BUSY", c.log)
+        titles = [c.string(c.call("s1_ui_get_tab_title", i)) for i in range(6)]
+        self.assertEqual(titles[5], "FLASH")
+        self.assertTrue(all(titles[:5]) and len(set(titles)) == 6, titles)
+        for name in names:
+            img = parse(built[name])
+            self.assertEqual(img.slot, names.index(name))
+            self.assertIn(name, c.log.splitlines())
+        self.assertFalse(c.handles)
+        self.assertEqual(c.word(c.s["s_active_count"]), 0)
+        c.call("s1_deinit_run_all", 0)
+        self.assertEqual(c.word(c.s["s_active_count"]), 0)
+        self.assertFalse(c.handles)
 
 
     def test_menu_and_shutter(self):

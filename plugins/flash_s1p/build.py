@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Build the standalone slot-4 plugin. Never invokes a camera or firmware packer."""
+"""Build the standalone slot-5 plugin. Never invokes a camera or firmware packer."""
 import argparse
 import hashlib
 import json
@@ -16,7 +16,7 @@ from s1p import BASE, SLOT, pack
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "build"
 ROOT = next((p for p in HERE.parents if (p / "references/lutista-plus/firmware/abi").is_dir()), HERE)
-DEFAULT_SDK = Path(os.environ.get("LUTISTA_SDK", ROOT / "references/lutista-plus"))
+DEFAULT_SDK = Path(os.environ.get("LUTISTA_SDK", ROOT / "references/lutista-plus-fork"))
 SOURCES = ["flash.c", "plugin.c", "menu.c", "export.c", "luma.c", "observe.c", "runtime.c"]
 COMMON = """-Wall -Wextra -Werror -std=c11 -finput-charset=UTF-8 -fexec-charset=UTF-8""".split()
 ARM_FLAGS = COMMON + """-mcpu=cortex-a7 -mthumb -mfloat-abi=soft -mno-unaligned-access -Os
@@ -93,7 +93,7 @@ def build(sdk):
     span = symbols["__bss_end"] - BASE
     blob = pack(data, entry, span - len(data))
     report = {
-        "format": "S1PL", "abi": "2.3", "full_abi": "2.4", "plugin": "FLASH.S1P", "slot": 4,
+        "format": "S1PL", "abi": "2.3", "full_abi": "2.5", "plugin": "FLASH.S1P", "slot": 5,
         "base": hex(BASE), "entry": hex(entry), "file_bytes": len(blob),
         "payload": len(data), "bss_span": span - len(data), "slot_free": SLOT - span,
         "max_static_frame": max(stack.values()), "frames": stack,

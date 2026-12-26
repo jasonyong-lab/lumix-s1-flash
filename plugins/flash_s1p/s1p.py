@@ -8,7 +8,7 @@ import zlib
 
 ARENA = 0x00E50000
 SLOT = 65536
-BASE = ARENA + 4 * SLOT
+BASE = ARENA + 5 * SLOT
 MAGIC = 0x4C503153
 HEADER = struct.Struct("<IHHIIIIII32s")
 CORE_MAGIC = 0x4B443153
@@ -35,7 +35,7 @@ def parse(blob: bytes, *, flash: bool = False) -> Image:
     if remain or not 0 <= slot < 16:
         raise ValueError("invalid slot")
     if flash and (base != BASE or entry != (BASE | 1) or minor != ABI[1]):
-        raise ValueError("expected FLASH.S1P for ABI 2.3+, slot 4")
+        raise ValueError("expected FLASH.S1P for ABI 2.3+, slot 5")
     if (size == 0 or size + bss > SLOT or len(blob) != size + HEADER.size or
             not base <= entry < base + size or not (entry & 1)):
         raise ValueError("invalid S1P length, BSS or Thumb entry")

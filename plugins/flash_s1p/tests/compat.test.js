@@ -12,8 +12,8 @@ const flash=read("FLASH.S1P");
 const sha=data=>createHash("sha256").update(data).digest();
 const card=makeCardCheck(sft,sha(flash).toString("hex"));
 
-test("Unchanged plugin passes both real Core markers, old logs lack physical edges",async()=>{
-  for (const [minor,dir] of [[3,"core23"],[4,"core"]]) {
+test("Same plugin passes real Core 2.4 and 2.5, their logs retain physical edges",async()=>{
+  for (const [minor,dir] of [[4,"core24"],[5,"core"]]) {
     const payload=read(dir+"/test.raw");
     const hdr=Buffer.alloc(64);
     const fields=[0x4b443153,0x00030002,0xe00000,0xe00001,payload.length,16,sft.crc32(payload)];
@@ -25,7 +25,7 @@ test("Unchanged plugin passes both real Core markers, old logs lack physical edg
     assert.equal(report.installed,true);
     const s=sft.parse(read("upgrade-2"+minor+".SFT"));
     assert.equal(s.abi,0x20000+minor);
-    assert.deepEqual(s.delta,[minor===3?null:149,190,181]);
-    assert.equal(s.presses.length,minor===3?0:1);
+    assert.deepEqual(s.delta,[149,190,181]);
+    assert.equal(s.presses.length,1);
   }
 });

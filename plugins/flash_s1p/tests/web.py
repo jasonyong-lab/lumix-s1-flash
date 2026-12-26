@@ -131,8 +131,8 @@ const waitForDecode=setInterval(()=>{
     import zlib
     def encoded(data):
         return base64.b64encode(data).decode("ascii")
-    mock = b"test-only_LUTISTA_CORE_2_4\0"
-    buffer = struct.pack("<IHHIIIIII32s", 0x4b443153, 2, 3, 0xe00000, 0xe00001, len(mock),
+    mock = b"test-only_LUTISTA_CORE_2_5\0"
+    buffer = struct.pack("<IHHIIIIII32s", 0x4b443153, 2, 5, 0xe00000, 0xe00001, len(mock),
                          0,zlib.crc32(mock),0,hashlib.sha256(mock).digest()) + mock
     script = """
 const pending=setInterval(()=>{
