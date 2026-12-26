@@ -480,6 +480,21 @@ class TestArm(unittest.TestCase):
         self.assertEqual(c.dram_get_addr(h_default), 0x96100000)
         self.assertEqual(c.dram_to_va(0x96100000), 0x16100000)
 
+    def test_first_boot_profiles_without_backup_sentinel(self):
+        for wifi in (False, True):
+            with self.subTest(wifi=wifi):
+                plugins = {"REMOTE.S1P": (OUT / "upstream/REMOTE.S1P").read_bytes()} if wifi else {}
+                listing = (b"REMOTE.S1P\r\n" if wifi else b"") + b"FLASH.S1P\r\n"
+                c = Core(listing=listing, plugins=plugins)
+                before = c.fs.copy()
+                c.load()
+                self.assertEqual((c.word(STATE+20), c.word(STATE+24)), (1 + wifi, 0), c.log)
+                self.assertEqual(c.string(c.call("s1_ui_get_tab_title", int(wifi))), "FLASH")
+                self.assertEqual(c.fs, before)
+                self.assertFalse(any("S1_BAK.BIN" in op[1] for op in c.operations))
+                c.call("s1_deinit_run_all", 0)
+                self.assertFalse(c.handles)
+
     def test_real_core25_five_upstream_plus_flash(self):
         names = ("LUT.S1P", "UNLOCK.S1P", "TOOLS.S1P", "REMOTE.S1P", "BACKUP.S1P")
         built = {name: (OUT / "upstream" / name).read_bytes() for name in names}

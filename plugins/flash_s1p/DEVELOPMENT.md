@@ -2,6 +2,19 @@
 
 ## 复跑入口
 
+为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
+
+### 本地 review1 精简卡
+
+使用 Wi-Fi fork 的本地提交 `7aa2e4d`，不设置默认采集域名。运行该 fork 的 `tools/build_lutista.py`，再在本目录用该 fork 作为 `--sdk`、旧 Core 2.4 作为 `--compat-sdk` 运行 `verify.py --web`。下面的 `SD` 代表此次构建的 `out/sd_card` 目录，`DEST` 为独立的电脑端输出目录，切勿指向卡。
+
+```sh
+python -B review_bundle.py SD DEST
+python -B tests/review_profiles.py SD DEST
+```
+
+脚本固定核对本次复核的四个二进制文件，要求 Core、FLASH 和 REMOTE 与仿真输入匹配。更换工具链或默认域名将影响摘要，须重新复核。离线包只列 FLASH，Wi-Fi 包只列 REMOTE 和 FLASH。两包的 CHECK.html 都在电脑上离线检查所选文件。通用的 FLASH.html 只解析插件结构与清单，不验证 ELF 配对。复核测试不执行真实 Linux 服务启动，不包含任何机身刷写。
+
 开发依赖为 Python 3.12、Arm GNU Toolchain 13.3.Rel1、带 POSIX threads 的原生 GCC、Unicorn 2.1.4 与 Node.js 22+。运行界面测试还需 Chrome、Chromium 或 Edge。交付的插件和单文件查看器本身不需要这些开发工具。建议把源码和交叉工具链解到无空格的英文短路径。以下命令在源码目录执行，Windows 可以把 `python` 换成 `py -3.12`。
 
 - 发行包的 `source` 目录包含源码，旁边的 `references/lutista-plus-fork` 提供编译所需的 SDK 头文件。在 `source` 运行 `python -B build.py` 即可重建插件，交叉工具链须在 PATH 中。发布脚本现在也在这个路径放头文件，因此解包后的“从包内源码重建”能真实跑通。

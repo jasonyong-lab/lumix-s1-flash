@@ -290,10 +290,10 @@ async function loadCard(files) {
     if (id!==cardTask) return;
     const rows=report.images.map(p=>"<tr><td>"+esc(p.name)+"</td><td>"+p.slot+
       "</td><td>"+p.span+" B</td><td>2."+p.minor+"</td></tr>").join("");
-    const status=report.installed?"已列入当前版本，无需合并":
+    const status=report.core.runtime===4?"仅供升级对照，未生成清单":report.installed?"已列入当前版本，无需合并":
          "未发现槽位冲突，可生成合并清单";
     out.innerHTML='<p class="summary"><b>'+status+'</b>　<span class="badge">Core 2.'+report.core.runtime+' 标记</span></p>'+
-      (report.core.runtime===3?'<p class="warn">2.3 兼容模式可用配灯和 JPEG 相关功能。物理全按及相关功能需要 2.4。</p>':"")+
+      (report.core.runtime===4?'<p class="warn">请先核实 Core 2.5 测试环境，再检查清单。</p>':"")+
       (rows ? '<div class="scroller"><table><thead><tr><th>原清单</th><th>槽位</th>'+
       '<th>装载大小</th><th>文件 ABI</th></tr></thead><tbody>'+rows+'</tbody></table></div>':"")+
       (report.warning?'<p class="warn">'+report.warning+'</p>':"")+

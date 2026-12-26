@@ -46,6 +46,9 @@ def build_upstream_plugins(sdk):
         setattr(module, attr, tool(name))
     module.build_linux_kstub()
     plugins = sdk / "firmware/plugins"
+    # Hardened REMOTE builds pin the exact companion ELF at compile time.
+    if 's1_web_pin.h' in (plugins / "remote_plugin.c").read_text(encoding="utf-8"):
+        module.build_linux_web_elf(dst / "S1_WEB.ELF")
     paths = {}
     for name, slot, minor, neon in PLUGINS:
         out = dst / (name + ".S1P")

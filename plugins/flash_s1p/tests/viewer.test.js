@@ -125,6 +125,8 @@ test("Core 2.5 keeps slot 5 for FLASH while upstream slots 3 and 4 stay occupied
   const result=await card.inspect([core25,list(names.join("\n")),...existing]);
   assert.equal(result.core.minor,5);
   assert.equal(result.core.runtime,5);
+  assert.match(result.warning,/S1_BAK\.BIN/);
+  assert.match(result.warning,/S1_WEB\.ELF/);
   assert.equal(result.installed,false);
   assert.deepEqual(result.images.map(x=>x.slot),[0,1,2,3,4]);
   assert.equal(Buffer.from(result.result).toString(),names.join("\n")+"\r\nFLASH.S1P\r\n");
@@ -135,7 +137,7 @@ test("Core 2.5 keeps slot 5 for FLASH while upstream slots 3 and 4 stay occupied
   assert.equal(six.images[5].minor,3);
 });
 
-test("Card ABI gate recognizes 2.3 through 2.5 and rejects unknown or inconsistent versions",async()=>{
+test("Card ABI gate limits installation to 2.5 and rejects unknown or inconsistent versions",async()=>{
   const core25=img("S1_DK.BIN",imageBlob(read("core/test.raw"),undefined,5));
   const next=p("NEXT.S1P",6,5);
   const ok=await card.inspect([core25,list("NEXT.S1P"),next]);
@@ -145,6 +147,12 @@ test("Card ABI gate recognizes 2.3 through 2.5 and rejects unknown or inconsiste
   const flashOn24=await card.inspect([core24,list(""),f]);
   assert.equal(flashOn24.core.runtime,4);
   assert.equal(flashOn24.installed,false);
+  assert.equal(flashOn24.result,null);
+  for (const marker of ["LUTISTA_CORE_2_3\0","LUTISTA_CORE_2_5\0LUTISTA_CORE_2_6\0",
+                        "LUTISTA_CORE_2_4\0LUTISTA_CORE_2_5\0"]) {
+    const bad=img("S1_DK.BIN",imageBlob(Buffer.from(marker)));
+    await assert.rejects(()=>card.inspect([bad,list("")]));
+  }
   for (const payload of [
     imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_6\0"),undefined,5),
     imageBlob(Buffer.from("fixture_LUTISTA_CORE_2_5\0"),undefined,6),

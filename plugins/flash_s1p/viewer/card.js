@@ -53,12 +53,12 @@ function makeCardCheck(sft,expected) {
     if (core) {
       // Some pinned builds declare the ABI floor in their file header while
       // the embedded runtime marker states the service table they expose.
-      // Only the verified 2.3/2.4/2.5 markers are accepted, and the header
-      // may not claim more than the runtime marker.
-      const matches=new TextDecoder("latin1").decode(payload).match(/LUTISTA_CORE_2_(3|4|5)\x00/);
-      need(minor>=first && minor<=latest && matches && minor<=Number(matches[1]),
-        "未找到已验证的 Lutista+ Core 2.3、2.4 或 2.5 标记，或文件头 ABI 不一致。");
-      return {name,minor,slot,span,runtime:Number(matches[1])};
+      const markers=Array.from(new TextDecoder("latin1").decode(payload)
+        .matchAll(/LUTISTA_CORE_(\d+)_(\d+)\x00/g));
+      need(markers.length===1 && markers[0][1]==="2" && /^[45]$/.test(markers[0][2]) &&
+           minor>=first && minor<=Number(markers[0][2]),
+        "需要唯一的 Core 2.5 标记（2.4 仅供升级对照），且文件头 ABI 必须一致。");
+      return {name,minor,slot,span,runtime:Number(markers[0][2])};
     } else need(minor<=latest, "插件声明的 ABI 高于 2.5。");
     if (name===plugin) {
       need(addr===base && (await digest(data))===expected,"与此发行包不一致，请先核对已有 FLASH 和备份。");
@@ -95,9 +95,14 @@ function makeCardCheck(sft,expected) {
       check(names.length<16,"插件槽已满。");
       if (map.has(plugin)) await inspectImage(plugin,await bytes(plugin),false);
     }
-    const result=installed?null:append(list);
-    return {core,images,installed,result,pluginPresent:map.has(plugin),
-            warning:names.length>=12?"当前已列出至少 12 个插件，需核对 Core 的 12 个菜单名额。":""};
+    const result=installed || core.runtime!==latest ? null : append(list);
+    const warnings=[];
+    if (names.length>=12) warnings.push("当前已列出至少 12 个插件，需核对 Core 的 12 个菜单名额。");
+    if (names.includes("BACKUP.S1P"))
+      warnings.push("上游 BACKUP 启动时会尝试导出机身校准数据到 S1_BAK.BIN。首次测试建议另用仅含 FLASH 的测试卡。");
+    if (names.includes("REMOTE.S1P"))
+      warnings.push("本页不检查 S1_WEB.ELF。复核包请另用随包 CHECK.html 核对 REMOTE 与 ELF 是否配套。");
+    return {core,images,installed,result,pluginPresent:map.has(plugin),warning:warnings.join(" ")};
   }
   return {inspect,parseListing,inspectImage};
 }

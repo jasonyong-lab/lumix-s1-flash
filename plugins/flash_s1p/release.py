@@ -22,6 +22,7 @@ ZIP_NAME = PACKAGE + ".zip"
 DIST = HERE / "dist"
 
 SOURCE_FILES = (
+    "review_bundle.py", "review_check.html",
     "build.py", "release.py", "verify.py", "make_viewer.py", "s1p.py",
     "flash.c", "flash.h", "plugin.c", "plugin.h", "menu.c", "export.c",
     "luma.c", "observe.c", "runtime.c", "plugin.ld",
@@ -113,16 +114,21 @@ def rebuild_from_zip(archive_path, expected):
             print(f"PASS clean rebuild from zip: {len(rebuilt)} B, identical bytes")
 
 
-def make_release(sdk, compat):
+def make_release(sdk, compat, destination=DIST):
+    destination = destination.resolve()
+    if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
+        raise ValueError(f"Refusing to replace existing assets in {destination}. Use --output with a fresh directory.")
     verify(sdk, web=True, compat=compat)
     blob = (OUT / "FLASH.S1P").read_bytes()
     html = (OUT / "FLASH.html").read_text(encoding="utf-8")
     if hashlib.sha256(blob).hexdigest() not in html:
         raise ValueError("viewer does not embed the current FLASH.S1P digest")
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir()
-    stage = DIST / PACKAGE
+    # Do not recursively delete an existing release (including the Wi-Fi
+    # and collector bundles). Recheck after verification in case of a race.
+    destination.mkdir(parents=True, exist_ok=True)
+    if any(destination.iterdir()):
+        raise ValueError(f"Output directory is no longer empty: {destination}")
+    stage = destination / PACKAGE
     stage.mkdir()
     shutil.copy2(OUT / "FLASH.S1P", stage / "FLASH.S1P")
     shutil.copy2(OUT / "FLASH.html", stage / "FLASH.html")
@@ -138,25 +144,26 @@ def make_release(sdk, compat):
     bundled_sdk = stage / "references" / "lutista-plus-fork"
     shutil.copytree(upstream / "firmware" / "abi", bundled_sdk / "firmware" / "abi")
     shutil.copy2(upstream / "LICENSE", bundled_sdk / "LICENSE")
-    archive_path = DIST / ZIP_NAME
+    archive_path = destination / ZIP_NAME
     write_zip(stage, archive_path)
     rebuild_from_zip(archive_path, blob)
-    shutil.copy2(OUT / "FLASH.S1P", DIST / "FLASH.S1P")
-    shutil.copy2(OUT / "FLASH.html", DIST / "FLASH.html")
-    sums = "\n".join(f"{sha256(DIST / name)}  {name}" for name in
+    shutil.copy2(OUT / "FLASH.S1P", destination / "FLASH.S1P")
+    shutil.copy2(OUT / "FLASH.html", destination / "FLASH.html")
+    sums = "\n".join(f"{sha256(destination / name)}  {name}" for name in
                      ("FLASH.S1P", "FLASH.html", ZIP_NAME)) + "\n"
-    (DIST / "SHA256SUMS.txt").write_text(sums, encoding="ascii", newline="\n")
+    (destination / "SHA256SUMS.txt").write_text(sums, encoding="ascii", newline="\n")
     print(sums, end="")
-    print(f"PASS release assets in {DIST}")
-    return DIST
+    print(f"PASS release assets in {destination}")
+    return destination
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sdk", type=Path, default=DEFAULT_SDK, help="Lutista+ Core 2.5 source tree")
     ap.add_argument("--compat-sdk", type=Path, help="optional earlier Core 2.4 source tree")
+    ap.add_argument("--output", type=Path, default=DIST, help="empty or new release directory")
     args = ap.parse_args()
     try:
-        make_release(args.sdk.resolve(), args.compat_sdk.resolve() if args.compat_sdk else None)
+        make_release(args.sdk.resolve(), args.compat_sdk.resolve() if args.compat_sdk else None, args.output)
     except (OSError, ValueError, RuntimeError) as exc:
         sys.exit(str(exc))

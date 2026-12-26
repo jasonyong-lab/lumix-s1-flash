@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FLASH · @PROFILE@ 卡文件复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181f;color:#eff6f8;font:16px/1.7 system-ui,sans-serif}
+main{margin:7vh auto;max-width:670px;padding:24px}small{color:#86ded0;letter-spacing:.1em}
+h1{font-size:28px;margin:10px 0}p{color:#c1d0dc}button{background:#93e4cd;font:inherit;font-weight:700;color:#122429;border:none;border-radius:8px;padding:11px 20px;cursor:pointer}
+li{display:flex;justify-content:space-between;border-bottom:1px solid #334552;padding:12px 0}
+ul{padding:0}strong{display:block;color:#ffd393;margin:18px 0}.ok{color:#93e4cd}
+</style>
+<main>
+<small>DC-S1　/　V2.40　 ·　 @PROFILE@</small>
+<h1>开机前核对测试卡</h1>
+<p>从同一张卡的根目录一次选中全部 BIN、LST、S1P 和 ELF 文件。只在本机读取，逐个比对大小和 SHA-256。请用电脑上的新版 Chrome 或 Edge 打开。</p>
+<button id="pick">选择卡上文件</button><input type="file" multiple hidden id="files" accept=".bin,.lst,.s1p,.elf">
+<ul id="rows"></ul>
+<strong id="status" aria-live="polite">尚未检查</strong>
+<p>只能检查你选中的文件。请自行确认没有漏选或混入旧配置。结果不代表真机验收通过。请勿将此包刷入机身。</p>
+</main>
+<script>
+"use strict";
+const pins=@PINS@;
+const el=id=>document.getElementById(id);
+let serial=0;
+function draw(info){
+  el("rows").replaceChildren(...Object.keys(pins).map(n=>{
+    const row=document.createElement("li"), tag=document.createElement("span");
+    tag.textContent=info[n]||"待核对";
+    if(info[n]==="一致")tag.className="ok";
+    row.append(n,tag);return row;
+  }));
+}
+async function inspect(files){
+  const run=++serial, status=el("status"), info={};
+  status.className="";status.textContent="核对中…";draw(info);
+  try{
+    if(!globalThis.crypto?.subtle)throw Error("当前浏览器不支持本地 SHA-256");
+    const seen=new Set();
+    for(const f of files){
+      const n=f.name.toUpperCase();
+      if(!Object.hasOwn(pins,n)||seen.has(n))throw Error("多余或重复文件 "+f.name);
+      seen.add(n);
+      if(f.size!==pins[n][0]){info[n]="长度错误";continue;}
+      const buf=await f.arrayBuffer();
+      const sum=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buf)),
+        x=>x.toString(16).padStart(2,"0")).join("");
+      info[n]=sum===pins[n][1]?"一致":"摘要错误";
+    }
+    if(run!==serial)return;
+    for(const n of Object.keys(pins))if(!seen.has(n))info[n]="缺少";
+    if(Object.values(info).some(v=>v!=="一致"))throw Error("文件不完整或版本不匹配");
+    draw(info);status.className="ok";status.textContent="所选文件与 @PROFILE@ 复核包逐字节摘要一致";
+  }catch(e){
+    if(run!==serial)return;
+    draw(info);status.textContent="请勿开机 · "+e.message;
+  }
+}
+el("pick").onclick=()=>{++serial;draw({});el("status").className="";el("status").textContent="等待选择";el("files").click();};
+el("files").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";inspect(files);};
+draw({});
+</script>
+</html>
