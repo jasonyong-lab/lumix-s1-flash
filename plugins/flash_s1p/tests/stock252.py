@@ -63,7 +63,11 @@ def toggle(c):
     c.main("自动闪光采集并存卡")
     c.button(16)
     c.tick(c.ms+80)
-    return {k:v for k,v in c.fs.items() if k.startswith(CAM+"S1_UD_")}
+    # Reinsert the whole virtual card. Saving this preference must not
+    # depend on preserving only the two shared Core settings files.
+    assert CAM+"FLAUTO.CFG" in c.fs
+    assert not any(op[0]=="open" and op[3] and "S1_UD_" in op[1] for op in c.operations)
+    return c.fs.copy()
 
 
 c = boot({})
