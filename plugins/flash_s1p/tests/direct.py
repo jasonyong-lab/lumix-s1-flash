@@ -336,8 +336,13 @@ def loopback(card):
         thread = threading.Thread(target=svc.serve_forever, daemon=True)
         thread.start()
         url = f"https://127.0.0.1:{svc.server_address[1]}/flash"+API
+        # The MSYS launcher can expand @file itself, losing the binary
+        # payload before curl sees it. Use the native Windows CLI for this
+        # host-side substitution even with the SDK build tools on PATH.
+        curl = (str(Path(os.environ["SystemRoot"])/"System32"/"curl.exe")
+                if os.name == "nt" else shutil.which("curl"))
         def post(args, body, cfg, ca, wrong_root=False, wrong_token=False):
-            argv = [shutil.which("curl.exe" if os.name == "nt" else "curl"), *args[1:-1], url]
+            argv = [curl, *args[1:-1], url]
             channels = []
             def path(data, name):
                 if sys.platform.startswith("linux"):
@@ -476,7 +481,7 @@ def negatives(card):
     print("PASS cancellation before/during upload, hung client timeout, new SFT after joining")
 
 
-def isolation(card):
+def isolation():
     for direct in (False,True):
         base = SD if direct else UPSTREAM
         obj = OBJ if direct else UPSTREAM/"work"
@@ -512,7 +517,7 @@ def test(card):
     print("PASS ARM STA, two reads, bearer via pipe, verified receipt, no repeat")
     loopback(card)
     negatives(card)
-    isolation(card)
+    isolation()
 
 
 if __name__ == "__main__":
