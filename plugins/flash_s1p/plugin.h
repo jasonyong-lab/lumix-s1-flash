@@ -27,6 +27,8 @@ typedef struct {
     uint32_t previous, period, pace_status, fault, repeat;
     uint32_t tail_state, tail_rt, tail_ui, tail_count;
     int32_t automatic;
+    int32_t auto_kv;
+    uint32_t auto_dirty, auto_armed, auto_resume, auto_error, auto_saved;
     uint32_t auto_session, quiet_count, quiet_rt, quiet_ui, photo_seq, quiet_photo;
     int32_t tag, pace, interval, power, iso, steps, origin, sample, observe, tail;
     char file[16];

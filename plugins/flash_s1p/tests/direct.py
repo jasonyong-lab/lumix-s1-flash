@@ -33,6 +33,8 @@ import export_agent
 
 BASE = "https://xn--29s59y3n6a.site/flash"
 API = "/api/flash/v1/sessions"
+HEALTH = "/api/flash/v1/health"
+HEALTHY = b'{"ok":true,"service":"s1-flash-collector","api":1}\n200:application/json; charset=utf-8'
 MAGIC = b"S1-FLASH-UPLOAD/1\n" + BASE.encode("ascii") + b"\n"
 CTRL, DATA, QUEUE = 0x81060000, 0x81070000, WORK+0x18000
 UPSTREAM = OUT/"upstream"
@@ -155,6 +157,8 @@ class Camera:
         u.hook_add(UC_HOOK_INTR, self.syscall)
         self.fds = {i:bytearray() for i in range(3)}
         self.child, self.status, self.posted = None, None, []
+        self.probes = 0
+        self.health = lambda *_: (0, HEALTHY)
         self.waiting = self.aborted = self.started = False
         self.wifi = True
         self.sleep = 0
@@ -191,10 +195,10 @@ class Camera:
         assert env == ["LD_LIBRARY_PATH=/usr/pvc/lib"]
         assert CODE not in str(args) and CODE not in str(env)
         assert args[1:3] == ["-q","--silent"]
-        assert args[-1] == BASE+API and args.count(BASE+API) == 1
+        assert args[-1] in (BASE+API,BASE+HEALTH)
+        assert sum(arg.startswith("https:") for arg in args) == 1
         assert args[args.index("--proto")+1] == "=https" and "--tlsv1.2" in args
         assert not {"-L", "--location", "--insecure", "-k"}.intersection(args)
-        assert args[args.index("--config")+1] == "-"
         assert args[args.index("--max-redirs")+1] == "0"
         def channel(option, prefix):
             value = args[args.index(option)+1]
@@ -202,13 +206,20 @@ class Camera:
             return bytes(self.fds[int(value[len(prefix):])])
         ca = channel("--cacert", "/proc/self/fd/")
         assert hashlib.sha256(ssl.PEM_cert_to_DER_cert(ca.decode())).hexdigest() == ROOT_PIN
-        body = channel("--data-binary", "@/proc/self/fd/")
-        server.validate_sft(body)
         cfg = bytes(self.fds[0])
-        assert cfg == ('header = "Authorization: Bearer '+CODE+'"\n').encode()
         assert CODE.encode() not in self.u.mem_read(DATA, 16468)
-        self.posted.append(body)
-        status, reply = self.reply(args, body, cfg, ca)
+        if args[-1] == BASE+HEALTH:
+            self.probes += 1
+            assert not cfg and not {"--config","--data-binary","--header"}.intersection(args)
+            assert all(CODE.encode() not in buf for buf in self.fds.values())
+            status, reply = self.health(args, None, cfg, ca)
+        else:
+            assert args[args.index("--config")+1] == "-"
+            body = channel("--data-binary", "@/proc/self/fd/")
+            server.validate_sft(body)
+            assert cfg == ('header = "Authorization: Bearer '+CODE+'"\n').encode()
+            self.posted.append(body)
+            status, reply = self.reply(args, body, cfg, ca)
         self.status = status << 8
         self.fds[1].extend(reply)
         context, self.fds, stack = self.child
@@ -276,13 +287,14 @@ class Camera:
             pass
         elif num == 114:
             assert a in (83,84) and self.status is not None
-            if a == 83 or not self.waiting:
+            if a == 83 or not self.waiting or not self.posted:
                 u.mem_write(b, struct.pack("<I", self.status))
                 result = a
         elif num == 158:
             self.rt.tick(u)
         elif num == 162:
-            self.sleep += 1
+            seconds, nanos = struct.unpack("<II", u.mem_read(a,8))
+            self.sleep += max(1,seconds*10+nanos//100000000)
             self.words(12, self.word(12)+1)
             self.states.append(self.word(252))
             self.success, self.skipped = self.word(48), self.word(416)
@@ -363,7 +375,7 @@ def loopback(card):
         curl = (str(Path(os.environ["SystemRoot"])/"System32"/"curl.exe")
                 if os.name == "nt" else shutil.which("curl"))
         def post(args, body, cfg, ca, wrong_root=False, wrong_token=False):
-            argv = [curl, *args[1:-1], url]
+            argv = [curl, *args[1:-1], url if body else url.replace(API,HEALTH)]
             channels = []
             def path(data, name):
                 if sys.platform.startswith("linux"):
@@ -380,7 +392,8 @@ def loopback(card):
                 return str(p)
             try:
                 argv[argv.index("--cacert")+1] = path(ca if wrong_root else cert.read_bytes(), "ca.pem")
-                argv[argv.index("--data-binary")+1] = "@"+path(body, "sample.SFT")
+                if body:
+                    argv[argv.index("--data-binary")+1] = "@"+path(body, "sample.SFT")
                 env = {k:v for k,v in os.environ.items() if not k.lower().endswith("_proxy")}
                 result = subprocess.run(argv, input=cfg.replace(CODE.encode(), b"invalid") if wrong_token else cfg,
                                         capture_output=True, timeout=18, env=env, pass_fds=tuple(channels))
@@ -395,7 +408,9 @@ def loopback(card):
         try:
             for error, flag in [("wrong_root",TLS), ("wrong_token",DENIED)]:
                 cam = Camera(card, {NAME:A}, reply=lambda *a: post(*a, **{error: True}))
+                cam.health = cam.reply
                 assert cam.run() == flag and not cam.success
+                assert len(cam.posted) == int(error == "wrong_token")
             cam = Camera(card, {NAME:A, "FL00000B.SFT":B, "FL00000C.SFT":A}, reply=post)
             result = cam.run(230)
             assert result == OK and cam.success == 3 and cam.posted == [A,B,A], (result,cam.success)
@@ -410,6 +425,7 @@ def loopback(card):
             print("PASS TLS 1.2, untrusted CA, 401, two 201s, duplicate 200, verified Agent ZIP")
             captured = capture_pair()
             cam = Camera(card, captured, reply=post)
+            cam.health = post
             assert cam.run(210) == OK and cam.success == 2 and cam.posted == list(captured.values())
             dest = temp/"auto.zip"
             assert export_agent.export(root,dest,synthetic=True) == export_agent.verify(dest) == 4
@@ -424,10 +440,22 @@ def loopback(card):
 
 
 def negatives(card):
+    for failure in ((0,b"login\n200:text/html"),(0,HEALTHY+b"\0"),(6,b""),(60,b"")):
+        cam = Camera(card,{NAME:A})
+        cam.health = lambda *_: failure
+        cam.run(1250)
+        assert not cam.posted and cam.probes == (1 if failure[0]==60 else 3)
+    cam = Camera(card,{NAME:A})
+    cam.health = lambda *_: (0,HEALTHY) if cam.probes > 3 else (6,b"")
+    assert cam.run(1700)==OK and cam.probes==4 and cam.posted==[A]
+    cam = Camera(card,{})
+    cam.run(1200)
+    assert not cam.posted and not cam.probes
+    print("PASS empty queue, no bearer on health, captive portal, DNS outage and recovery")
     for mode in (0,1,3):
         cam = Camera(card, {NAME:A}, mode=mode)
         cam.run(5)
-        assert not cam.posted and not card.c.operations
+        assert not cam.probes and not cam.posted and not card.c.operations
     cam = Camera(card, {NAME:A})
     cam.wifi = False
     cam.run(25)
@@ -483,7 +511,7 @@ def negatives(card):
             (28,b"",NETWORK,3), (35,b"",TLS,1), (77,b"",TLS,1),
             (127,b"",CLIENT,1), (63,b"",BAD_ACK,1)):
         cam = Camera(card, {NAME:A}, reply=lambda *_: (rc,response))
-        result = cam.run(1250 if attempts > 1 else 12)
+        result = cam.run(1850 if attempts > 1 else 12)
         assert (result,len(cam.posted),cam.success) == (want,attempts,int(want == OK)), (result,want,attempts)
     print("PASS duplicate, false/malformed/oversized receipts, redirects, denial, throttling, unavailable client, TLS, capped retries")
     cam = Camera(card,{NAME:A})
@@ -504,7 +532,7 @@ def negatives(card):
     assert not cam.posted and cam.word(60) == 0
     cam = Camera(card,{})
     def export_after_join(camera):
-        if camera.sleep == 80:
+        if camera.sleep >= 80:
             card.c.fs[CAM+NAME] = A
     cam.on_sleep = export_after_join
     assert cam.run(320) == OK and cam.posted == [A]

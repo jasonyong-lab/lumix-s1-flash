@@ -632,9 +632,62 @@ class TestArm(unittest.TestCase):
         self.assertEqual(c.word(c.s["s_active_count"]),0)
         c.write_file = write
         self.auto_switch(c)
+        self.assertIn("已关",c.toast())
+        c.tick(c.ms+80)
+        self.auto_switch(c)
         self.assertIn("请先导出",c.toast())
         self.assertEqual(c.export()[:4],b"SFT1")
         self.assertFalse(c.handles)
+
+    def test_auto_reboot(self):
+        def reboot(fs):
+            c = Core()
+            c.fs.update(fs)
+            c.load()
+            c.tick(c.ms+80)
+            return c
+        c = reboot({})
+        original = c.fs.copy()
+        c.main("自动闪光采集并存卡")
+        c.packet(16,16,physical=False)
+        c.packet(0,released=16,physical=False)
+        c.tick(c.ms+80)
+        self.assertEqual(c.fs,original)
+        self.assertEqual(c.word(c.s["s_active_count"]),0)
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        changed = set(c.fs)-set(original)
+        self.assertEqual(len(changed),1)
+        c = reboot(c.fs)
+        self.assertEqual(c.word(c.s["s_active_count"]),1)
+        before = c.operations.copy()
+        for _ in range(600):
+            c.tick(c.ms+100)
+        self.assertEqual(c.operations,before)
+        c.photo(c.ms+40)
+        c.tick(c.ms+80)
+        c.tick(c.ms+5100)
+        self.assertEqual(sum(k.endswith(".SFT") for k in c.fs),1)
+        self.assertNotIn(".SFT",c.toast())
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        self.assertEqual(reboot(c.fs).word(c.s["s_active_count"]),0)
+        for key in set(c.fs)-set(original):
+            if not key.endswith(".SFT"):
+                after = reboot({**c.fs,key:b"corrupt"})
+                self.assertEqual(after.word(after.s["s_active_count"]),0)
+
+    def test_auto_preference_failure(self):
+        c = Core()
+        c.load()
+        c.write_file = lambda *_:0
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        self.assertIn("设置写入失败",c.toast())
+        self.assertEqual(c.word(c.s["s_active_count"]),0)
+        before = c.operations.copy()
+        c.tick(c.ms+5100)
+        self.assertEqual(c.operations,before)
 
     def test_auto_capacity(self):
         c = Core()

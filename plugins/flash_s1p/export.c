@@ -126,5 +126,6 @@ void fl_export_pending(void)
         return;
     }
     fl.saved = 1;
-    fl_toast(fl.file,S1_UI_TOAST_OK);
+    if (fl.auto_session) ++fl.auto_saved;
+    else fl_toast(fl.file,S1_UI_TOAST_OK);
 }

@@ -4,17 +4,17 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### review4 精简卡
+### review5 精简卡
 
-在下方检出的 Wi-Fi fork `962fb0c5c0b40786e0e366b5d6e57d9a421427cd` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
+在下方检出的 Wi-Fi fork `781571ecd0fdc99e905a7120b216e7cd4536f03c` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
 
 ```sh
 python -B verify.py --web --sdk build/sdk25 --compat-sdk build/sdk24
 python -B tests/direct.py build/sdk25
 python -B review_bundle.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
 python -B tests/review_profiles.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review4.zip
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review4.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review5.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review5.zip
 ```
 
 打包脚本锁定 Core、FLASH 和两组配套的 REMOTE/ELF 摘要，并逐字节比对仿真输入。更换工具链或地址须重新复核。每个 CHECK.html 都在本机检查所选文件，仅直传版含授权配置生成器。请勿把配置文件、真实上传码或设备文件放入仓库。
@@ -28,7 +28,7 @@ python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review4.zip
 
 ```sh
 git clone https://github.com/jasonyong-lab/s1-mod-lutista-plus.git build/sdk25
-git -C build/sdk25 checkout --detach 962fb0c5c0b40786e0e366b5d6e57d9a421427cd
+git -C build/sdk25 checkout --detach 781571ecd0fdc99e905a7120b216e7cd4536f03c
 git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk24
 git -C build/sdk24 checkout --detach 163abd86e7273b00b19bd986963ab252d912a342
 python -m pip install unicorn==2.1.4
@@ -37,7 +37,7 @@ python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
 python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 21,324 B、SHA-256 `d76658b537eb2a578a6dbd8280477759c6102b4035613b21e0a075c8a1ad7fa8`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 22,228 B、SHA-256 `78a68ce91a936102a7cb7a1771c541445d8f9edd2f9f19887a160a8e6cea84e3`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 
@@ -59,7 +59,7 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 
 ### 自动采集
 
-在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。开机默认关闭。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。请等文件名提示再关机。关闭采集会尝试保存最后一组，写卡失败会停用自动采集并保留内存记录，请在关机前重试导出。 自动采集与手动记录、快门事件观察、两秒停录互斥。由 Core 定时器核对事件数、照片回调序号、按键状态、在途写入与两路时钟。仅有半按、缩略图或估算帧不导出。没有原厂写卡忙信号，静默窗口为保守估计。断电前未完成的记录可能丢失。
+在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。首次默认关闭。机身按 SET 开关后等 SAVING 消失，同卡重启保留选择。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。成功不弹窗，等 FLASH 中 SD 计数增加且写卡灯熄灭再关机。WAIT 或 BUSY 表示尚未完成。关闭采集会尝试保存最后一组，写卡失败会暂停采集并保留内存记录，请关机前关闭自动采集并重试导出。CHECK CARD 表示设置未存妥，重启请复核开关。 自动采集与手动记录、快门事件观察、两秒停录互斥。由 Core 定时器核对事件数、照片回调序号、按键状态、在途写入与两路时钟。仅有半按、缩略图或估算帧不导出。没有原厂写卡忙信号，静默窗口为保守估计。断电前未完成的记录可能丢失。
 
 ### 与机型相关的只读值
 
@@ -101,3 +101,7 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 本目录中新增的 FLASH 插件、查看器、测试与脚本适用 GPL-2.0-only。发行包 `COPYING` 包含许可全文。随包提供的上游 SDK 头文件来自 qh7574 的 Lutista+ 指定版本，保留原声明，适用上游 GPL-2.0-or-later。上游 Core 测试映像不随包发布。项目与 Panasonic 及闪光灯厂商无官方隶属关系。
 
 无线 `/flash` 页面、`S1_WEB.ELF` 构建与采集服务的实现/测试在仓库 [`collector/`](../../collector/)、[`docs/flash-wifi-upload.md`](../../docs/flash-wifi-upload.md) 与 [jasonyong-lab/s1-mod-lutista-plus](https://github.com/jasonyong-lab/s1-mod-lutista-plus) 的 `feature/flash-wifi` 分支。
+
+### 原版加装包回归
+
+从 [v2.5.2](https://github.com/qh7574/s1-mod-lutista-plus/releases/tag/v2.5.2) 取得源码和原发布 ZIP，打包后运行 `python -B tests/stock252.py SDK252 LutistaPlus-v2.5.2-sd_card.zip DEST`。校验原包摘要，逐字比较启动列表，使用该标签源码编译的 Core 和原包五个 S1P。预置备份哨兵，模拟外设、卡、两路时钟和 JPEG 回调，未运行零售固件。

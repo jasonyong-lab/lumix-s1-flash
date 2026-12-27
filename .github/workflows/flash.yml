@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jasonyong-lab/s1-mod-lutista-plus
-          ref: 962fb0c5c0b40786e0e366b5d6e57d9a421427cd
+          ref: 781571ecd0fdc99e905a7120b216e7cd4536f03c
           path: .sdk/2.5
           persist-credentials: false
       - name: Fetch pinned Lutista+ Core 2.4 sources for upgrade contrast

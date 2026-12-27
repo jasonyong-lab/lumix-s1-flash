@@ -377,6 +377,19 @@ static const S1UiItem brightness_items[] = {
 };
 PAGE(light_page,"连拍亮度|Burst light",brightness_items);
 
+FMT(auto_status)
+    if (fl.auto_kv < 0) add(&b,"N/A");
+    else if (fl.auto_dirty) add(&b,"SAVING...");
+    else if (fl.auto_error) add(&b,"CHECK CARD");
+    else if (fl.auto_resume) add(&b,"WAIT");
+    else if (fl.automatic && !fl.auto_session) add(&b,"PAUSED");
+    else {
+        if (!fl.auto_session) add(&b,"OFF  ");
+        else if (fl.phase != RECORDING) add(&b,"BUSY  ");
+        else add(&b,FL_LOAD(&fl.recorder.reserved) ? "WAIT  " : "ON  ");
+        add(&b,"SD "); number(&b,fl.auto_saved);
+    }
+}
 FMT(core_version)
     add(&b,"2."); number(&b,fl.api->abi_minor);
     add(&b,fl.physical ? "  KEY + JPEG" : "  JPEG");
@@ -461,6 +474,7 @@ static const S1UiItem main_items[] = {
     ACT("导出到卡|Export to card","SAVE",fl_action_save,S1_UI_FLAG_CONFIRM),
     TOGGLE("松开后静默两秒停录|Auto-stop after 2s quiet",&fl.tail,fl_settings_change),
     TOGGLE("自动闪光采集并存卡|Auto capture + save",&fl.automatic,fl_auto_change),
+    INFO("本卡记忆·本次已存|Remembered / saved",auto_status),
     INFO("运行时版本|Core version",core_version)
 };
 static const S1UiItem float_items[] = {
