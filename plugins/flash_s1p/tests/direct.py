@@ -315,6 +315,27 @@ class Camera:
         return self.word(252)
 
 
+def capture_pair():
+    """Use the shipped FLASH menu once, then shoot two groups without SAVE."""
+    c = Core(listing=b"REMOTE.S1P\r\nFLASH.S1P\r\n",
+             plugins={"REMOTE.S1P": (SD/"REMOTE.S1P").read_bytes()})
+    c.load()
+    c.call("s1_ui_open_menu")
+    c.button(2)
+    c.main("自动闪光采集并存卡")
+    c.button(16)
+    for frames in (1,3):
+        for _ in range(frames):
+            c.photo(c.ms+200)
+            c.tick(c.ms+60)
+        c.tick(c.ms+5200)
+    result = {n[3:]:b for n,b in c.fs.items() if n.endswith(".SFT")}
+    assert len(result) == 2 and not c.handles
+    assert [struct.unpack_from("<I",b,48)[0] for b in result.values()] == [1,3]
+    c.call("s1_deinit_run_all",0)
+    return result
+
+
 def loopback(card):
     """Pass the firmware's argv and pipe bytes to real curl, substituting
     only the ephemeral local trust root and destination. Never connect off-host."""
@@ -387,6 +408,15 @@ def loopback(card):
                     assert z.read("raw/"+hashlib.sha256(body).hexdigest()+".SFT") == body
                 assert all(CODE.encode() not in z.read(name) for name in z.namelist())
             print("PASS TLS 1.2, untrusted CA, 401, two 201s, duplicate 200, verified Agent ZIP")
+            captured = capture_pair()
+            cam = Camera(card, captured, reply=post)
+            assert cam.run(210) == OK and cam.success == 2 and cam.posted == list(captured.values())
+            dest = temp/"auto.zip"
+            assert export_agent.export(root,dest,synthetic=True) == export_agent.verify(dest) == 4
+            with zipfile.ZipFile(dest) as z:
+                for body in captured.values():
+                    assert z.read("raw/"+hashlib.sha256(body).hexdigest()+".SFT") == body
+            print("PASS auto capture -> card -> direct HTTPS -> verified raw records")
         finally:
             svc.shutdown()
             svc.server_close()

@@ -460,6 +460,7 @@ static const S1UiItem main_items[] = {
     SUB("记录回看|Review",review_page,status),
     ACT("导出到卡|Export to card","SAVE",fl_action_save,S1_UI_FLAG_CONFIRM),
     TOGGLE("松开后静默两秒停录|Auto-stop after 2s quiet",&fl.tail,fl_settings_change),
+    TOGGLE("自动闪光采集并存卡|Auto capture + save",&fl.automatic,fl_auto_change),
     INFO("运行时版本|Core version",core_version)
 };
 static const S1UiItem float_items[] = {

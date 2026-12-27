@@ -14,7 +14,7 @@ COLLECTOR = "https://xn--29s59y3n6a.site/flash"
 SDK_REV = "962fb0c5c0b40786e0e366b5d6e57d9a421427cd"
 PINS = {
     "S1_DK.BIN": "29f36712af02533a77b8881229a76bc8e1dea998f1c30a81ba54b953aef58045",
-    "FLASH.S1P": "c186b1e0a66c4fc273f047b408417947cf918477e298a976a885c78e0d80845f",
+    "FLASH.S1P": "d76658b537eb2a578a6dbd8280477759c6102b4035613b21e0a075c8a1ad7fa8",
     "REMOTE.S1P": "9bc379dfc206c0b2a508aef1f5906807ad405b2323abdd8ff23a909306e9ba28",
     "S1_WEB.ELF": "324c8dc22ca4e684e6fd63ccdb41962ba4599b4ab262ad1ed08a467d665018c3",
 }
@@ -28,7 +28,7 @@ SETUP = f"""
 <h2>首次设置闪光直传</h2>
 <p>目标为 <code id="base">{COLLECTOR}</code>（杨宇轩.site）。配置文件只在本机生成。请输入项目提供的专用只写上传码，切勿填写相机或 Wi-Fi 密码。</p>
 <label>上传码<input id="code" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="仅限专用上传码"></label>
-<p>打开机内 REMOTE 的“联网并上传闪光记录”后，将发送这张卡根目录里已有及新保存的合格 FLASH 记录，含按键和 JPEG 时间、设置、测试标签及可选亮度统计，供项目组下载分析。照片和视频不会上传。不想分享的记录请先移出测试卡。</p>
+<p>打开机内 REMOTE 的“联网并上传闪光记录”后，将发送这张卡根目录里已有及新保存的合格 FLASH 记录，含按键和 JPEG 时间、设置、测试标签及可选亮度统计，供项目组下载分析。启用自动采集时也可能包含未闪光的拍摄事件。照片和视频不会上传。不想分享的记录请先移出测试卡。</p>
 <label><input type="checkbox" id="consent"> 我同意按上述范围自动上传，并了解 FLASH.UPL 明文保存上传码。</label>
 <button id="save" disabled>保存 FLASH.UPL 到测试卡</button>
 <strong id="notice" aria-live="polite"></strong>
@@ -68,7 +68,7 @@ def profile(sd, direct, mode):
 
 
 def archive_name(mode):
-    return f"FLASH-{mode}-review3.zip"
+    return f"FLASH-{mode}-review4.zip"
 
 
 def pack(target, name, data):
@@ -76,13 +76,14 @@ def pack(target, name, data):
     html = Path(__file__).with_name("review_check.html").read_text(encoding="utf8")
     html = html.replace("@PROFILE@", name).replace("@PINS@", json.dumps(pins))
     html = html.replace("@SETUP@", SETUP if name == MODES[2] else "")
-    note = f"""FLASH 0.2.0-beta.3 · {name} · 未经真机验收
+    note = f"""FLASH 0.2.0-beta.4 · {name} · 未经真机验收
 仅供已有正常引导的初代 DC-S1 / MC892 V2.40。严禁当机身固件刷入。请保留原卡，使用独立空白测试卡。
 完全关机，等写卡结束。只复制 sd_card 里的文件到卡根目录，请勿混搭旧版本、其他插件或配置。
 重新插入电脑，从电脑打开 CHECK.html，选中卡根目录的全部运行文件复核。FLASH.html 供离线查看。
 首次先用 01-Offline 验证菜单、正常单拍、快门透传及导出。通过后再选一个联网包独立测试。
-闪光采集时在 FLASH 选标签，开始记录，正常拍摄，完全松开快门并等写卡结束，按“停止并存卡”。
-也可以先停录回看，再手动导出。松开快门和自动停录本身均不写卡。日志为卡根目录的 FLxxxxxx.SFT。
+在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。
+开机默认关闭。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。请等文件名提示再关机。关闭采集会尝试保存最后一组，写卡失败会停用自动采集并保留内存记录，请在关机前重试导出。
+手动模式也可先停录回看，再手动导出。日志为卡根目录的 FLxxxxxx.SFT。
 出现异常请停止测试，等写卡完成再正常关机，恢复原卡。请勿共享机身备份、整卡、密钥或照片。
 """
     if name == MODES[1]:
@@ -105,7 +106,7 @@ def pack(target, name, data):
                   "FLASH.html": (OUT / "FLASH.html").read_bytes()})
     files["COPYING"] = (Path(__file__).resolve().parents[2]/"LICENSES/GPL-2.0.txt").read_bytes()
     files["SOURCE.txt"] = (f"""GPL-2.0-only FLASH and GPL-2.0-or-later Lutista+ components
-FLASH https://github.com/jasonyong-lab/lumix-s1-flash/tree/v0.2.0-beta.3/plugins/flash_s1p
+FLASH https://github.com/jasonyong-lab/lumix-s1-flash/tree/v0.2.0-beta.4/plugins/flash_s1p
 Core / REMOTE / Web https://github.com/jasonyong-lab/s1-mod-lutista-plus/tree/{SDK_REV}
 Build instructions in plugins/flash_s1p/DEVELOPMENT.md
 """).encode()

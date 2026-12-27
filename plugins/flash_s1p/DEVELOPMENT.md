@@ -4,7 +4,7 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### review3 精简卡
+### review4 精简卡
 
 在下方检出的 Wi-Fi fork `962fb0c5c0b40786e0e366b5d6e57d9a421427cd` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
 
@@ -13,8 +13,8 @@ python -B verify.py --web --sdk build/sdk25 --compat-sdk build/sdk24
 python -B tests/direct.py build/sdk25
 python -B review_bundle.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
 python -B tests/review_profiles.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review3.zip
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review3.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review4.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review4.zip
 ```
 
 打包脚本锁定 Core、FLASH 和两组配套的 REMOTE/ELF 摘要，并逐字节比对仿真输入。更换工具链或地址须重新复核。每个 CHECK.html 都在本机检查所选文件，仅直传版含授权配置生成器。请勿把配置文件、真实上传码或设备文件放入仓库。
@@ -37,7 +37,7 @@ python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
 python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 20,436 B、SHA-256 `c186b1e0a66c4fc273f047b408417947cf918477e298a976a885c78e0d80845f`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 21,324 B、SHA-256 `d76658b537eb2a578a6dbd8280477759c6102b4035613b21e0a075c8a1ad7fa8`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 
@@ -56,6 +56,10 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 插件通过 Core 注册菜单、键事件、照片处理、uiTSK 计时器和退出回调。按键回调始终返回 PASS。插件未安装私有钩子、改写指令、调用底层快门函数、写入热靴寄存器或注入虚拟按键。注册照片服务时 Core 可能安装自己的共享处理钩子，默认照片处理关闭。关闭插件功能不代表退回原厂环境。机内菜单配置保存由 Core 负责，Core 可能在退出菜单时写入配置文件。插件日志仅在明确确认后写入。
 
 两个写入来源使用会话编号、原子槽位和在途写入计数。停止接收后等待已有槽位提交完成，再排序回看，不在生产者中等待。最多 512 条，尝试超额写入后停止本轮。每次只导出有效条数。卡端文件名采用 `FL`、六位十六进制与 `.SFT`，从 16 个候选名中检查文件、目录和只读打开结果。Core 只提供创建或覆盖，检查和创建之间不能排除其他写入者抢占同名文件。文件分块写入，关闭后重新打开，逐字节核对并检查长度。每个方向最多 64 次传输。写卡和回读运行在确认动作之后的 UI 定时回调，慢卡可能使菜单短时停顿。失败保留内存数据，不删除卡上文件。
+
+### 自动采集
+
+在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。开机默认关闭。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。请等文件名提示再关机。关闭采集会尝试保存最后一组，写卡失败会停用自动采集并保留内存记录，请在关机前重试导出。 自动采集与手动记录、快门事件观察、两秒停录互斥。由 Core 定时器核对事件数、照片回调序号、按键状态、在途写入与两路时钟。仅有半按、缩略图或估算帧不导出。没有原厂写卡忙信号，静默窗口为保守估计。断电前未完成的记录可能丢失。
 
 ### 与机型相关的只读值
 

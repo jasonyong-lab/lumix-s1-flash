@@ -125,6 +125,8 @@ static void photo_event(void *arg, S1PhotoPass *p)
 {
     (void)arg;
     if (!p || !FL_LOAD(&fl.alive)) return;
+    /* Continue tracking activity even after the 512-row recorder fills. */
+    FL_ADD(&fl.photo_seq, 1);
     uint32_t ticket = FL_LOAD(&fl.recorder.active);
     uint32_t target = FL_LOAD(&fl.target);
     if (!ticket && (!target || FL_LOAD(&fl.source))) return;
@@ -182,8 +184,18 @@ static void finish_record(void)
     if (!fl_finish(&fl.recorder, fl_rt(), fl_ui(), &fl.review)) return;
     fl.has_data = fl.recorder.log.h.count != 0u;
     fl.phase = REVIEW;
+    if (fl.auto_session && !fl.review.frames) {
+        /* Half presses, estimates and thumbnails alone are not photos. */
+        fl.has_data = 0;
+        fl.phase = IDLE;
+        return;
+    }
     if (fl.has_data && (fl.review.tag == 1 || fl.review.tag == 2))
         fl.pair[fl.review.tag - 1] = fl.review;
+    if (fl.auto_session) {
+        fl.phase = SAVING;
+        return;
+    }
     if (!fl.has_data) fl_toast("没有事件|No events", S1_UI_TOAST_WARN);
     else if (fl.review.flags) fl_toast("已停止，请检查记录|Stopped. Check log", S1_UI_TOAST_WARN);
     else fl_toast("已停止，可回看或导出|Review or export", S1_UI_TOAST_OK);
@@ -216,10 +228,55 @@ static int tail_done(void)
            ticks < 4000u && age < ticks*24u && age > ticks*6u;
 }
 
+static int start_session(void);
+
+/* Stay off the shutter and JPEG paths. Count quiet time only while both
+ * clocks advance normally, with no keys held or outstanding producers. */
+static int auto_quiet(void)
+{
+    uint32_t count = FL_LOAD(&fl.recorder.reserved);
+    if (!count) return 0;
+    uint32_t now = fl_rt(), ui = fl_ui();
+    uint32_t photos = FL_LOAD(&fl.photo_seq);
+    uint32_t elapsed = now - fl.quiet_rt, ticks = ui - fl.quiet_ui;
+    if (count != fl.quiet_count || photos != fl.quiet_photo ||
+        held_bits() || FL_LOAD(&fl.recorder.writers) ||
+        elapsed >= 30000u || ticks >= 4000u ||
+        elapsed > ticks*24u+100u || ticks*6u > elapsed+100u) {
+        fl.quiet_count = count;
+        fl.quiet_photo = photos;
+        fl.quiet_rt = now;
+        fl.quiet_ui = ui;
+        return 0;
+    }
+    return elapsed >= 5000u && ticks >= 385u;
+}
+
+static void auto_tick(void)
+{
+    if (fl.phase == RECORDING) {
+        if (!auto_quiet()) return;
+        close_record();
+    } else if (fl.phase == DRAINING) finish_record();
+    if (fl.phase == DRAINING || held_bits()) return;
+    if (fl.phase == SAVING) {
+        fl_export_pending();
+        if (!fl.saved) fl.automatic = 0; /* leave REVIEW intact for retry */
+    }
+    fl.auto_session = 0;
+    if (fl.automatic && start_session() != 0) fl.automatic = 0;
+    if (!fl.automatic) fl.api->ui_invalidate();
+}
+
 static void timer_event(void *ctx)
 {
     (void)ctx;
     if (!FL_LOAD(&fl.alive)) return;
+    if (fl.auto_session) {
+        auto_tick();
+        pace_tick();
+        return;
+    }
     if (fl.phase == SAVING) {
         fl_export_pending();
         return;
@@ -244,10 +301,19 @@ int fl_action_record(void *ctx)
 {
     (void)ctx;
     if (!FL_LOAD(&fl.alive) || fl.repeat) return -1;
+    if (fl.auto_session) {
+        fl_toast("请先关闭自动采集|Turn off auto capture", S1_UI_TOAST_WARN);
+        return -1;
+    }
     if (fl.phase == RECORDING) {
         close_record();
         return 0;
     }
+    return start_session();
+}
+
+static int start_session(void)
+{
     if (fl.phase == DRAINING || fl.phase == SAVING || fl.learn.active) {
         fl_toast("请先结束当前任务|Finish current task", S1_UI_TOAST_WARN);
         return -1;
@@ -287,10 +353,34 @@ int fl_action_record(void *ctx)
     fl.file[0] = 0;
     fl.phase = RECORDING;
     fl_clear(&fl.review, sizeof(fl.review));
+    if (fl.automatic) {
+        fl.auto_session = 1;
+        fl.quiet_count = 0;
+        return 0;
+    }
     fl_toast(!fl.physical ? "记录中，仅 JPEG|Recording JPEG only" :
              fl.mapping ? "记录中|Recording" : "记录中，快门未校准|REC. Keys not set",
              S1_UI_TOAST_INFO);
     return 0;
+}
+
+void fl_auto_change(int32_t value)
+{
+    if (!FL_LOAD(&fl.alive)) return;
+    if (value) {
+        if (fl.auto_session || fl.phase == RECORDING || fl.api->abi_minor < 5u ||
+            fl.observe || fl.tail || fl.repeat) {
+            fl.automatic = 0;
+            fl_toast("需 2.5，先停录并关闭观察和两秒停录|Check Core and modes", S1_UI_TOAST_WARN);
+            return;
+        }
+        if (start_session() != 0) { fl.automatic = 0; return; }
+        fl_toast("自动采集已开，静默五秒存卡|Auto capture on", S1_UI_TOAST_INFO);
+    } else if (fl.auto_session) {
+        if (fl.phase == RECORDING) close_record();
+        fl_toast(fl.phase == IDLE ? "自动采集已关|Auto capture off" :
+                 "已关，等待存卡，请勿关机|Finishing save", S1_UI_TOAST_INFO);
+    }
 }
 
 /* A separate, explicit shortcut. Never schedule a write from shutter events,
@@ -298,7 +388,7 @@ int fl_action_record(void *ctx)
 int fl_action_stop_save(void *ctx)
 {
     (void)ctx;
-    if (!FL_LOAD(&fl.alive) || fl.repeat || fl.learn.active ||
+    if (!FL_LOAD(&fl.alive) || fl.repeat || fl.learn.active || fl.auto_session ||
         (fl.phase != RECORDING && fl.phase != REVIEW)) return -1;
     if (held_bits()) {
         fl_toast("请先松开快门|Release shutter", S1_UI_TOAST_WARN);

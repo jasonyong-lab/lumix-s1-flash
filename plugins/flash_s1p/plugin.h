@@ -26,6 +26,8 @@ typedef struct {
     uint32_t photo_on, notified, target, source, sample_on;
     uint32_t previous, period, pace_status, fault, repeat;
     uint32_t tail_state, tail_rt, tail_ui, tail_count;
+    int32_t automatic;
+    uint32_t auto_session, quiet_count, quiet_rt, quiet_ui, photo_seq, quiet_photo;
     int32_t tag, pace, interval, power, iso, steps, origin, sample, observe, tail;
     char file[16];
     FlProbe probe;
@@ -46,6 +48,7 @@ uint32_t fl_rt(void);
 uint32_t fl_ui(void);
 void fl_toast(const char *msg, uint8_t style);
 int fl_action_record(void *ctx);
+void fl_auto_change(int32_t value);
 int fl_action_stop_save(void *ctx);
 int fl_action_clear(void *ctx);
 int fl_action_calibrate(void *ctx);
