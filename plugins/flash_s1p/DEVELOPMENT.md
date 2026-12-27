@@ -4,7 +4,7 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### review6 精简卡
+### review7 精简卡
 
 在下方检出的 Wi-Fi fork `781571ecd0fdc99e905a7120b216e7cd4536f03c` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
 
@@ -13,8 +13,8 @@ python -B verify.py --web --sdk build/sdk25 --compat-sdk build/sdk24
 python -B tests/direct.py build/sdk25
 python -B review_bundle.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
 python -B tests/review_profiles.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review6.zip
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review6.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review7.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review7.zip
 ```
 
 打包脚本锁定 Core、FLASH 和两组配套的 REMOTE/ELF 摘要，并逐字节比对仿真输入。更换工具链或地址须重新复核。每个 CHECK.html 都在本机检查所选文件，仅直传版含授权配置生成器。请勿把配置文件、真实上传码或设备文件放入仓库。
@@ -37,7 +37,7 @@ python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
 python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 23,000 B、SHA-256 `6968355778d29fc94188a02516493ebd4a06a2bcd12e8d86634c4812af529bf3`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 23,484 B、SHA-256 `e97cf99d14878f5712c73727db7ad59860d3bbf5a14762a7f6e7b4ed7fccb628`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 
@@ -113,3 +113,7 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ### 跟踪基座
 
 GitHub Actions 每日查看 Lutista+ 的最新正式版、附件摘要及两个上游仓库 HEAD。变化触发检查失败。维护者需区分文档变动与 ABI、槽位、文件布局和启动逻辑变化，经原包验证和实机测试后再扩展安装范围。更新时同步根目录 AGENTS.md、FLASH-USB.json、发布校验及 tests/upstream_watch.py。CI 使用固定版本，不自动执行新上游代码。
+
+### 开关存储故障回归
+
+beta.5 与 beta.6 在关闭时分别写入两份共享 KV。模拟卡返回正常写入长度却破坏尾字节时，两份 CRC 都失效。beta.7 不再调用 KV 读写开关，且不迁移旧值。只在启动卡使用独立的 FLAUTO.CFG，固定 16 字节，严格匹配包含终止符的版本标记，短文件或异常内容默认关闭并拒绝覆盖。写入后检查关闭结果，重新打开、核对长度和每个字节。读回不代表设备断电后一定持久化。关闭失败后 SET 只重试关闭。若始终无法保存，关机换卡并保留异常文件。

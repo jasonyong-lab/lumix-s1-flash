@@ -378,8 +378,9 @@ static const S1UiItem brightness_items[] = {
 PAGE(light_page,"连拍亮度|Burst light",brightness_items);
 
 FMT(auto_status)
-    if (fl.auto_kv < 0) add(&b,"需要 Core 2.5|Requires Core 2.5");
+    if (fl.auto_store < 0) add(&b,"需要 Core 2.5|Requires Core 2.5");
     else if (fl.auto_dirty) add(&b,"正在保存设置|Saving preference");
+    else if (fl.auto_error == 2u) add(&b,"关闭未保存，SET 重试|Retry OFF with SET");
     else if (fl.auto_error) add(&b,"设置未保存，请查卡|Check card");
     else if (fl.auto_resume) add(&b,"请松开快门|Release shutter");
     else if (fl.automatic && !fl.auto_session)

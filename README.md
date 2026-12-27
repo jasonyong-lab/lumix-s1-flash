@@ -1,5 +1,7 @@
 # FLASH · LUMIX DC-S1 闪光采集
 
+beta.7 修复　请暂停安装 beta.5 和 beta.6。卡写入异常时旧版连续刷新共享设置，可能导致其他插件设置丢失。新版开关独立存入 FLAUTO.CFG，写完回读。旧版升级后首次须重新按 SET 开启。“关闭未保存”表示本次已停、重启仍可能恢复，按 SET 重试。仍失败请换卡或在关机后保留原文件排查。
+
 **给 AI Agent**　用户要通过 USB 安装时，先读 [AGENTS.md](AGENTS.md)（[纯文本](https://raw.githubusercontent.com/jasonyong-lab/lumix-s1-flash/main/AGENTS.md)）和 [FLASH-USB.json](FLASH-USB.json)。只加装卡端插件，默认离线。没有明确的安装授权时先只读检查。
 
 ## 把这一句话发给能操作电脑的 Agent
@@ -26,6 +28,6 @@ MC892 QEMU 菜单布局预览，电脑代绘字形。[首次开启前](docs/flas
 
 正常保存不弹窗。“手动记录”包含快门校准、标签、记录、回看和导出。“拍摄工具”包含拍摄节奏、连拍配灯、手动降功率、连拍亮度和运行时版本。需要恢复时，把“请按原仓库 AGENTS.md 恢复这张卡安装前的状态”发给原 Agent，保留它给出的备份目录。
 
-[下载本次加装包](https://github.com/jasonyong-lab/lumix-s1-flash/releases/download/v0.2.0-beta.6/FLASH-LutistaPlus-2.5.2.zip) · [全部测试包](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.6) · [完整功能和测试说明](REFERENCE.md) · [另用独立卡测试 Wi-Fi 上传](docs/flash-wifi-upload.md) · [后端分析](collector/AGENT-EXPORT.md)
+[下载本次加装包](https://github.com/jasonyong-lab/lumix-s1-flash/releases/download/v0.2.0-beta.7/FLASH-LutistaPlus-2.5.2.zip) · [全部测试包](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.7) · [完整功能和测试说明](REFERENCE.md) · [另用独立卡测试 Wi-Fi 上传](docs/flash-wifi-upload.md) · [后端分析](collector/AGENT-EXPORT.md)
 
 [持续验证](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml) · [上游变更检查](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/base-watch.yml) · [开发说明](plugins/flash_s1p/DEVELOPMENT.md) · [GPL-2.0-only 插件许可](LICENSES/GPL-2.0.txt)

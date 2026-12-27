@@ -27,7 +27,7 @@ with zipfile.ZipFile(stock) as z, zipfile.ZipFile(target / ADDON) as a:
     assert plan["installed_sha256"] == {"FLASH.S1P":PINS["FLASH.S1P"],
                                         "S1_PLUG.LST":sha(a.read("S1_PLUG.LST"))}
     for pin in [*plan["unchanged_sha256"].values(),*plan["installed_sha256"].values(),
-                plan["archive_sha256"],plan["previous_plugin_sha256"],plan["original_list_sha256"]]:
+                plan["archive_sha256"],plan["previous_plugin_sha256"],plan["beta6_plugin_sha256"],plan["original_list_sha256"]]:
         assert pin in guide
     if not assemble:  # Release bytes are pinned to the release toolchain.
         assert sha((target/ADDON).read_bytes())==plan["archive_sha256"]

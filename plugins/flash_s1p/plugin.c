@@ -272,30 +272,19 @@ static void auto_tick(void)
     fl.api->ui_invalidate();
 }
 
-#define AUTO_KEY "flash.auto.v1"
-#define AUTO_ON 0x464C4101u
-
-/* One user decision per card. Keep all VFS operations out of key and
- * photo callbacks. Supersede both alternating KV slots on opt-out. */
+/* User actions only. No I/O from the key or photo callback. */
 static void save_preference(void)
 {
     fl.auto_dirty = 0;
-    uint32_t v = fl.auto_armed ? AUTO_ON : 0u;
-    int rc = fl.api->kv_set_u32(fl.auto_kv,AUTO_KEY,v);
-    if (!rc) rc = fl.api->kv_flush();
-    if (!rc && !v) {
-        rc = fl.api->kv_set_u32(fl.auto_kv,AUTO_KEY,2u);
-        if (!rc) rc = fl.api->kv_flush();
-    }
-    fl.auto_error = rc != 0;
-    if (rc) {
-        /* Never leave an unconfirmed ON pending for a later Core flush. */
-        (void)fl.api->kv_set_u32(fl.auto_kv,AUTO_KEY,0u);
+    uint32_t on = fl.auto_armed;
+    fl.auto_error = 0;
+    if (fl_store_preference(on)) {
+        fl.auto_error = on ? 1u : 2u;
         fl.automatic = fl.auto_armed = 0;
         if (fl.auto_session && fl.phase == RECORDING) close_record();
-        fl_toast(v ? "设置写入失败，已停用|Not saved. Disabled" :
-                 "关闭未保存，重启请检查|Check switch on restart", S1_UI_TOAST_WARN);
-    }
+        fl_toast(on ? "设置写入失败，重启请检查|Check card before restart" :
+                 "关闭未保存，按 SET 重试|OFF not saved. Retry SET", S1_UI_TOAST_WARN);
+    } else fl.auto_store = (int32_t)on;
     fl.api->ui_invalidate();
 }
 
@@ -409,9 +398,15 @@ void fl_auto_change(int32_t value)
         fl_toast("请在机身按 SET|Use camera SET", S1_UI_TOAST_WARN);
         return;
     }
+    if (fl.auto_error == 2u) {
+        /* Retrying a failed opt-out must not reactivate capture. */
+        fl.automatic = fl.auto_armed = 0;
+        fl.auto_dirty = 1;
+        return;
+    }
     if (!!value == !!fl.auto_armed) return;
     if (value) {
-        if (fl.auto_session || fl.phase == RECORDING || fl.auto_kv < 0 ||
+        if (fl.auto_session || fl.phase == RECORDING || fl.auto_store < 0 ||
             fl.observe || fl.tail || fl.repeat) {
             fl.automatic = 0;
             fl_toast("需 2.5，先停录并关闭观察和两秒停录|Check Core and modes", S1_UI_TOAST_WARN);
@@ -617,14 +612,9 @@ int plugin_init(const S1SdkApi *api)
     if (api->ui_register_plugin(&fl_menu) < 0) goto fail;
     fl.period = (uint32_t)fl.interval;
     fl.test_power = fl.power;
-    fl.auto_kv = -1;
-    if (api->abi_minor >= 5u && api->kv_open_self && api->kv_get_u32 &&
-        api->kv_set_u32 && api->kv_flush) {
-        fl.auto_kv = api->kv_open_self();
-        uint32_t v = 0;
-        if (fl.auto_kv >= 0 && !api->kv_get_u32(fl.auto_kv,AUTO_KEY,&v) && v == AUTO_ON)
-            fl.automatic = fl.auto_armed = fl.auto_resume = 1;
-    }
+    fl.auto_store = fl_load_preference();
+    if (fl.auto_store == 1)
+        fl.automatic = fl.auto_armed = fl.auto_resume = 1;
     return 0;
 fail:
     shutdown(0, S1_DEINIT_ROLLBACK);

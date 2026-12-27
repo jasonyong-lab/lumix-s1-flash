@@ -57,6 +57,72 @@ static int transfer(const S1SdkApi *a, const uint8_t *src, uint32_t size, int wr
     return 0;
 }
 
+/* The Core's two shared KV slots also hold unrelated plugins' settings.
+ * Never flush them for FLASH opt-in. One card-local file, exact-length
+ * markers. Damage or an unknown format must never turn recording on. */
+static const uint8_t pref[2][16] = {"S1FLASH/1:OFF\r\n", "S1FLASH/1:YES\r\n"};
+
+static int preference_path(char *path)
+{
+    const S1SdkApi *a = fl.api;
+    volatile S1BootstrapEnv *env = a->boot_env;
+    if (a->abi_minor < 5u || !env || env->magic != S1_DK_ENV_MAGIC ||
+        env->struct_size < 16u || env->drive_idx > 1u ||
+        !a->fs_file_exists || !a->fs_dir_exists || !a->vfs_open64 ||
+        !a->vfs_read64 || !a->vfs_write64 || !a->vfs_size64 || !a->vfs_close64 ||
+        !a->dcache_clean || !a->dcache_clean_inv) return -1;
+    path[0] = (char)('A' + env->drive_idx);
+    return 0;
+}
+
+static int read_pref(const char *path)
+{
+    const S1SdkApi *a = fl.api;
+    if (a->vfs_open64(hnd,path,S1_VFS_DISP_OPEN_EXISTING,S1_VFS_MODE_READ_ONLY))
+        return a->fs_file_exists(path) || a->fs_dir_exists(path) ? -1 : 2;
+    int value = -1;
+    if (a->vfs_size64(hnd) == (int64_t)sizeof(pref[0])) {
+        a->dcache_clean_inv((uint32_t)(uintptr_t)io,IO_BLOCK);
+        int32_t n = a->vfs_read64(hnd,io,sizeof(pref[0]));
+        a->dcache_clean_inv((uint32_t)(uintptr_t)io,IO_BLOCK);
+        if (n == (int32_t)sizeof(pref[0])) {
+            for (int v = 0; v <= 1; ++v) {
+                unsigned j = 0;
+                while (j < sizeof(pref[0]) && io[j] == pref[v][j]) ++j;
+                if (j == sizeof(pref[0])) value = v;
+            }
+        }
+    }
+    return a->vfs_close64(hnd) ? -1 : value;
+}
+
+int fl_load_preference(void)
+{
+    char path[] = "A:\\FLAUTO.CFG";
+    if (preference_path(path)) return -1;
+    int v = read_pref(path);
+    if (v < 0) fl.auto_error = 1;
+    return v == 1;
+}
+
+int fl_store_preference(uint32_t on)
+{
+    const S1SdkApi *a = fl.api;
+    char path[] = "A:\\FLAUTO.CFG";
+    if (preference_path(path) || on > 1u) return -1;
+    int old = read_pref(path);
+    if (old < 0) return -1; /* never replace an unrecognised file */
+    if (old == (int)on) return 0;
+    /* A read fault can look like absence. Never acknowledge a missing
+     * previously enabled marker as a durable opt-out. */
+    if (old == 2 && fl.auto_store == 1) return -1;
+    if (a->vfs_open64(hnd,path,S1_VFS_DISP_CREATE_ALWAYS,S1_VFS_MODE_WRITE_ONLY))
+        return -1;
+    int rc = transfer(a,pref[on],sizeof(pref[on]),1);
+    if (a->vfs_close64(hnd) || rc) return -1;
+    return read_pref(path) == (int)on ? 0 : -1;
+}
+
 static int fl_write_log(void)
 {
     const S1SdkApi *a = fl.api;

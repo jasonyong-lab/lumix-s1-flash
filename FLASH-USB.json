@@ -3,10 +3,10 @@
   "firmware": "2.40",
   "connection": "PC(Storage)",
   "base": "Lutista+ v2.5.2",
-  "release": "v0.2.0-beta.6",
+  "release": "v0.2.0-beta.7",
   "auto_upload": false,
-  "url": "https://github.com/jasonyong-lab/lumix-s1-flash/releases/download/v0.2.0-beta.6/FLASH-LutistaPlus-2.5.2.zip",
-  "archive_sha256": "f622eb1a29cefcae913e4fab0cccf330d33d01230c674f3db029bac6e7ed1cc4",
+  "url": "https://github.com/jasonyong-lab/lumix-s1-flash/releases/download/v0.2.0-beta.7/FLASH-LutistaPlus-2.5.2.zip",
+  "archive_sha256": "6a42096a506504a8c0bbc6dd05494e23ae48d8dd2ddf01caaa4b690e4f6a9617",
   "unchanged_sha256": {
     "S1_DK.BIN": "85eafcf4acd71b768e155489f3f2737379d772e3b5da632a09fb130f06424b88",
     "LUT.S1P": "efdd4109071416e8fc35d76481e87f1c95f7d1d8f7ed90b4ab685cdf69115d4c",
@@ -22,7 +22,7 @@
   "original_list_sha256": "b07e0514f2ba7ffec315e84b79b5f5423d66d43974fd674c4bac982e1f9a4a66",
   "previous_plugin_sha256": "78a68ce91a936102a7cb7a1771c541445d8f9edd2f9f19887a160a8e6cea84e3",
   "installed_sha256": {
-    "FLASH.S1P": "6968355778d29fc94188a02516493ebd4a06a2bcd12e8d86634c4812af529bf3",
+    "FLASH.S1P": "e97cf99d14878f5712c73727db7ad59860d3bbf5a14762a7f6e7b4ed7fccb628",
     "S1_PLUG.LST": "55d694e69bac538addf5940f3252cb890476e98dde619e0edfec7163ea10ef03"
   },
   "write_order": [
@@ -30,5 +30,8 @@
     "S1_PLUG.LST"
   ],
   "unexpected_state": "STOP",
-  "instructions": "AGENTS.md"
+  "instructions": "AGENTS.md",
+  "beta6_plugin_sha256": "6968355778d29fc94188a02516493ebd4a06a2bcd12e8d86634c4812af529bf3",
+  "preference_file": "FLAUTO.CFG",
+  "upgrade_requires_new_opt_in": true
 }

@@ -693,6 +693,94 @@ class TestArm(unittest.TestCase):
         c.tick(c.ms+5100)
         self.assertEqual(c.operations,before)
 
+    def test_isolated_card_preference(self):
+        marker = CAM+"FLAUTO.CFG"
+        def boot(data):
+            c = Core()
+            c.fs.update(data)
+            c.load()
+            c.tick(c.ms+80)
+            return c
+        c = boot({})
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        on = c.fs[marker]
+        self.assertEqual(len(on),16)
+        self.assertFalse(any("S1_UD_" in op[1] and op[3] for op in c.operations if op[0]=="open"))
+        for bad in (b"",on[:-1],on+b"x",b"X"+on[1:],b"other user's file"):
+            c = boot({marker:bad})
+            self.assertEqual(c.word(c.s["s_active_count"]),0)
+            self.auto_switch(c)
+            c.tick(c.ms+80)
+            self.assertEqual(c.fs[marker],bad)
+            self.assertEqual(c.word(c.s["s_active_count"]),0)
+            self.assertFalse(c.handles)
+
+    def test_preference_silent_damage_and_retry(self):
+        marker = CAM+"FLAUTO.CFG"
+        for mode in ("silent","denied","lost","close"):
+            c = Core()
+            c.load()
+            self.auto_switch(c)
+            c.tick(c.ms+80)
+            original=c.fs.copy()
+            old_open,old_write,old_close=c.open,c.write_file,c.close
+            def opener(h,p,disp,access):
+                if mode=="denied" and access==1:
+                    return -1
+                return old_open(h,p,disp,access)
+            def writer(*args):
+                n=old_write(*args)
+                if mode=="silent":
+                    c.fs[marker]=c.fs[marker][:-1]+b"!"
+                if mode=="lost":
+                    c.fs[marker]=original[marker]
+                return n
+            def closer(h,*args):
+                writing=c.handles[h][2]==1
+                rc=old_close(h,*args)
+                return -1 if mode=="close" and writing else rc
+            c.open,c.write_file,c.close=opener,writer,closer
+            self.auto_switch(c)
+            c.tick(c.ms+80)
+            self.assertIn("关闭未保存",c.toast(),mode)
+            self.assertEqual(c.word(c.s["s_active_count"]),0)
+            self.assertFalse(c.handles)
+            self.assertFalse(any("S1_UD_" in op[1] and op[3] for op in c.operations if op[0]=="open"))
+            c.open,c.write_file,c.close=old_open,old_write,old_close
+            if mode!="silent":
+                self.auto_switch(c)  # retry OFF, never reactivate
+                c.tick(c.ms+80)
+                self.assertEqual(c.word(c.s["s_active_count"]),0)
+            after=Core()
+            after.fs.update(c.fs)
+            after.load()
+            after.tick(after.ms+80)
+            self.assertEqual(after.word(after.s["s_active_count"]),0,mode)
+
+    def test_log_collision_exhaustion(self):
+        c=Core()
+        c.load()
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        c.photo(c.ms+100)
+        c.tick(c.ms+80)
+        c.tick(c.ms+5200)
+        first=next(n for n in c.fs if n.endswith(".SFT"))
+        seed=int(first[-10:-4],16)
+        occupied={CAM+"FL%06X.SFT"%((seed+i)&0xffffff):b"old log" for i in range(16)}
+        c=Core()
+        c.fs.update(occupied)
+        c.load()
+        self.auto_switch(c)
+        c.tick(c.ms+80)
+        c.photo(c.ms+100)
+        c.tick(c.ms+80)
+        c.tick(c.ms+5200)
+        self.assertIn("文件名冲突",c.toast())
+        self.assertEqual({n:b for n,b in c.fs.items() if n.endswith(".SFT")},occupied)
+        self.assertFalse(c.handles)
+
     def test_auto_capacity(self):
         c = Core()
         c.load()
