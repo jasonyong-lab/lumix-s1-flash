@@ -49,3 +49,15 @@ jobs:
           python -B collector/check_export_demo.py "$RUNNER_TEMP/simulated.zip"
           python -I -B collector/export_agent.py "$RUNNER_TEMP/simulated.zip" --analyze
           python -B collector/build_agent_kit.py "$RUNNER_TEMP/FLASH-Agent-Kit.zip"
+      - name: Fetch official Lutista+ v2.5.2 for add-on regression
+        uses: actions/checkout@v4
+        with:
+          repository: qh7574/s1-mod-lutista-plus
+          ref: 447233bfe2fcf6dc70c77f3115c5e119a62c3bf6
+          path: .sdk/stock252
+          persist-credentials: false
+      - name: Exercise the FLASH add-on on the original five-plugin card
+        run: |
+          stock="$RUNNER_TEMP/lutista252.zip"
+          curl --proto '=https' -fsSL --retry 3 --max-time 60 -o "$stock" https://github.com/qh7574/s1-mod-lutista-plus/releases/download/v2.5.2/LutistaPlus-v2.5.2-sd_card.zip
+          python -B plugins/flash_s1p/tests/stock252.py .sdk/stock252 "$stock" "$RUNNER_TEMP" --assemble

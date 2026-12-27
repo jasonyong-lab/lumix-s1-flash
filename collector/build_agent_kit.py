@@ -11,10 +11,10 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent/"plugins/flash_s1p"
 FIXTURES = {
-    "A":"20570f95b9838585452634d1124989e4d14735089fedf1aeac4a5475ee71119e",
-    # Stop-and-save adds two menu moves before B. Absolute clocks move
-    # by 156 TK / 12 UI ticks. The captured events and relative gaps match.
-    "B":"2df6fc54ad957d695d81f68af818d2172ed661a6b1c40f11b3932bbfee9bd3e6",
+    # The new menu moves both captures by 390 TK / 30 UI ticks.
+    # Every relative interval and non-clock event field is unchanged.
+    "A":"05f3e6384eb416833e3053adec838af3994b141bf5cf1333ea54568b6f715bb0",
+    "B":"517badd0506cc06fdac63402bed618c9d73fd217ad4f7c3696216705f86b600e",
 }
 
 

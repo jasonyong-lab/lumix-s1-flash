@@ -4,7 +4,7 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### review5 精简卡
+### review6 精简卡
 
 在下方检出的 Wi-Fi fork `781571ecd0fdc99e905a7120b216e7cd4536f03c` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
 
@@ -13,8 +13,8 @@ python -B verify.py --web --sdk build/sdk25 --compat-sdk build/sdk24
 python -B tests/direct.py build/sdk25
 python -B review_bundle.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
 python -B tests/review_profiles.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review5.zip
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review5.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review6.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review6.zip
 ```
 
 打包脚本锁定 Core、FLASH 和两组配套的 REMOTE/ELF 摘要，并逐字节比对仿真输入。更换工具链或地址须重新复核。每个 CHECK.html 都在本机检查所选文件，仅直传版含授权配置生成器。请勿把配置文件、真实上传码或设备文件放入仓库。
@@ -37,7 +37,7 @@ python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
 python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 22,228 B、SHA-256 `78a68ce91a936102a7cb7a1771c541445d8f9edd2f9f19887a160a8e6cea84e3`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 23,000 B、SHA-256 `6968355778d29fc94188a02516493ebd4a06a2bcd12e8d86634c4812af529bf3`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 
@@ -59,7 +59,7 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 
 ### 自动采集
 
-在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。首次默认关闭。机身按 SET 开关后等 SAVING 消失，同卡重启保留选择。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。成功不弹窗，等 FLASH 中 SD 计数增加且写卡灯熄灭再关机。WAIT 或 BUSY 表示尚未完成。关闭采集会尝试保存最后一组，写卡失败会暂停采集并保留内存记录，请关机前关闭自动采集并重试导出。CHECK CARD 表示设置未存妥，重启请复核开关。 自动采集与手动记录、快门事件观察、两秒停录互斥。由 Core 定时器核对事件数、照片回调序号、按键状态、在途写入与两路时钟。仅有半按、缩略图或估算帧不导出。没有原厂写卡忙信号，静默窗口为保守估计。断电前未完成的记录可能丢失。
+在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。首次默认关闭。机身按 SET 开关后等“正在保存设置”消失，同卡重启保留选择。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。成功不弹窗，等 FLASH 中 “本次自动存卡”组数增加且写卡灯熄灭再关机。看到“等待存卡”或“存卡中”时请勿关机。关闭采集会尝试保存最后一组，写卡失败会暂停采集并保留内存记录，请关机前关闭自动采集并重试导出。“设置未保存”表示设置未存妥，重启请复核开关。 自动采集与手动记录、快门事件观察、两秒停录互斥。由 Core 定时器核对事件数、照片回调序号、按键状态、在途写入与两路时钟。仅有半按、缩略图或估算帧不导出。没有原厂写卡忙信号，静默窗口为保守估计。断电前未完成的记录可能丢失。
 
 ### 与机型相关的只读值
 
@@ -105,3 +105,11 @@ python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ### 原版加装包回归
 
 从 [v2.5.2](https://github.com/qh7574/s1-mod-lutista-plus/releases/tag/v2.5.2) 取得源码和原发布 ZIP，打包后运行 `python -B tests/stock252.py SDK252 LutistaPlus-v2.5.2-sd_card.zip DEST`。校验原包摘要，逐字比较启动列表，使用该标签源码编译的 Core 和原包五个 S1P。预置备份哨兵，模拟外设、卡、两路时钟和 JPEG 回调，未运行零售固件。
+
+### MC892 上的菜单预览
+
+使用 v2.5.2 原包和对应的 447233b 源码，在本目录运行 `python -B tests/qemu_ui.py SDK252 LutistaPlus-v2.5.2-sd_card.zip`。先完成 verify.py 构建。需要带 mc892 机型的 QEMU，路径由 MC892_BOARD_QEMU 指定。脚本在 Unicorn 虚拟卡上加载 Core、原版五个插件与当前 FLASH，模拟按键与 JPEG 回调，将各阶段内存状态交给 MC892 QEMU。QEMU 执行卡端菜单布局和数值回调，测试版本把 OpenVG 绘制及字形调用换成绘图记录。build/qemu-ui 下的 SVG 可在浏览器按画布原尺寸预览。仓库 PNG 为同尺寸浏览器渲染，字形和真实屏幕可能不同。没有执行零售 NAND 引导或实体 USB 写入。
+
+### 跟踪基座
+
+GitHub Actions 每日查看 Lutista+ 的最新正式版、附件摘要及两个上游仓库 HEAD。变化触发检查失败。维护者需区分文档变动与 ABI、槽位、文件布局和启动逻辑变化，经原包验证和实机测试后再扩展安装范围。更新时同步根目录 AGENTS.md、FLASH-USB.json、发布校验及 tests/upstream_watch.py。CI 使用固定版本，不自动执行新上游代码。

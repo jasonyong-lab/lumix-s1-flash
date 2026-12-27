@@ -333,6 +333,10 @@ class Core:
         self.call("s1_ui_open_menu")
         self.button(8)
         labels = self.labels()
+        if name not in labels and "手动记录" in labels:
+            page = "拍摄工具" if name in ("拍摄节奏","连拍配灯","手动降功率","连拍亮度","运行时版本") else "手动记录"
+            self.button(*[8]*labels.index(page),16)
+            labels = self.labels()
         self.button(*[8]*labels.index(name))
         assert self.call("s1_ui_get_active_cursor") == labels.index(name)
 

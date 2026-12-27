@@ -419,7 +419,7 @@ void fl_auto_change(int32_t value)
         }
         if (start_session() != 0) { fl.automatic = 0; return; }
         fl.auto_armed = fl.auto_dirty = 1;
-        fl_toast("自动采集已开，静默五秒存卡|Auto capture on", S1_UI_TOAST_INFO);
+        fl_toast("自动采集已开|Auto capture on", S1_UI_TOAST_INFO);
     } else {
         fl.auto_resume = fl.auto_armed = 0;
         fl.auto_dirty = 1;

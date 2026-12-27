@@ -1,0 +1,21 @@
+name: Camera base compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 1 * * *'
+permissions:
+  contents: read
+jobs:
+  check-upstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public release digest and both upstream repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -B plugins/flash_s1p/tests/upstream_watch.py

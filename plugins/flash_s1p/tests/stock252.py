@@ -3,15 +3,35 @@
 on a locally built Core from the v2.5.2 tag. No retail RTOS or card I/O."""
 from pathlib import Path
 import sys
+import json
 import zipfile
 from unicorn import UC_HOOK_CODE
 from arm import CAM, STATE, Core, OUT
 from core import build_core
-from review_bundle import ADDON, ORIGINAL_LIST, sha
+from review_bundle import PINS, ADDON, ORIGINAL_LIST, sha, pack_addon
 
-sdk, stock, target = map(Path, sys.argv[1:])
+assemble = sys.argv[-1] == "--assemble"
+sdk, stock, target = map(Path, sys.argv[1:-1] if assemble else sys.argv[1:])
 assert sha(stock.read_bytes()) == "df79981877e6b88cb312531fd02c95ab1ea1e064224c19cc0df9046a0043339f"
+if assemble:
+    pack_addon(target,(OUT/"FLASH.S1P").read_bytes())
 with zipfile.ZipFile(stock) as z, zipfile.ZipFile(target / ADDON) as a:
+    root=Path(__file__).resolve().parents[3]
+    plan=json.loads((root/"FLASH-USB.json").read_text(encoding="utf8"))
+    guide=(root/"AGENTS.md").read_text(encoding="utf8")
+    assert plan["url"].endswith("/"+plan["release"]+"/"+ADDON) and plan["url"] in guide
+    assert plan["auto_upload"] is False and plan["write_order"]==["FLASH.S1P","S1_PLUG.LST"]
+    assert plan["unchanged_sha256"] == {n:sha(z.read(n)) for n in z.namelist()
+                                        if n.endswith((".S1P",".BIN",".ELF"))}
+    assert plan["original_list_sha256"] == sha(ORIGINAL_LIST)
+    assert plan["installed_sha256"] == {"FLASH.S1P":PINS["FLASH.S1P"],
+                                        "S1_PLUG.LST":sha(a.read("S1_PLUG.LST"))}
+    for pin in [*plan["unchanged_sha256"].values(),*plan["installed_sha256"].values(),
+                plan["archive_sha256"],plan["previous_plugin_sha256"],plan["original_list_sha256"]]:
+        assert pin in guide
+    if not assemble:  # Release bytes are pinned to the release toolchain.
+        assert sha((target/ADDON).read_bytes())==plan["archive_sha256"]
+        assert sha(a.read("FLASH.S1P"))==plan["installed_sha256"]["FLASH.S1P"]
     assert a.namelist() == ["FLASH.S1P", "S1_PLUG.LST"]
     assert z.read("S1_PLUG.LST") == ORIGINAL_LIST
     listing = a.read("S1_PLUG.LST")

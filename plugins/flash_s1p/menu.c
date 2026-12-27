@@ -378,17 +378,30 @@ static const S1UiItem brightness_items[] = {
 PAGE(light_page,"连拍亮度|Burst light",brightness_items);
 
 FMT(auto_status)
-    if (fl.auto_kv < 0) add(&b,"N/A");
-    else if (fl.auto_dirty) add(&b,"SAVING...");
-    else if (fl.auto_error) add(&b,"CHECK CARD");
-    else if (fl.auto_resume) add(&b,"WAIT");
-    else if (fl.automatic && !fl.auto_session) add(&b,"PAUSED");
-    else {
-        if (!fl.auto_session) add(&b,"OFF  ");
-        else if (fl.phase != RECORDING) add(&b,"BUSY  ");
-        else add(&b,FL_LOAD(&fl.recorder.reserved) ? "WAIT  " : "ON  ");
-        add(&b,"SD "); number(&b,fl.auto_saved);
-    }
+    if (fl.auto_kv < 0) add(&b,"需要 Core 2.5|Requires Core 2.5");
+    else if (fl.auto_dirty) add(&b,"正在保存设置|Saving preference");
+    else if (fl.auto_error) add(&b,"设置未保存，请查卡|Check card");
+    else if (fl.auto_resume) add(&b,"请松开快门|Release shutter");
+    else if (fl.automatic && !fl.auto_session)
+        add(&b,fl.has_data && !fl.saved ? "已暂停，关闭后手动导出|Turn off, then export" :
+               "已暂停，请重新开启|Restart capture");
+    else if (fl.phase==SAVING || fl.phase==DRAINING) add(&b,"存卡中，请勿关机|Saving. Keep power on");
+    else if (fl.auto_session) add(&b,FL_LOAD(&fl.recorder.reserved) ?
+        "等待存卡|Waiting to save" : "正常拍照即可|Ready to shoot");
+    else if (fl.phase==RECORDING) add(&b,"手动记录中|Manual recording");
+    else if (fl.has_data && !fl.saved) add(&b,"记录未导出|Unsaved log");
+    else add(&b,"按 SET 开启|Press SET to start");
+}
+FMT(saved_count)
+    number(&b,fl.auto_saved);
+    add(&b," 组|");
+    number(&b,fl.auto_saved);
+}
+FMT(manual_hint)
+    add(&b,"校准与导出|Keys and export");
+}
+FMT(tools_hint)
+    add(&b,"回电与亮度|Timing and light");
 }
 FMT(core_version)
     add(&b,"2."); number(&b,fl.api->abi_minor);
@@ -461,21 +474,30 @@ static const S1UiItem review_items[] = {
 };
 PAGE(review_page,"JPEG 回看|JPEG review",review_items);
 
-static const S1UiItem main_items[] = {
+static const S1UiItem tool_items[] = {
     SUB("拍摄节奏|Pace cue",rhythm,pace),
     SUB("连拍配灯|Burst setup",fit_page,fit_result),
     SUB("手动降功率|Manual power",power_page,power_result),
     SUB("连拍亮度|Burst light",light_page,brightness),
+    INFO("运行时版本|Core version",core_version)
+};
+PAGE(tool_page,"拍摄工具|Tools",tool_items);
+static const S1UiItem manual_items[] = {
     SUB("快门校准|Shutter",keys_page,mapping),
     ENUM("测试标签|Session label",&fl.tag,tags,0,fl_settings_change),
     ACT("开始或停止记录|Start or stop","REC / STOP",fl_action_record,0),
     ACT("停止并存卡|Stop and save","STOP + SAVE",fl_action_stop_save,0),
     SUB("记录回看|Review",review_page,status),
     ACT("导出到卡|Export to card","SAVE",fl_action_save,S1_UI_FLAG_CONFIRM),
-    TOGGLE("松开后静默两秒停录|Auto-stop after 2s quiet",&fl.tail,fl_settings_change),
+    TOGGLE("松开后静默两秒停录|Auto-stop after 2s quiet",&fl.tail,fl_settings_change)
+};
+PAGE(manual_page,"手动记录|Manual log",manual_items);
+static const S1UiItem main_items[] = {
     TOGGLE("自动闪光采集并存卡|Auto capture + save",&fl.automatic,fl_auto_change),
-    INFO("本卡记忆·本次已存|Remembered / saved",auto_status),
-    INFO("运行时版本|Core version",core_version)
+    INFO("采集状态|Capture status",auto_status),
+    INFO("本次自动存卡|Saved this boot",saved_count),
+    SUB("手动记录|Manual log",manual_page,manual_hint),
+    SUB("拍摄工具|Tools",tool_page,tools_hint)
 };
 static const S1UiItem float_items[] = {
     TOGGLE("间隔提示|Pace cue",&fl.pace,fl_pace_change),

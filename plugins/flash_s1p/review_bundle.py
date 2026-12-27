@@ -17,7 +17,7 @@ COLLECTOR = "https://xn--29s59y3n6a.site/flash"
 SDK_REV = "781571ecd0fdc99e905a7120b216e7cd4536f03c"
 PINS = {
     "S1_DK.BIN": "29f36712af02533a77b8881229a76bc8e1dea998f1c30a81ba54b953aef58045",
-    "FLASH.S1P": "78a68ce91a936102a7cb7a1771c541445d8f9edd2f9f19887a160a8e6cea84e3",
+    "FLASH.S1P": "6968355778d29fc94188a02516493ebd4a06a2bcd12e8d86634c4812af529bf3",
     "REMOTE.S1P": "9bc379dfc206c0b2a508aef1f5906807ad405b2323abdd8ff23a909306e9ba28",
     "S1_WEB.ELF": "324c8dc22ca4e684e6fd63ccdb41962ba4599b4ab262ad1ed08a467d665018c3",
 }
@@ -71,7 +71,7 @@ def profile(sd, direct, mode):
 
 
 def archive_name(mode):
-    return f"FLASH-{mode}-review5.zip"
+    return f"FLASH-{mode}-review6.zip"
 
 
 def pack(target, name, data):
@@ -79,13 +79,13 @@ def pack(target, name, data):
     html = Path(__file__).with_name("review_check.html").read_text(encoding="utf8")
     html = html.replace("@PROFILE@", name).replace("@PINS@", json.dumps(pins))
     html = html.replace("@SETUP@", SETUP if name == MODES[2] else "")
-    note = f"""FLASH 0.2.0-beta.5 · {name} · 未经真机验收
+    note = f"""FLASH 0.2.0-beta.6 · {name} · 未经真机验收
 仅供已有正常引导的初代 DC-S1 / MC892 V2.40。严禁当机身固件刷入。请保留原卡，使用独立空白测试卡。
 完全关机，等写卡结束。只复制 sd_card 里的文件到卡根目录，请勿混搭旧版本、其他插件或配置。
 重新插入电脑，从电脑打开 CHECK.html，选中卡根目录的全部运行文件复核。FLASH.html 供离线查看。
 首次先用 01-Offline 验证菜单、正常单拍、快门透传及导出。通过后再选一个联网包独立测试。
 在 FLASH 打开“自动闪光采集并存卡”，正常拍照即可，无需手动开始或停止。松开快门后约 5 秒没有新事件，会自动存卡并继续等待下一组。
-首次默认关闭。机身按 SET 开关后等 SAVING 消失，同卡重启保留选择。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。成功不弹窗，等 FLASH 中 SD 计数增加且写卡灯熄灭再关机。WAIT 或 BUSY 表示尚未完成。关闭采集会尝试保存最后一组，写卡失败会暂停采集并保留内存记录，请关机前关闭自动采集并重试导出。CHECK CARD 表示设置未存妥，重启请复核开关。
+首次默认关闭。机身按 SET 开关后等“正在保存设置”消失，同卡重启保留选择。开启时会记录所有符合条件的 JPEG 主图事件，无法判断闪光灯是否实际触发。只在测试期间开启，建议使用普通 JPEG。每组最多 512 条事件，超量会标记溢出，写卡期间可能漏记。成功不弹窗，等 FLASH 中 “本次自动存卡”组数增加且写卡灯熄灭再关机。看到“等待存卡”或“存卡中”时请勿关机。关闭采集会尝试保存最后一组，写卡失败会暂停采集并保留内存记录，请关机前关闭自动采集并重试导出。“设置未保存”表示设置未存妥，重启请复核开关。
 手动模式也可先停录回看，再手动导出。日志为卡根目录的 FLxxxxxx.SFT。
 出现异常请停止测试，等写卡完成再正常关机，恢复原卡。请勿共享机身备份、整卡、密钥或照片。
 """
@@ -109,7 +109,7 @@ def pack(target, name, data):
                   "FLASH.html": (OUT / "FLASH.html").read_bytes()})
     files["COPYING"] = (Path(__file__).resolve().parents[2]/"LICENSES/GPL-2.0.txt").read_bytes()
     files["SOURCE.txt"] = (f"""GPL-2.0-only FLASH and GPL-2.0-or-later Lutista+ components
-FLASH https://github.com/jasonyong-lab/lumix-s1-flash/tree/v0.2.0-beta.5/plugins/flash_s1p
+FLASH https://github.com/jasonyong-lab/lumix-s1-flash/tree/v0.2.0-beta.6/plugins/flash_s1p
 Core / REMOTE / Web https://github.com/jasonyong-lab/s1-mod-lutista-plus/tree/{SDK_REV}
 Build instructions in plugins/flash_s1p/DEVELOPMENT.md
 """).encode()
@@ -123,6 +123,17 @@ Build instructions in plugins/flash_s1p/DEVELOPMENT.md
     return dest
 
 
+def pack_addon(target, flash):
+    # Only for existing, unmodified v2.5.2 installations. Never distribute
+    # an old Core or replace stock REMOTE when adding local capture.
+    addon = target / ADDON
+    with zipfile.ZipFile(addon, "x") as z:
+        for name, payload in (("FLASH.S1P", flash),
+                              ("S1_PLUG.LST", ORIGINAL_LIST + b"FLASH.S1P\r\n")):
+            z.writestr(zipfile.ZipInfo(name), payload, compress_type=zipfile.ZIP_DEFLATED)
+    return addon
+
+
 if __name__ == "__main__":
     sd, direct, target = map(Path, sys.argv[1:])
     target.mkdir(exist_ok=True, parents=True)
@@ -130,14 +141,7 @@ if __name__ == "__main__":
         raise ValueError("Use a new empty directory for the review profiles")
     checked = {m: profile(sd, direct, m) for m in MODES}
     results = [pack(target, m, data) for m, data in checked.items()]
-    # Only for existing, unmodified v2.5.2 installations. Never distribute
-    # an old Core or replace stock REMOTE when adding local capture.
-    addon = target / ADDON
-    with zipfile.ZipFile(addon, "x") as z:
-        for name, payload in (("FLASH.S1P", checked[MODES[0]]["FLASH.S1P"]),
-                              ("S1_PLUG.LST", ORIGINAL_LIST + b"FLASH.S1P\r\n")):
-            z.writestr(zipfile.ZipInfo(name), payload, compress_type=zipfile.ZIP_DEFLATED)
-    results.append(addon)
+    results.append(pack_addon(target, checked[MODES[0]]["FLASH.S1P"]))
     sums = "".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in results)
     (target / "SHA256SUMS.txt").write_text(sums, encoding="ascii", newline="\n")
     print(sums)

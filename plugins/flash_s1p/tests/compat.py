@@ -26,7 +26,7 @@ class UpgradeTests(unittest.TestCase):
             self.assertEqual(c.word(STATE+20),1,c.log)
             self.assertEqual(c.word(STATE+24),0,c.log)
             self.assertEqual(c.word(api),(minor<<16)|2)
-            c.main("快门校准")
+            c.main("运行时版本")
             self.assertIn("2."+str(minor),c.value("运行时版本"))
             c.learn()
             self.assertEqual(c.toast(),"快门校准完成")
