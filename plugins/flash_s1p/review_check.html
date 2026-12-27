@@ -10,6 +10,9 @@ main{margin:7vh auto;max-width:670px;padding:24px}small{color:#86ded0;letter-spa
 h1{font-size:28px;margin:10px 0}p{color:#c1d0dc}button{background:#93e4cd;font:inherit;font-weight:700;color:#122429;border:none;border-radius:8px;padding:11px 20px;cursor:pointer}
 li{display:flex;justify-content:space-between;border-bottom:1px solid #334552;padding:12px 0}
 ul{padding:0}strong{display:block;color:#ffd393;margin:18px 0}.ok{color:#93e4cd}
+section{border-top:1px solid #334552;margin-top:28px}h2{font-size:22px}
+input[type=password]{width:100%;padding:12px;background:#10181f;border:1px solid #86ded0;color:#fff;font-size:16px;border-radius:8px;margin:8px 0}
+label{display:block;margin:10px 0 18px}button:disabled{opacity:.45;cursor:default}code{overflow-wrap:anywhere;color:#93e4cd}
 </style>
 <main>
 <small>DC-S1　/　V2.40　 ·　 @PROFILE@</small>
@@ -19,12 +22,19 @@ ul{padding:0}strong{display:block;color:#ffd393;margin:18px 0}.ok{color:#93e4cd}
 <ul id="rows"></ul>
 <strong id="status" aria-live="polite">尚未检查</strong>
 <p>只能检查你选中的文件。请自行确认没有漏选或混入旧配置。结果不代表真机验收通过。请勿将此包刷入机身。</p>
+@SETUP@
 </main>
 <script>
 "use strict";
 const pins=@PINS@;
 const el=id=>document.getElementById(id);
 let serial=0;
+function resetSetup(){
+  if(!el("setup"))return;
+  el("setup").hidden=true;
+  el("code").value="";el("consent").checked=false;el("save").disabled=true;
+  el("notice").textContent="";
+}
 function draw(info){
   el("rows").replaceChildren(...Object.keys(pins).map(n=>{
     const row=document.createElement("li"), tag=document.createElement("span");
@@ -34,6 +44,7 @@ function draw(info){
   }));
 }
 async function inspect(files){
+  resetSetup();
   const run=++serial, status=el("status"), info={};
   status.className="";status.textContent="核对中…";draw(info);
   try{
@@ -53,13 +64,33 @@ async function inspect(files){
     for(const n of Object.keys(pins))if(!seen.has(n))info[n]="缺少";
     if(Object.values(info).some(v=>v!=="一致"))throw Error("文件不完整或版本不匹配");
     draw(info);status.className="ok";status.textContent="所选文件与 @PROFILE@ 复核包逐字节摘要一致";
+    if(el("setup"))el("setup").hidden=false;
   }catch(e){
     if(run!==serial)return;
     draw(info);status.textContent="请勿开机 · "+e.message;
   }
 }
-el("pick").onclick=()=>{++serial;draw({});el("status").className="";el("status").textContent="等待选择";el("files").click();};
+el("pick").onclick=()=>{resetSetup();++serial;draw({});el("status").className="";el("status").textContent="等待选择";el("files").click();};
 el("files").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";inspect(files);};
 draw({});
+if(el("setup")){
+  const code=el("code"), consent=el("consent"), save=el("save"), notice=el("notice");
+  const canSave=()=>location.protocol==="file:"&&!el("setup").hidden&&el("status").className==="ok"&&
+    consent.checked&&code.value.length>0&&code.value.length<=1024&&!/[^a-zA-Z0-9._~+/=-]/.test(code.value);
+  const refresh=()=>{save.disabled=!canSave();};
+  code.oninput=consent.onchange=refresh;
+  save.onclick=()=>{
+    if(!canSave())return;
+    const data="S1-FLASH-UPLOAD/1\n"+el("base").textContent+"\n"+code.value+"\n";
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));
+    a.download="FLASH.UPL";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    code.value="";consent.checked=false;refresh();
+    notice.textContent="请确认 FLASH.UPL 已保存到这张卡的根目录。若浏览器存到了下载目录，请移动到卡上，不要保留副本。";
+  };
+  window.addEventListener("pagehide",resetSetup);
+  resetSetup();
+}
 </script>
 </html>

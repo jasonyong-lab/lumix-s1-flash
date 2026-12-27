@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jasonyong-lab/s1-mod-lutista-plus
-          ref: 208fdb910991957e2a40af1f6d15b1bf2f467606
+          ref: 962fb0c5c0b40786e0e366b5d6e57d9a421427cd
           path: .sdk/2.5
           persist-credentials: false
       - name: Fetch pinned Lutista+ Core 2.4 sources for upgrade contrast
@@ -38,6 +38,8 @@ jobs:
           persist-credentials: false
       - name: Run one slot-5 FLASH.S1P on Core 2.5 and 2.4 upgrade contrast
         run: python -B plugins/flash_s1p/verify.py --sdk .sdk/2.5 --compat-sdk .sdk/2.4
+      - name: Check outbound-only ARM pair, anonymous pipes and loopback HTTPS
+        run: python -B plugins/flash_s1p/tests/direct.py .sdk/2.5
       - name: Test zero-dependency FLASH collector
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -46,3 +48,4 @@ jobs:
         run: |
           python -B collector/check_export_demo.py "$RUNNER_TEMP/simulated.zip"
           python -I -B collector/export_agent.py "$RUNNER_TEMP/simulated.zip" --analyze
+          python -B collector/build_agent_kit.py "$RUNNER_TEMP/FLASH-Agent-Kit.zip"

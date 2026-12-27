@@ -57,6 +57,7 @@ postboot*
 *.dump
 *.bak
 *.pem
+*.[Uu][Pp][Ll]
 *.p12
 .env*
 /captures/

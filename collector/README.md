@@ -4,7 +4,9 @@
 
 ## 管理员取数
 
-[下载分析包与 Agent 交接](AGENT-EXPORT.md) 提供本机只读导出、单回执导出和已授权后台的 ZIP 下载流。服务端仅需 `export_agent.py`，不改现有 HTTP 路由。下载工具和演示包见 [review2 测试版](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.2)。
+[下载分析包与 Agent 交接](AGENT-EXPORT.md) 提供本机只读导出、单回执导出和已授权后台的 ZIP 下载流。服务端仅需 `export_agent.py`，不改现有 HTTP 路由。下载工具和演示包见 [review3 测试版](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.3)。
+
+网页与相机直传共用原写入接口。直传只提交经验证的 SFT 原件和 Bearer 认证，不附加 `X-Flash-Meta`。请按内容摘要而非请求次数统计独立记录。下载和读取权限只授予后台管理员。[相机配置和验收](../docs/flash-wifi-upload.md)
 
 ## 1. 启动
 

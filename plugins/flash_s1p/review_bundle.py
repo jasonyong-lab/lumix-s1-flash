@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Assemble local, pinned 0.2.0 review profiles. Never writes a card or release."""
+"""Assemble three pinned review profiles. Never writes a card or a release."""
 import hashlib
 import json
 from pathlib import Path
@@ -9,85 +9,107 @@ import zipfile
 from build import OUT
 from s1p import parse
 
+MODES = ("01-Offline", "02-WiFi", "03-Direct")
+COLLECTOR = "https://xn--29s59y3n6a.site/flash"
+SDK_REV = "962fb0c5c0b40786e0e366b5d6e57d9a421427cd"
 PINS = {
     "S1_DK.BIN": "29f36712af02533a77b8881229a76bc8e1dea998f1c30a81ba54b953aef58045",
-    "FLASH.S1P": "92b42159d18cfad4ad585882fc5d7065b24a3f5d7d6ba07b9b26d60734e287c6",
-    "REMOTE.S1P": "ea82e62df45258200ff656d5afe31a8c42b5964385d981b156ca58b90cd103d9",
-    "S1_WEB.ELF": "817fd05dcb75b47d607f4e46de4591720829dbfd42bdf0ce6cab2365ab1e18ef",
+    "FLASH.S1P": "c186b1e0a66c4fc273f047b408417947cf918477e298a976a885c78e0d80845f",
+    "REMOTE.S1P": "9bc379dfc206c0b2a508aef1f5906807ad405b2323abdd8ff23a909306e9ba28",
+    "S1_WEB.ELF": "324c8dc22ca4e684e6fd63ccdb41962ba4599b4ab262ad1ed08a467d665018c3",
 }
-
-
-# A separately verified private build. Do not put a collector URL or token here.
-PRESET_PINS = {
+DIRECT_PINS = {
     **PINS,
-    "REMOTE.S1P": "9150306ebed11e21bd07f321892ee4f78778371b66b96c353822bfadc74e2de0",
-    "S1_WEB.ELF": "ae5be6f58355cc0de0b3749592765c7378ba5a19b4b3bf33883189ef9d95f835",
+    "REMOTE.S1P": "5ea2be027a12db68f018badafb806c9b207fa658b238c0da8416e033ecfd047f",
+    "S1_WEB.ELF": "73928fc46c2776063451f766c636266b872b0a1ee3b38eee759954f9b057ca34",
 }
+SETUP = f"""
+<section id="setup" hidden>
+<h2>首次设置闪光直传</h2>
+<p>目标为 <code id="base">{COLLECTOR}</code>（杨宇轩.site）。配置文件只在本机生成。请输入项目提供的专用只写上传码，切勿填写相机或 Wi-Fi 密码。</p>
+<label>上传码<input id="code" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="仅限专用上传码"></label>
+<p>打开机内 REMOTE 的“联网并上传闪光记录”后，将发送这张卡根目录里已有及新保存的合格 FLASH 记录，含按键和 JPEG 时间、设置、测试标签及可选亮度统计，供项目组下载分析。照片和视频不会上传。不想分享的记录请先移出测试卡。</p>
+<label><input type="checkbox" id="consent"> 我同意按上述范围自动上传，并了解 FLASH.UPL 明文保存上传码。</label>
+<button id="save" disabled>保存 FLASH.UPL 到测试卡</button>
+<strong id="notice" aria-live="polite"></strong>
+<p>拍摄结束后请在机内关闭上传。完全关机后可移除 FLASH.UPL 撤销这张卡的设置。不要分享配置文件或整卡镜像。如有泄露，请项目管理员撤销上传码。</p>
+</section>
+"""
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def profile(sd, wifi):
-    names = list(PINS) if wifi else ["S1_DK.BIN", "FLASH.S1P"]
-    data = {n: ((OUT if n == "FLASH.S1P" else sd) / n).read_bytes() for n in names}
-    pins = PRESET_PINS if wifi and sha(data["S1_WEB.ELF"]) == PRESET_PINS["S1_WEB.ELF"] else PINS
-    for name, blob in data.items():
-        if sha(blob) != pins[name]:
-            raise ValueError(f"{name}: not the reviewed build")
+def profile(sd, direct, mode):
+    if mode not in MODES:
+        raise ValueError(mode)
+    wireless = mode != MODES[0]
+    pins = DIRECT_PINS if mode == MODES[2] else PINS
+    data = {"S1_DK.BIN": (sd/"S1_DK.BIN").read_bytes(), "FLASH.S1P": (OUT/"FLASH.S1P").read_bytes()}
+    if wireless:
+        src = direct if mode == MODES[2] else sd
+        checked = OUT/"upstream"/("direct" if mode == MODES[2] else "")
+        for n in ("REMOTE.S1P", "S1_WEB.ELF"):
+            data[n] = (src/n).read_bytes()
+            if data[n] != (checked/n).read_bytes():
+                raise ValueError(f"{mode} {n} differs from simulation build")
+        remote = parse(data["REMOTE.S1P"])
+        if remote.slot != 3 or bytes.fromhex(pins["S1_WEB.ELF"]) not in remote.data:
+            raise ValueError("wrong slot or unpaired companion")
+    for n, blob in data.items():
+        if sha(blob) != pins[n]:
+            raise ValueError(f"{n}: not the reviewed build")
     parse(data["FLASH.S1P"], flash=True)
     if data["S1_DK.BIN"][64:] != (OUT / "core/test.raw").read_bytes():
         raise ValueError("Core differs from ARM simulation")
-    if wifi:
-        remote = parse(data["REMOTE.S1P"])
-        if (remote.slot != 3 or bytes.fromhex(pins["S1_WEB.ELF"]) not in remote.data or
-                data["REMOTE.S1P"] != (OUT / "upstream/REMOTE.S1P").read_bytes()):
-            raise ValueError("REMOTE or its companion differs from simulation build")
-    data["S1_PLUG.LST"] = (b"REMOTE.S1P\r\n" if wifi else b"") + b"FLASH.S1P\r\n"
+    data["S1_PLUG.LST"] = (b"REMOTE.S1P\r\n" if wireless else b"") + b"FLASH.S1P\r\n"
     return data
 
 
-def archive_name(data, wifi):
-    if not wifi:
-        return "FLASH-01-Offline-review2.zip"
-    preset = sha(data["S1_WEB.ELF"]) == PRESET_PINS["S1_WEB.ELF"]
-    return "FLASH-02-WiFi-review2" + ("-configured" if preset else "") + ".zip"
+def archive_name(mode):
+    return f"FLASH-{mode}-review3.zip"
 
 
-def pack(sd, target, wifi):
-    name = "02-WiFi" if wifi else "01-Offline"
-    data = profile(sd, wifi)
-    preset = wifi and sha(data["S1_WEB.ELF"]) == PRESET_PINS["S1_WEB.ELF"]
-    if preset:
-        name += "-configured"
+def pack(target, name, data):
     pins = {n: [len(b), sha(b)] for n, b in data.items()}
     html = Path(__file__).with_name("review_check.html").read_text(encoding="utf8")
     html = html.replace("@PROFILE@", name).replace("@PINS@", json.dumps(pins))
-    note = """FLASH 0.2.0-beta review2 复核版 · 未经真机验收 · 只用于已有正常引导的初代 DC-S1 / MC892 V2.40
-不含机内引导器、NAND 更新或救砖工具。严禁当机身固件刷入。先备份原卡，保留可用的原卡不动。
-只用独立测试卡，不合并旧插件或旧配置。关机并等写卡结束。只复制 sd_card 内文件到卡根目录。
-重新插入电脑，从电脑打开 CHECK.html，选择同一张卡根目录的全部运行文件复核。FLASH.html 仅供离线查看日志。
-先测 01-Offline。先验证菜单、退出、普通单拍和快门透传，再短记录、停止、导出、关机后回读 FLxxxxxx.SFT。
-异常时停止测试，等写卡完成再正常关机，恢复原卡。请保留原始日志，勿上传机身备份、密钥或照片。
+    html = html.replace("@SETUP@", SETUP if name == MODES[2] else "")
+    note = f"""FLASH 0.2.0-beta.3 · {name} · 未经真机验收
+仅供已有正常引导的初代 DC-S1 / MC892 V2.40。严禁当机身固件刷入。请保留原卡，使用独立空白测试卡。
+完全关机，等写卡结束。只复制 sd_card 里的文件到卡根目录，请勿混搭旧版本、其他插件或配置。
+重新插入电脑，从电脑打开 CHECK.html，选中卡根目录的全部运行文件复核。FLASH.html 供离线查看。
+首次先用 01-Offline 验证菜单、正常单拍、快门透传及导出。通过后再选一个联网包独立测试。
+闪光采集时在 FLASH 选标签，开始记录，正常拍摄，完全松开快门并等写卡结束，按“停止并存卡”。
+也可以先停录回看，再手动导出。松开快门和自动停录本身均不写卡。日志为卡根目录的 FLxxxxxx.SFT。
+出现异常请停止测试，等写卡完成再正常关机，恢复原卡。请勿共享机身备份、整卡、密钥或照片。
 """
-    if wifi:
-        note += """仅在 01 通过后独立测试 02。REMOTE.S1P 与 S1_WEB.ELF 必须一起更新，完全关机重启，勿沿用休眠进程。
-只在隔离的可信网络使用。相机 HTTP 页面无认证。核实 /flash 页面和完整目标路径，只输入专用的只写上传码。
-同意后选择并上传 SFT，收到匹配的回执再结束。保留卡上原件。
+    if name == MODES[1]:
+        note += f"""网页备选版 · {COLLECTOR}
+只用可信隔离网络，相机 HTTP 页面无认证。卡上不能有 FLASH.UPL。打开 http://相机IP:8080/flash，
+核对预填目标，输入专用只写上传码，勾选 SFT 并同意上传。适合手选文件和补充灯具信息。
 """
-        note += ("已预填采集地址，供项目组私下测试，请勿公开转发。\n" if preset
-                 else "通用版未预填采集地址，请向项目负责人索取。\n")
+    if name == MODES[2]:
+        note += f"""相机直传实验版 · {COLLECTOR}
+首次在本地 CHECK.html 验卡并同意后生成 FLASH.UPL，放在同一测试卡根目录。文件含明文上传码，请妥善保管。
+开机，在 REMOTE 的“外部 Wi-Fi 设置”填路由器或手机热点信息。按原作者要求开启相机蓝牙，确认日期时间正确。
+每次打开 REMOTE → 联网并上传闪光记录，等待联网上传。无需手机网页。本包不启动网页服务或相机热点。
+自动发送所有符合要求的已有及新增 SFT，最多 256 条。只读卡，保留原件。OK 是本次已获匹配回执数，SKIP 是跳过数。
+重连会重新核验旧记录，后端按 SHA-256 去重。错误时核对上传码、外网、相机时间或证书，关闭再打开以重试。
+关闭该开关即停止后续上传，已发出的请求可能已经入库。完全关机后从卡上删除 FLASH.UPL 可撤销配置。
+需真机验证外网、DNS、相机自带 curl 和 TLS 1.2。不能直传时可另用 02 网页版或离线导出，切勿关闭证书校验。
+"""
     files = {"sd_card/"+n: b for n, b in data.items()}
     files.update({"CHECK.html": html.encode(), "README.txt": note.encode(),
                   "FLASH.html": (OUT / "FLASH.html").read_bytes()})
     files["COPYING"] = (Path(__file__).resolve().parents[2]/"LICENSES/GPL-2.0.txt").read_bytes()
-    files["SOURCE.txt"] = ("""GPL-2.0-only FLASH and GPL-2.0-or-later Lutista+ components
-FLASH: https://github.com/jasonyong-lab/lumix-s1-flash/tree/main/plugins/flash_s1p
-Core / REMOTE / Web: https://github.com/jasonyong-lab/s1-mod-lutista-plus/tree/208fdb910991957e2a40af1f6d15b1bf2f467606
-Build instructions: plugins/flash_s1p/DEVELOPMENT.md
+    files["SOURCE.txt"] = (f"""GPL-2.0-only FLASH and GPL-2.0-or-later Lutista+ components
+FLASH https://github.com/jasonyong-lab/lumix-s1-flash/tree/v0.2.0-beta.3/plugins/flash_s1p
+Core / REMOTE / Web https://github.com/jasonyong-lab/s1-mod-lutista-plus/tree/{SDK_REV}
+Build instructions in plugins/flash_s1p/DEVELOPMENT.md
 """).encode()
-    dest = target / archive_name(data, wifi)
+    dest = target / archive_name(name)
     with zipfile.ZipFile(dest, "x") as z:
         for n, b in files.items():
             z.writestr(zipfile.ZipInfo(n), b, compress_type=zipfile.ZIP_DEFLATED)
@@ -98,12 +120,12 @@ Build instructions: plugins/flash_s1p/DEVELOPMENT.md
 
 
 if __name__ == "__main__":
-    sd, target = map(Path, sys.argv[1:])
+    sd, direct, target = map(Path, sys.argv[1:])
     target.mkdir(exist_ok=True, parents=True)
     if any(target.iterdir()):
         raise ValueError("Use a new empty directory for the review profiles")
-    profile(sd, True)  # reject a mismatched pair before writing either archive
-    results = [pack(sd, target, wifi) for wifi in (False, True)]
+    checked = {m: profile(sd, direct, m) for m in MODES}
+    results = [pack(target, m, data) for m, data in checked.items()]
     sums = "".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in results)
     (target / "SHA256SUMS.txt").write_text(sums, encoding="ascii", newline="\n")
     print(sums)

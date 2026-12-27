@@ -1,30 +1,43 @@
 # FLASH.S1P · LUMIX DC-S1 离机闪光数据记录插件
 
-**[![Flash diagnostics](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml/badge.svg?branch=main)](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml) [![Release](https://img.shields.io/github/v/release/jasonyong-lab/lumix-s1-flash?include_prereleases&label=release)](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta) ![状态](https://img.shields.io/badge/真机-未验收-orange)**
+**[![Flash diagnostics](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml/badge.svg?branch=main)](https://github.com/jasonyong-lab/lumix-s1-flash/actions/workflows/flash.yml) [![Release](https://img.shields.io/github/v/release/jasonyong-lab/lumix-s1-flash?include_prereleases&label=release)](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.3) ![状态](https://img.shields.io/badge/真机-未验收-orange)**
 
-**它专门做一件事：把 DC-S1 离机闪光时的机内数据记下来。** 一个 20,260 字节的卡端插件在相机里记录，导出一张 `.SFT` 到 SD 卡。**0.2.0-beta 起，相机可开 Wi-Fi，用浏览器把原始日志经 HTTPS 上传到项目采集服务器；也可以继续拔卡，用单文件 `FLASH.html` 离线回看、A/B 对照、导出 CSV，再回传到 GitHub Issue。**
+FLASH 在相机里记录离机闪光测试中的按键、JPEG 回调、时钟和可选亮度统计。可用相机直传、网页上传或离线分析。上传内容不含照片和视频。
 
 > [!IMPORTANT]
 > **v0.2.0-beta 是诊断数据记录工具，不是提速或修复补丁。真机尚未验收。** 它不改快门等待、热靴协议、原厂连拍限制或曝光设置，也没有证据表明它能降低曝光延迟、提高实际帧率或减少漏闪。项目最终目标——查明并直接解决 S1 的闪光问题——目前还没有达成；这一步先把可供对照的机内数据记准、导出、收回来。
 
-<p align="center"><b><a href="plugins/flash_s1p/DATA.md">用法 · 导出 · 回传（完整步骤）</a></b> · <a href="plugins/flash_s1p/QUICKSTART.txt">三分钟上手</a> · <a href="plugins/flash_s1p/README.md">完整说明书</a> · <a href="https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta">下载 v0.2.0-beta</a></p>
+<p align="center"><b><a href="plugins/flash_s1p/DATA.md">用法 · 导出 · 回传（完整步骤）</a></b> · <a href="plugins/flash_s1p/QUICKSTART.txt">三分钟上手</a> · <a href="plugins/flash_s1p/README.md">完整说明书</a> · <a href="https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.3">下载 v0.2.0-beta.3</a></p>
 
-## review2 复核版与后端取数
+## 相机联网直传 · v0.2.0-beta.3
 
-[下载复核版和分析工具](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.2) · [后端导出说明](collector/AGENT-EXPORT.md)
+[下载测试包和后端分析工具](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.3) · [无线使用与限制](docs/flash-wifi-upload.md) · [从后端导出](collector/AGENT-EXPORT.md)
 
-首次测试请使用独立卡的 **01-Offline**，通过后再试 **02-WiFi**。复核版不默认加载 BACKUP、UNLOCK、LUT 或 TOOLS。两份包只适用于已有兼容引导的初代 DC-S1 V2.40，不能作为机内升级固件刷入。请从电脑使用对应的 CHECK.html 核对卡文件。Wi-Fi 通用包不预填域名，不含授权码，必须配套替换 REMOTE.S1P 与 S1_WEB.ELF。旧六插件发行仍保留，BACKUP 可能在启动时自动导出机身校准数据。尚未完成真机验收。
+仅适用于已有兼容引导的初代 DC-S1 / MC892 V2.40。**这是卡端实验包，尚未真机验收，严禁作为机内升级固件刷入。** 保留原卡。先在独立测试卡上用 **01-Offline** 检查启动、菜单、快门和导出。其余两包按需选一种，完全关机后整套更换，勿混搭旧文件。
+
+| 需要 | 选择 | 日常操作 |
+|---|---|---|
+| 相机连上外部 Wi-Fi 后自行回传 | **03-Direct** | 在 REMOTE 打开“联网并上传闪光记录”。原卡文件保留 |
+| 手选文件，补充灯具或引闪器信息 | 02-WiFi | 在可信网络用浏览器打开相机的 `/flash`，同意后上传 |
+| 只在本机收集 | 01-Offline | 从卡根目录取出 SFT，用 FLASH.html 查看 |
+
+**03 首次使用**　把 `sd_card` 中的文件放到测试卡根目录。从电脑打开解压后的 `CHECK.html`，验证通过后阅读范围，输入专用只写上传码并同意，保存 `FLASH.UPL` 到同一张卡。服务器已预填为 `https://xn--29s59y3n6a.site/flash`。上传码以明文保存在这张卡上，请勿分享整卡。在相机开启蓝牙，进入 REMOTE 设置可上网的路由器或手机热点。
+
+**以后采集**　在 FLASH 开始记录，拍完松开快门并等写卡结束，按“停止并存卡”。联网开关开启期间，符合条件的已有和新增 SFT 都会自动发送，无需打开手机网页。可先移走不想分享的记录。关闭该开关停止后续传输。要撤销本卡设置，完全关机后移除 `FLASH.UPL`。
+
+三个包均不默认加载 BACKUP、UNLOCK、LUT 或 TOOLS。旧六插件包可能在开机时自动备份机身校准信息。
 
 ## 数据流：从哪里记，导到哪里，发到哪里
 
 ```text
 机内记录（FLASH 页 →「开始或停止记录」）
         │
-        │ 机内选「导出到卡」→ 写到 Core 启动盘根目录
+        │ 停止并存卡，或回看后导出
         ▼
 卡根目录\FLxxxxxx.SFT  （原始记录；不是照片目录 DCIM）
         │
-        ├─ 无线（0.2.0-beta）：相机 REMOTE 网页服务 → 浏览器打开 /flash
+        ├─ 03-Direct → 外部 Wi-Fi → 相机 HTTPS 直传 → 项目采集服务器
+        ├─ 02-WiFi → 相机 REMOTE 网页服务 → 浏览器打开 /flash
         │      → 同源读取 → 本地校验 SFT1/长度/CRC32 → 用户勾选同意并点击上传
         │      → HTTPS POST → 项目采集服务器（校验、SHA-256 幂等去重、保存）
         │
@@ -45,9 +58,9 @@
 
 ### 1　准备
 
-- 适用初代 LUMIX DC-S1（MC892 / V2.40），且测试卡已能运行 **Lutista+ Core 2.5**。本版按最新 fork main（上游 `447233b`）重建、验证；仍须真机验收。还没有 Lutista+ 时，可先用电脑端 `FLASH.html` 的「三张照片」比亮度，不需要装插件。
-- 关机备份整卡。**0.2.0-beta 的 FLASH 固定使用槽 5（`0x00EA0000`）**：上游 Core 2.5 的 LUT / UNLOCK / TOOLS / REMOTE / BACKUP 占槽 0–4。旧的 0.1.1-beta 在槽 4，**不要把它和 0.2.0-beta 同时写进清单，也不要在 Core 2.5 上安装旧槽 4 版**。可整个使用本发行页提供的 `FLASH-WiFi` 基础包，或只把 `FLASH.S1P` 加到你的兼容基座并核对清单。
-- 用 `FLASH.html` 的「安装检查」核对 `S1_DK.BIN`、原清单和所有 `.S1P`。只把 `FLASH.S1P`、以及需要更新的 `S1_WEB.ELF` 拷贝到卡根目录，不要把整个 zip 塞进卡里。安装、槽位和撤回见[说明书](plugins/flash_s1p/README.md)。
+- 适用初代 LUMIX DC-S1（MC892 / V2.40）和 Lutista+ Core 2.5。没有兼容引导时，可以先用电脑端 `FLASH.html` 的“三张照片”比较亮度。
+- 关机备份整卡。FLASH 固定使用槽 5。切勿混装旧槽 4 版，联网包的 `REMOTE.S1P` 与 `S1_WEB.ELF` 必须匹配。
+- 按对应的 `CHECK.html` 验卡。`FLASH.html` 的通用安装检查仅供辅助。安装、槽位和撤回见[说明书](plugins/flash_s1p/README.md)。
 - 开机进入「设置（扳手）→ 其他 → **Lutista+ 设置**」（加载后由原厂“在线使用手册”自动更名；旧 v2.5.1 包仍显示旧名），顶部切到 **FLASH**。先看底部「运行时版本」，第一次只确认菜单、退出和普通单拍正常。
 
 ### 2　在机内记一组
@@ -61,16 +74,16 @@
 
 ### 3　从相机导出到卡
 
-1. 停录并确认「记录回看」里有数据；回到 FLASH 主菜单，选 **「导出到卡」**。这是确认动作：**分两次短按 SET**。
+1. 拍摄后松开快门，等写卡结束，选 **停止并存卡**。若要先回看，可以照常停录，再选“导出到卡”并分两次短按 SET。
 2. 保持供电，直到屏幕提示 `FLxxxxxx.SFT` 文件名。插件会写完、关闭、重新打开并逐字节回读核对；完成前不要关机、拔卡或切菜单。
 3. **文件在卡根目录**，也就是装有 `S1_DK.BIN` 和插件的 Core 启动盘根目录，形如 `FL1A2B3C.SFT`。不在 `DCIM`、也不在任何插件子目录。一个文件最大 16,468 字节（最多 512 条事件）。
 4. 写入失败会提示；保持开机重试，内存记录还在。中断可能留下无效文件，`FLASH.html` 和无线页都会检查完整性并拒绝坏文件。
 5. **不导出就关机，记录会丢。** 导出的原始 `.SFT` 留一份，别改名成 `.jpg` 或别的格式。
 
-### 4　无线回传（0.2.0-beta 新增，不需要拔卡）
+### 4　网页回传（02-WiFi）
 
 1. 相机用最新兼容基座的 `REMOTE` 打开 Wi-Fi（AP 或连接有互联网的路由/热点）。原厂菜单先开启**蓝牙功能**（无需配对手机），关闭飞行模式；Wi-Fi 名称/密码/连接方式以你的 Lutista+ 版本为准。**AP 模式只有本地网络、本身不能访问互联网**；手机/电脑需另行可达采集服务器，不保证所有手机都能同时用蜂窝。最稳妥是相机和电脑/手机都连到同一有互联网的热点/路由，并使用 REMOTE 的 STA 模式。
-2. 在浏览器打开 `http://<相机IP>:8080/flash`（REMOTE 首页顶栏也有 **FLASH** 入口）。页面只列启动卡根目录的 `FLxxxxxx.SFT` 普通文件，不显示/上传照片。首次打开连接设置：填 **HTTPS 采集服务器地址**和项目发给你的 **上传授权码**；授权码是只写令牌，仅放当前标签页的 `sessionStorage`，关标签即清除，不要使用管理员/邮箱/服务器密码。构建时可设 `S1_FLASH_COLLECTOR_URL` 作为默认服务器；未设置的包首次需要手填。
+2. 浏览器打开 `http://<相机IP>:8080/flash`，核对预填项目地址以及 `/flash` 路径，再输入只写上传码。当前标签页按完整采集地址保存授权，改地址需重新输入。不要用其他账号的密码。
 3. 页面自动读取并校验每条候选（SFT1 版本/表长、文件长度、CRC32、flags/options 范围）。**默认不选任何文件、不同意、不上传**。勾选一个或多个绿色通过项，填写可选的灯/引闪器/功率/ISO/匿名代号/备注，再勾选「我同意将选中的机内记录上传到项目采集服务器用于分析」，点「上传所选记录」。
 4. 上传是浏览器到采集服务器的 **HTTPS POST**；正文只有原始 `.SFT` 字节，可选元数据在 `X-Flash-Meta`；授权码只在 `Authorization: Bearer` 头，不进 URL。成功后页面显示回执 id / SHA-256；相同文件重复上传由服务器幂等去重。**不会自动上传、自动重试或删除卡上文件**；失败可手动重试，刷新可重新读取。
 5. 采集服务器是仓库内 `collector/`：必须由项目部署在 HTTPS 反代后并配置上传令牌；它独立校验 SFT1+CRC、限制 16,468 字节、内容寻址保存、SQLite 去重。部署/备份/轮换/隐私见 [collector/README.md](collector/README.md)。**当前仓库没有写死或部署任何真实域名/密钥**；未配置地址时无线页不会发送。
@@ -114,13 +127,13 @@ Core 运行时版本：2.5（FLASH 页底部「运行时版本」）
 | 组件 | 来源 |
 |---|---|
 | 机内引导 | [qh7574/lumix-s1-devkit](https://github.com/qh7574/lumix-s1-devkit) |
-| 卡端 Core 与 SDK API | [Lutista+（qh7574/s1-mod-lutista-plus）](https://github.com/qh7574/s1-mod-lutista-plus) 的上游 main `447233b`；我们的 [Wi-Fi fork](https://github.com/jasonyong-lab/s1-mod-lutista-plus) 在其上新增 `/flash` 采集页（`S1_WEB.ELF`），不改 Core/REMOTE RPC |
-| FLASH 插件 | 本仓库独立槽 5 `.S1P`（20,260 B，SHA-256 `92b42159d18cfad4ad585882fc5d7065b24a3f5d7d6ba07b9b26d60734e287c6`） |
-| 采集服务器 | 本仓库 `collector/`，Python 3.12 标准库，零第三方依赖；需要自行提供 HTTPS 域名和上传令牌 |
+| 卡端 Core 与 SDK API | 源自 [Lutista+](https://github.com/qh7574/s1-mod-lutista-plus)。[本次 Wi-Fi fork](https://github.com/jasonyong-lab/s1-mod-lutista-plus/tree/962fb0c5c0b40786e0e366b5d6e57d9a421427cd) 保留 Core，网页与直传使用分开的 REMOTE 和 ELF |
+| FLASH 插件 | 槽 5，20,436 B，SHA-256 `c186b1e0a66c4fc273f047b408417947cf918477e298a976a885c78e0d80845f` |
+| 采集服务器 | `collector/` 使用 Python 3.12 标准库，公开包已预填项目地址，仍需有效的专用上传码 |
 
-**同一份 SHA-256 `92b42159…e287c6` 的 `FLASH.S1P` 在真实上游 Core 2.5 源码 + 五个上游插件（LUT/UNLOCK/TOOLS/REMOTE/BACKUP）的 Unicorn Cortex-A7 环境通过：**
+**本次在 Unicorn Cortex-A7、浏览器和本地 HTTPS 环境中验证了以下行为。**
 
-- **19 项 ARM 集成测试**：装载、菜单、快门、回调、计时、亮度、A/B、导出、卸载等原 17 项全部保留；新增真实六插件共存测试（`plugins_loaded=6, plugins_failed=0`、六个 UI 页标题依次为 `LUT/UNLOCK/TOOLS/REMOTE/BACKUP/FLASH`、无 `SLOT_BUSY`、卸载后句柄/活动表为 0）及 stock DRAM 分配器模型测试。Core 2.5 的 2 MiB heap 走 Pool 3 cached（DMA `0x86100000`→VA `0x06100000`），KV bounce 与 BACKUP 16 KiB/32 KiB 走 Pool 1 uncached（DMA `0x96100000`/`0x96102000`→VA `0x16100000` 起），模型核对池选择/128 B 对齐/MMU/释放复用；上游插件可选零售固件指纹 hook 在本环境走关闭路径，不代表这些插件的硬件功能验收。
+- 21 项 ARM 集成测试覆盖装载、菜单、快门透传、回调、亮度、A/B、停止并存卡、卸载和六插件共存。直传另测两侧 ARM 程序、读卡范围、证书、授权、回执、断网、取消和导出分析。
 - **2 项升级对照**：同一份 FLASH 在真实 Core 2.4 旧树与 Core 2.5 都完成校准、按键、记录、回看、导出 7 个事件、回滚；运行时 ABI 分别为 `(2<<16)|4` 与 `(2<<16)|5`。
 - **11 项 Node 查看器测试 + 5 个无头 Chrome 视口**：安装检查只接受已验证 Core 标记（2.3/2.4/2.5 预检）、插件 ABI≤2.5 且不超过 Core runtime、强制 FLASH 槽 5、对旧 v0.1.1 槽 4 版和未知版本 fail closed。2.3 仅保留旧前缀/结构识别，不再是本版的承诺组合。
 
@@ -128,7 +141,7 @@ Core 运行时版本：2.5（FLASH 页底部「运行时版本」）
 
 ## 下载与仓库地图
 
-**发行页：[v0.2.0-beta](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta)** · `FLASH.S1P`（20,260 B，SHA-256 `92b42159d18cfad4ad585882fc5d7065b24a3f5d7d6ba07b9b26d60734e287c6`）· `FLASH.html` · `FLASH-WiFi` 基础包（含嵌入 `/flash` 的 `S1_WEB.ELF`、Core 2.5 与上游插件）· 完整 zip（插件、查看器、说明、许可、源码、测试、SDK 头文件）· `SHA256SUMS.txt`
+**[下载 v0.2.0-beta.3](https://github.com/jasonyong-lab/lumix-s1-flash/releases/tag/v0.2.0-beta.3)**，包含三份独立测试卡包、后端分析工具和 SHA-256 清单。
 
 - [`plugins/flash_s1p/`](plugins/flash_s1p/) — FLASH 插件、SFT 解析/导出、离线查看器、测试、构建和发布脚本；[用法 / 导出 / 回传](plugins/flash_s1p/DATA.md) · [完整说明书](plugins/flash_s1p/README.md) · [构建与测试](plugins/flash_s1p/DEVELOPMENT.md) · [快速上手](plugins/flash_s1p/QUICKSTART.txt)
 - [`collector/`](collector/) — 私密采集服务器、严格校验、SHA-256 去重、SQLite、限速、TLS 反代示例、安全部署与运维说明

@@ -46,6 +46,7 @@ uint32_t fl_rt(void);
 uint32_t fl_ui(void);
 void fl_toast(const char *msg, uint8_t style);
 int fl_action_record(void *ctx);
+int fl_action_stop_save(void *ctx);
 int fl_action_clear(void *ctx);
 int fl_action_calibrate(void *ctx);
 int fl_action_save(void *ctx);

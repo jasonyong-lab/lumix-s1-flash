@@ -568,6 +568,35 @@ class TestArm(unittest.TestCase):
         self.assertFalse(c.handles)
 
 
+    def test_stop_save_shortcut(self):
+        c = Core()
+        c.load()
+        c.learn()
+        c.record()
+        c.photo(c.ms+150)
+        # HALF itself dismisses the UI. Exercise the handler while the
+        # physical key is still held, then test a normal menu selection.
+        c.packet(0x100, 0x100, check=True)
+        self.assertEqual(c.call(c.f["fl_action_stop_save"], 0), 0xffffffff)
+        self.assertEqual(c.toast(), "请先松开快门")
+        c.tick(c.ms+80)
+        self.assertFalse(any(n.endswith(".SFT") for n in c.fs))
+        c.packet(0, released=0x100, check=True)
+        c.main("停止并存卡")
+        c.button(16)
+        self.assertFalse(any(n.endswith(".SFT") for n in c.fs))
+        c.tick(c.ms+80)
+        name, = [n for n in c.fs if n.endswith(".SFT")]
+        data = c.fs[name]
+        self.assertEqual(data[:4], b"SFT1")
+        self.assertEqual(zlib.crc32(data[:-4]), int.from_bytes(data[-4:], "little"))
+        before = c.fs.copy()
+        c.main("停止并存卡")
+        c.button(16)
+        c.tick(c.ms+80)
+        self.assertEqual(c.fs, before)
+        self.assertFalse(c.handles)
+
     def test_brightness(self):
         c = Core()
         c.load()

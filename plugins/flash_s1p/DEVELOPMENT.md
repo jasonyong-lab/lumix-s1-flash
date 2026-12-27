@@ -4,17 +4,22 @@
 
 为保留原有插件、Wi-Fi 和服务器资产，`release.py` 不再清空已有的非空目录。再次打包请传入 `--output` 指向新目录。
 
-### review2 精简卡
+### review3 精简卡
 
-使用 Wi-Fi fork 的提交 `208fdb910991957e2a40af1f6d15b1bf2f467606`，不设置默认采集域名。运行该 fork 的 `tools/build_lutista.py`，再在本目录用该 fork 作为 `--sdk`、旧 Core 2.4 作为 `--compat-sdk` 运行 `verify.py --web`。下面的 `SD` 代表此次构建的 `out/sd_card` 目录，`DEST` 为独立的电脑端输出目录，切勿指向卡。
+在下方检出的 Wi-Fi fork `962fb0c5c0b40786e0e366b5d6e57d9a421427cd` 根目录运行 `python -B tools/build_lutista.py`，再运行 `python -B -c "from tools import build_lutista as b; b.build_flash_direct(b.ROOT/'out/flash-direct')"`。保持 `S1_FLASH_COLLECTOR_URL` 未设置。使用同一套工具链回到本目录执行以下命令。DEST 须为电脑上的新目录。
 
 ```sh
-python -B review_bundle.py SD DEST
-python -B tests/review_profiles.py SD DEST
-python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review2.zip
+python -B verify.py --web --sdk build/sdk25 --compat-sdk build/sdk24
+python -B tests/direct.py build/sdk25
+python -B review_bundle.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
+python -B tests/review_profiles.py build/sdk25/out/sd_card build/sdk25/out/flash-direct DEST
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review3.zip
+python -B tests/review_stage.py build/sdk25 DEST/FLASH-03-Direct-review3.zip
 ```
 
-脚本固定核对本次复核的四个二进制文件，要求 Core、FLASH 和 REMOTE 与仿真输入匹配。更换工具链或默认域名将影响摘要，须重新复核。离线包只列 FLASH，Wi-Fi 包只列 REMOTE 和 FLASH。两包的 CHECK.html 都在电脑上离线检查所选文件。通用的 FLASH.html 只解析插件结构与清单，不验证 ELF 配对。复核测试不执行真实 Linux 服务启动，不包含任何机身刷写。
+打包脚本锁定 Core、FLASH 和两组配套的 REMOTE/ELF 摘要，并逐字节比对仿真输入。更换工具链或地址须重新复核。每个 CHECK.html 都在本机检查所选文件，仅直传版含授权配置生成器。请勿把配置文件、真实上传码或设备文件放入仓库。
+
+直传测试需要当前仓库的 collector、OpenSSL 和 curl。它在 Unicorn 中执行直传版的实际 REMOTE 和 Linux ELF，通过模拟系统调用对接虚拟卡、真实本机 curl 和临时证书的回环 HTTPS 服务器。Linux 还复跑 /proc/self/fd 管道，Windows 宿主以临时文件代替 CA 和合成请求体的文件描述符。使用合成 SFT 与随机测试码，无需公网、实机或真实上传码。测试不涵盖实机无线驱动、原厂 curl、DNS、时钟和整机恢复。
 
 开发依赖为 Python 3.12、Arm GNU Toolchain 13.3.Rel1、带 POSIX threads 的原生 GCC、Unicorn 2.1.4 与 Node.js 22+。运行界面测试还需 Chrome、Chromium 或 Edge。交付的插件和单文件查看器本身不需要这些开发工具。建议把源码和交叉工具链解到无空格的英文短路径。以下命令在源码目录执行，Windows 可以把 `python` 换成 `py -3.12`。
 
@@ -23,7 +28,7 @@ python -B tests/review_stage.py build/sdk25 DEST/FLASH-02-WiFi-review2.zip
 
 ```sh
 git clone https://github.com/jasonyong-lab/s1-mod-lutista-plus.git build/sdk25
-git -C build/sdk25 checkout --detach 208fdb910991957e2a40af1f6d15b1bf2f467606
+git -C build/sdk25 checkout --detach 962fb0c5c0b40786e0e366b5d6e57d9a421427cd
 git clone https://github.com/qh7574/s1-mod-lutista-plus.git build/sdk24
 git -C build/sdk24 checkout --detach 163abd86e7273b00b19bd986963ab252d912a342
 python -m pip install unicorn==2.1.4
@@ -32,7 +37,7 @@ python -B verify.py --sdk build/sdk25 --compat-sdk build/sdk24 --web
 python -B release.py --sdk build/sdk25 --compat-sdk build/sdk24
 ```
 
-`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 20,260 B、SHA-256 `92b42159d18cfad4ad585882fc5d7065b24a3f5d7d6ba07b9b26d60734e287c6`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
+`build.py` 输出 `build/FLASH.S1P`、ELF、链接图、原始负载和 `build.json`。构建检查文件长度、BSS、入口、未解析符号、浮点指令和 ARM 直接跨状态分支。每函数静态栈帧上限 1024 B，不代表整条调用栈高水位。产物摘要取决于工具链和源版本。0.2.0-beta 的新增预期：`FL_BUILD=0x00020000`、`full_abi=2.5`、`slot=5`、产物 20,436 B、SHA-256 `c186b1e0a66c4fc273f047b408417947cf918477e298a976a885c78e0d80845f`。发布脚本重新运行测试、组装独立查看器、打包并在干净临时目录从包内源码二次构建，逐字节比较插件。`--compat-sdk` 可省略，但会少了 2.4→2.5 对照；正式发布建议显式提供。
 
 ## 谁提供什么
 

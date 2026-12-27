@@ -293,6 +293,22 @@ int fl_action_record(void *ctx)
     return 0;
 }
 
+/* A separate, explicit shortcut. Never schedule a write from shutter events,
+ * quiet-tail auto-stop, an outstanding producer, or a failed stop. */
+int fl_action_stop_save(void *ctx)
+{
+    (void)ctx;
+    if (!FL_LOAD(&fl.alive) || fl.repeat || fl.learn.active ||
+        (fl.phase != RECORDING && fl.phase != REVIEW)) return -1;
+    if (held_bits()) {
+        fl_toast("请先松开快门|Release shutter", S1_UI_TOAST_WARN);
+        return -1;
+    }
+    if (fl.phase == RECORDING) close_record();
+    if (fl.phase != REVIEW || !fl.has_data) return -1;
+    return fl_action_save(0);
+}
+
 int fl_action_clear(void *ctx)
 {
     (void)ctx;

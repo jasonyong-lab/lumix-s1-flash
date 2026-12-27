@@ -9,22 +9,25 @@ from arm import Core, CAM, WORK, OUT
 from build import ARM_FLAGS, run, tool
 
 fw = Path(sys.argv[1]).resolve() / "firmware"
+headers = OUT / "upstream/work"
 with zipfile.ZipFile(sys.argv[2]) as z:
     elf = z.read("sd_card/S1_WEB.ELF")
+    if elf == (OUT / "upstream/direct/S1_WEB.ELF").read_bytes():
+        headers = headers / "direct"
 with tempfile.TemporaryDirectory(dir=OUT) as tmp:
     d = Path(tmp)
     src = d / "stage.c"
     src.write_text("""
 #include "s1_sdk_abi.h"
-#include "s1_linux_bridge_abi.h"
 #include "s1_web_pin.h"
+#include "s1_linux_bridge_abi.h"
 #include "remote_stage.h"
 int test_entry(const S1SdkApi *api, uint32_t *h, uint8_t *io, uint8_t *dst) {
     return stage_web(api,h,io,2048,1,dst);
 }
 """, encoding="ascii")
     run(tool("gcc"), *ARM_FLAGS, "-I"+str(fw/"abi"), "-I"+str(fw/"plugins"),
-        "-I"+str(OUT/"upstream/work"), "-nostdlib", "-Wl,-Ttext=0x03010000,-e,test_entry",
+        "-I"+str(headers), "-nostdlib", "-Wl,-Ttext=0x03010000,-e,test_entry",
         src, "-o", d/"stage.elf", cwd=d)
     run(tool("objcopy"), "-O", "binary", d/"stage.elf", d/"stage.bin", cwd=d)
     code = (d/"stage.bin").read_bytes()

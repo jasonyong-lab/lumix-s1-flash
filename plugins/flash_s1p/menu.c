@@ -456,6 +456,7 @@ static const S1UiItem main_items[] = {
     SUB("快门校准|Shutter",keys_page,mapping),
     ENUM("测试标签|Session label",&fl.tag,tags,0,fl_settings_change),
     ACT("开始或停止记录|Start or stop","REC / STOP",fl_action_record,0),
+    ACT("停止并存卡|Stop and save","STOP + SAVE",fl_action_stop_save,0),
     SUB("记录回看|Review",review_page,status),
     ACT("导出到卡|Export to card","SAVE",fl_action_save,S1_UI_FLAG_CONFIRM),
     TOGGLE("松开后静默两秒停录|Auto-stop after 2s quiet",&fl.tail,fl_settings_change),

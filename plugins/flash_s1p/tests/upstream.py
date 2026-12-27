@@ -49,6 +49,9 @@ def build_upstream_plugins(sdk):
     # Hardened REMOTE builds pin the exact companion ELF at compile time.
     if 's1_web_pin.h' in (plugins / "remote_plugin.c").read_text(encoding="utf-8"):
         module.build_linux_web_elf(dst / "S1_WEB.ELF")
+        if (hasattr(module, "build_flash_direct") and
+                module._flash_collector_url() == module.FLASH_COLLECTOR):
+            module.build_flash_direct(dst / "direct")
     paths = {}
     for name, slot, minor, neon in PLUGINS:
         out = dst / (name + ".S1P")

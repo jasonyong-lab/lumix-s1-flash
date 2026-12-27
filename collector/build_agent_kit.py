@@ -12,7 +12,9 @@ HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent/"plugins/flash_s1p"
 FIXTURES = {
     "A":"20570f95b9838585452634d1124989e4d14735089fedf1aeac4a5475ee71119e",
-    "B":"8239402f89b7b1e385d101367b82e1779f97b8ce88f139ac396cfa28f5796682",
+    # Stop-and-save adds two menu moves before B. Absolute clocks move
+    # by 156 TK / 12 UI ticks. The captured events and relative gaps match.
+    "B":"2df6fc54ad957d695d81f68af818d2172ed661a6b1c40f11b3932bbfee9bd3e6",
 }
 
 
